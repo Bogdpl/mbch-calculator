@@ -1,8 +1,8 @@
 // npm install --no-save playwright && npx playwright install chromium
 // node --test tests/potok-print.test.cjs
 const assert = require('node:assert/strict');
-const { existsSync, readFileSync } = require('node:fs');
-const { createServer } = require('node:http');
+const { existsSync } = require('node:fs');
+const { staticServer } = require('./static-server.cjs');
 const { join } = require('node:path');
 const { test } = require('node:test');
 const { chromium } = require('playwright');
@@ -11,14 +11,7 @@ const fixture = join(__dirname, 'fixtures', 'protocol-pagination.docx');
 const clean = value => value.replace(/[\u200b\u00ad]/g, '').trim();
 
 test('Potok saves and prints a protocol after samples are removed or added', async t => {
-  const app = readFileSync(join(__dirname, '..', 'index.html'));
-  const server = createServer((request, response) => {
-    if (new URL(request.url, 'http://localhost').pathname === '/index.html') {
-      response.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end(app);
-    } else {
-      response.writeHead(404).end();
-    }
-  });
+  const server = staticServer(join(__dirname, '..'));
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());
   const browser = await chromium.launch({

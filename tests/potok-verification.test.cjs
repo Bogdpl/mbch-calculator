@@ -1,8 +1,8 @@
 // npm install --no-save playwright && npx playwright install chromium
 // node --test tests/potok-verification.test.cjs
 const assert = require('node:assert/strict');
-const { existsSync, readFileSync } = require('node:fs');
-const { createServer } = require('node:http');
+const { existsSync } = require('node:fs');
+const { staticServer } = require('./static-server.cjs');
 const { join } = require('node:path');
 const { test } = require('node:test');
 const { chromium } = require('playwright');
@@ -10,10 +10,7 @@ const { chromium } = require('playwright');
 const fixture = file => join(__dirname, 'fixtures', file);
 
 test('Potok uses pasted manufacturers and shares FP verification with IP', async t => {
-  const app = readFileSync(join(__dirname,'..','index.html'));
-  const server = createServer((request,response) => {
-    response.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(app);
-  });
+  const server = staticServer(join(__dirname, '..'));
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   t.after(() => server.close());
   const browser = await chromium.launch({
