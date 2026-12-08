@@ -153,5 +153,48 @@ test('Potok uses pasted manufacturers and shares FP verification with IP', async
     assert.deepEqual(await results(),['VER-FP-301/1','VER-FP-302/1']);
   });
 
+  await t.test('PPM series and ID from a three-column Excel range keep their own fields', async () => {
+    await choose('pm');
+    await page.locator('#stFile').setInputFiles(fixture('ppm-series-manufacturer.docx'));
+    await page.waitForFunction(() => ST?.name==='ppm-series-manufacturer.docx' && !!ST.proto);
+    await closeGuide();
+    const series = page.locator('#stPTable').getByRole('textbox',{name:/, Серия/});
+    const name = cells('Наименование').first();
+    const spec = cells('Спецификация');
+    await spec.first().fill('SP-PPM-321-01');
+    await page.locator('#stPAdd').click();
+    await cells('Наименование').nth(2).fill('Проба вне скопированного диапазона');
+    await page.evaluate(text => navigator.clipboard.writeText(text),[
+      'Образец Альфа\t812035(510248)\tPPM-201/1',
+      'Образец Бета\t812037(510247)\tPPM-202/1',
+    ].join('\r\n'));
+    await name.click();
+    await page.keyboard.press('Control+v');
+    const expected = ['812035 (510248) / PPM-201/1','812037 (510247) / PPM-202/1',''];
+    const values = () => series.evaluateAll(inputs => inputs.map(input => input.value));
+    assert.deepEqual(await values(),expected);
+    assert.equal(await spec.first().inputValue(),'SP-PPM-321-01');
+    assert.equal(await cells('Наименование').nth(2).inputValue(),'Проба вне скопированного диапазона');
+    assert.equal(await cells('Производитель').count(),0);
+    await registry();
+    await closeGuide();
+    assert.deepEqual(await values(),expected);
+    assert.equal(await cells('Производитель').count(),3);
+    await paste(cells('Производитель').first(),`${standardMaker}\n${standardMaker}`);
+    assert.deepEqual(await results(),['VER-PPM-601/1','VER-PM-602/1','']);
+    assert.deepEqual(await values(),expected);
+    const saved = await page.evaluate(async () => {
+      const entry = stZipRead(await (await stBuild({})).arrayBuffer()).find(item => item.name==='word/document.xml');
+      const doc = new DOMParser().parseFromString(new TextDecoder().decode(await stInflate(entry)),'application/xml');
+      const columns = stProtoFind0(doc).cols;
+      return {headings:columns.map(column=>column.head),series:columns.find(column=>column.label==='Серия').tmpl};
+    });
+    assert.ok(!saved.headings.includes('Производитель'));
+    assert.deepEqual(saved.series.slice(0,2),expected.slice(0,2));
+    await action('remove').click();
+    assert.equal(await cells('Производитель').count(),0);
+    assert.deepEqual(await values(),expected);
+  });
+
   assert.deepEqual(faults,[]);
 });
