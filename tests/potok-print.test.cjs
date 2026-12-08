@@ -125,5 +125,41 @@ test('Potok saves and prints a protocol after samples are removed or added', asy
       assert.equal(text.split(code).length-1, 2 + Number(printed.codes.slice(3,5).includes(code)));
     }
   });
+  await t.test('embedded header and footer images survive switching between printed protocols', async () => {
+    const choose = async tab => {
+      await page.evaluate(() => { if ($('guide').open) gdEnd(); });
+      await page.locator(`#stTabs [data-sttab="${tab}"]`).click();
+    };
+    await choose('fp');
+    await page.locator('#stFile').setInputFiles(join(__dirname,'fixtures','protocol-header-images.docx'));
+    await page.waitForFunction(() => ST?.name==='protocol-header-images.docx' && !!ST.proto);
+    const getImages = () => page.evaluate(async () => {
+      const {frame,pages} = await prRender(prJobs());
+      const doc = frame.contentDocument;
+      const images = [...doc.querySelectorAll('.hf img')].map(img => {
+        const crop = img.closest('.pr-crop');
+        return {
+          decoded: img.complete && img.naturalWidth>0,
+          size: [img.naturalWidth,img.naturalHeight],
+          crop: crop && parseFloat(img.style.width)>crop.getBoundingClientRect().width,
+        };
+      });
+      prCleanup(frame);
+      return {images,pages};
+    });
+    const first = await getImages();
+    assert.deepEqual(first.images,[
+      {decoded:true,size:[90,30],crop:true},
+      {decoded:true,size:[24,24],crop:null},
+    ]);
+    await choose('api');
+    await page.locator('#stFile').setInputFiles(fixture);
+    await page.waitForFunction(() => ST?.name==='protocol-pagination.docx' && !!ST.proto);
+    await getImages();
+    await choose('fp');
+    const again = await getImages();
+    assert.deepEqual(again.images,first.images);
+    assert.equal(again.pages,first.pages);
+  });
   assert.deepEqual(faults, []);
 });

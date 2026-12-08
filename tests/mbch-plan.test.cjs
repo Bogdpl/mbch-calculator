@@ -76,8 +76,14 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     assert.equal(double.bio.tsaPlates,BIO_CONTROL_PLATES+4);
     assert.equal(double.bio.sdaPlates,BIO_CONTROL_PLATES+4);
     await openPlan();
-    assert.match(await page.locator('#repeatsDlg').innerText(),/Борис/);
+    assert.equal(await page.locator('#repeatsBoris').getAttribute('aria-label'),'Борис');
+    await page.locator('#repeatsBoris svg').waitFor();
+    await page.emulateMedia({reducedMotion:'no-preference'});
     await page.locator('#repeatsDlg [data-repeats="1"]').click();
+    await page.locator('#repeatsDlg.is-confirming [data-repeats="1"][aria-pressed="true"] .ico').waitFor();
+    assert.match(await page.locator('#repeatsBoris svg').textContent(),/✓/);
+    await page.locator('#sheetDlg[open]').waitFor();
+    await page.emulateMedia({reducedMotion:'reduce'});
     const single = await totals();
     assert.equal(single.bio.tsaPlates,BIO_CONTROL_PLATES+2);
     assert.equal(single.bio.sdaPlates,BIO_CONTROL_PLATES+2);
@@ -92,6 +98,19 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     assert.equal((await totals()).media.nacl,2050);
     await page.locator('#tPlan [data-repeats="2"]').click();
     assert.equal((await totals()).media.nacl,double.media.nacl);
+    await page.locator('#tPlan [data-repeats="1"]').click();
+    const first = page.locator('#rows .row').first();
+    await first.locator('.r-wash label').filter({hasText:/^2$/}).click();
+    await first.locator('.w-liq').selectOption('nst');
+    const changed = await totals();
+    assert.equal(changed.use.wash.nst,200);
+    assert.equal(changed.media.nst,1000);
+    assert.equal(changed.media.nacl,1050);
+    await first.locator('.r-wash label').filter({hasText:/^0$/}).click();
+    assert.equal((await totals()).media.nst,0);
+    await page.locator('#tPlan [data-repeats="2"]').click();
+    assert.equal(await first.locator('.w-liq').inputValue(),'nst');
+    assert.equal(await first.locator('.r-wash input:checked').inputValue(),'0');
   });
 
   await t.test('containers, PEP5 and time presets reach the correct part of the print sheet',async () => {
@@ -118,7 +137,7 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     await page.locator('[data-cmt-time="Время Вода"]').click();
     assert.equal(await page.locator('#tCmtT').inputValue(),'Время Вода: 12:00–14:30\nВремя МБЧ: 16:00–19:00\nЗаметка к смене');
     await openPlan();
-    assert.deepEqual(await front.locator('.lv-times li').allTextContents(),['Время Вода: 12:00–14:30','Время МБЧ: 16:00–19:00']);
+    assert.deepEqual(await front.locator('.lvh .lv-times li').allTextContents(),['Время Вода: 12:00–14:30','Время МБЧ: 16:00–19:00']);
     assert.match(await front.innerText(),/PEP5/);
     assert.match(await back.innerText(),/PEP5\s+140 мл/);
     assert.match(await back.innerText(),/Заметка к смене/);
@@ -130,6 +149,15 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     await pep5.locator('[data-yn="1"]').click();
     await pep5.locator('[data-ml]').fill('140');
     assert.match(await page.locator('#shMsg').innerText(),/PEP5.*140 мл/);
+  });
+  await t.test('each calculator category has its own weighing and sowing inventory',async () => {
+    const counts = await page.evaluate(() => CATEGORIES.map(cat => {
+      const regular = jarSupplies({cat,code:'FP-0001',format:'tablet'});
+      const capsule = jarSupplies({cat,code:'FP-0001',format:'capsule'});
+      return [cat,regular.weigh,regular.bottles+regular.bottles100,capsule.weigh200,capsule.jars200];
+    }));
+    assert.deepEqual(counts,[['2.2',1,1,0,0],['4.2',2,2,1,2],['3Б',2,2,1,2],
+      ['3.2',2,2,1,2],['1.2Б',1,1,1,1],['1.2Б+2.2',1,2,1,2]]);
   });
   assert.deepEqual(faults,[]);
 });
