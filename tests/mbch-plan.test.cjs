@@ -54,6 +54,96 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     assert.equal(await page.evaluate(() => nextCode('MP-Stab-0099/26')),'MP-Stab-0100/26');
   });
 
+  await t.test('registry rows of every prefix skip batch numbers; Cyrillic D and Stab are recognised',async () => {
+    const parse = text => page.evaluate(([value,prefix]) => parsePasted(value,prefix),[text,'PM']);
+    assert.deepEqual((await parse('08.12.2026\tMP-FP-0010/26\t581502')).codes,['FP-0010']);
+    assert.deepEqual((await parse('08.12.2026\tMP-D-0030/26\t039426')).codes,['D-0030']);
+    assert.deepEqual((await parse('Дата\tКод\tПартия\n08.12.2026\tPM-0142\t039426\n08.12.2026\tPM-0143\t039427')).codes,['PM-0142','PM-0143']);
+    assert.deepEqual((await parse('08.12.2026\tFP-0010/26\t581502\t12')).codes,['FP-0010']);
+    assert.deepEqual((await parse('12\n13')).codes,['PM-12','PM-13']);
+    assert.deepEqual((await parse('Д-0030\nМР-Д-0031/26\nСТАБ-0007')).codes,['D-0030','D-0031','Stab-0007']);
+    const unknown = await parse('XYZ-12\nPM-0001');
+    assert.deepEqual(unknown.codes,['PM-0001']);
+    assert.deepEqual(unknown.skipped,['XYZ-12']);
+    assert.equal(await page.evaluate(() => prefixOf('Д-0040')),'D');
+    await reset();
+    await paste('08.12.2026\tMP-FP-0010/26\t581502');
+    assert.deepEqual(await codes(),['FP-0010']);
+    await reset();
+    await paste('МР-Д-0031/26\r\nД-0032');
+    assert.deepEqual(await codes(),['D-0031','D-0032']);
+    assert.equal((await totals()).bio.dz,2);
+  });
+
+  await t.test('PEP5 can wash membrane filters like any other diluent',async () => {
+    await reset();
+    await paste('BB-BFS1-0401\r\nBB-BFS1-0402');
+    const first = page.locator('#rows .row').first();
+    await first.locator('.w-liq').selectOption('pep5');
+    const result = await totals();
+    assert.equal(result.use.wash.pep5,1200);
+    assert.equal(result.media.pep5,1200);
+    await reset();
+  });
+
+  await t.test('paste reports the sample limit instead of failing silently',async () => {
+    await reset();
+    await page.evaluate(() => { setSeriesCount(MAX_SAMPLES - 1); });
+    await paste('PM-0001\nPM-0002\nPM-0003');
+    assert.equal(await page.evaluate(() => state.samples.length),await page.evaluate(() => MAX_SAMPLES));
+    assert.match(await page.locator('#toastText').innerText(),/Вставлено проб: 1 из 3/);
+    await paste('PM-0004\nPM-0005');
+    assert.match(await page.locator('#toastText').innerText(),/Список полон/);
+    await reset();
+  });
+
+  await t.test('repeats follow the lab rule: every filter is washed, two frits and funnels per sample',async () => {
+    await reset();
+    await paste('BB-BFS1-0401\r\nPM-0001/26\r\nPM-0002/26');
+    const rows = page.locator('#rows .row');
+    await rows.nth(1).locator('.r-fmt').selectOption('vial');
+    await rows.nth(2).locator('.r-fmt').selectOption('vial');
+    await page.evaluate(() => { state.samples[0].bbWashes = 5; renderAll(); });
+    const x2 = await totals();
+    assert.equal(x2.use.wash.nacl,2000,'BB ×2, 5 washes: 4 filters × 500 ml');
+    assert.equal(x2.use.rinse.nacl,200,'100 ml NaCl inside each vial');
+    assert.equal(x2.use.ctrl.nacl,50);
+    assert.equal(x2.bio.tsaPlates,BIO_CONTROL_PLATES+6);
+    assert.equal(x2.bio.filters,2+12);
+    assert.equal(x2.bio.frits,6);
+    assert.equal(x2.bio.funnels,6);
+    assert.equal(x2.bio.filterPacks,1);
+    assert.equal(await page.locator('.t-rep').isHidden(),false);
+    await page.locator('#tPlan [data-repeats="1"]').click();
+    const x1 = await totals();
+    assert.equal(x1.use.wash.nacl,1000,'BB ×1, 5 washes: 2 filters × 500 ml');
+    assert.equal(x1.bio.tsaPlates,BIO_CONTROL_PLATES+3);
+    assert.equal(x1.bio.filters,2+6);
+    assert.match(await page.locator('#totBody').innerText(),/на промывку, 1 повторность/);
+    assert.match(await page.locator('#totBody').innerText(),/1 коробка по 100 шт/);
+    await page.locator('#tPlan [data-repeats="2"]').click();
+    assert.match(await page.locator('#totBody').innerText(),/на промывку, 2 повторности/);
+    assert.equal(await page.evaluate(() => packsText(fritPacks(20))),'все упаковки (6 + 5 + 5), остальные прожечь горелкой');
+    await reset();
+  });
+
+  await t.test('Ctrl+V works from the count box and from a sample field',async () => {
+    await reset();
+    await page.evaluate(value => navigator.clipboard.writeText(value),'MP-IP-0185/26\r\nmp-ip-0186/26\r\nStab-1123\r\n');
+    await page.locator('#count').click();
+    await page.keyboard.press('Control+v');
+    assert.deepEqual(await codes(),['IP-0185','IP-0186','Stab-1123']);
+    await page.evaluate(value => navigator.clipboard.writeText(value),'mp-Stab-1111\r\n');
+    await page.locator('#rows .r-code').nth(1).click();
+    await page.keyboard.press('Control+v');
+    assert.deepEqual(await codes(),['IP-0185','Stab-1111','Stab-1123']);
+    await page.evaluate(value => navigator.clipboard.writeText(value),'MP-PM-0011/26\r\n');
+    await page.mouse.click(700,560);
+    await page.keyboard.press('Control+v');
+    assert.deepEqual((await codes()).at(-1),'PM-0011');
+    await reset();
+  });
+
   await t.test('D pools into one preparation and can split back',async () => {
     await reset();
     await paste('MP-D-0030/26\r\nMP-D-0031/26');
@@ -76,26 +166,39 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     assert.equal(double.bio.tsaPlates,BIO_CONTROL_PLATES+4);
     assert.equal(double.bio.sdaPlates,BIO_CONTROL_PLATES+4);
     await openPlan();
+    assert.equal(await page.locator('#repeatsDlg').evaluate(d => d.open),false,'the plan opens without asking Boris');
+    await closePlan();
+    const help = page.locator('#repeatsHelp');
+    await help.hover();
+    await page.locator('#repeatsTip.on').waitFor();
+    assert.match(await page.locator('#repeatsTip').innerText(),/Как это работает/);
+    await help.click();
     assert.equal(await page.locator('#repeatsBoris').getAttribute('aria-label'),'Борис');
     await page.locator('#repeatsBoris svg').waitFor();
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.locator('#repeatsDlg [data-repeats="1"]').click();
     await page.locator('#repeatsDlg.is-confirming [data-repeats="1"][aria-pressed="true"] .ico').waitFor();
     assert.match(await page.locator('#repeatsBoris svg').textContent(),/✓/);
-    await page.locator('#sheetDlg[open]').waitFor();
+    await page.waitForFunction(() => !$('repeatsDlg').open);
+    assert.equal(await page.locator('#sheetDlg').evaluate(d => d.open),false);
     await page.emulateMedia({reducedMotion:'reduce'});
+    await page.mouse.move(0,0);
+    await openPlan();
     const single = await totals();
     assert.equal(single.bio.tsaPlates,BIO_CONTROL_PLATES+2);
     assert.equal(single.bio.sdaPlates,BIO_CONTROL_PLATES+2);
-    assert.equal(single.media.nacl,2050);
+    assert.equal(single.media.nacl,1250);
     assert.equal(single.bio.filters,6);
+    assert.equal(double.media.nacl,2450);
+    assert.equal(double.bio.filters,10);
+    assert.equal(double.bio.frits,4);
     assert.match(await front.innerText(),/BB ×1/);
-    assert.match(await back.innerText(),/NaCl 0,9%\s+2,05 л/);
+    assert.match(await back.innerText(),/NaCl 0,9%\s+1,25 л/);
     await closePlan();
     assert.equal(await page.locator('#tPlan [data-repeats="1"]').getAttribute('aria-pressed'),'true');
     await page.waitForFunction(()=>JSON.parse(localStorage.getItem('mbch-calc:v5')).bioRepeats===1);
     await page.reload({waitUntil:'domcontentloaded'});
-    assert.equal((await totals()).media.nacl,2050);
+    assert.equal((await totals()).media.nacl,1250);
     await page.locator('#tPlan [data-repeats="2"]').click();
     assert.equal((await totals()).media.nacl,double.media.nacl);
     await page.locator('#tPlan [data-repeats="1"]').click();
@@ -103,9 +206,9 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     await first.locator('.r-wash label').filter({hasText:/^2$/}).click();
     await first.locator('.w-liq').selectOption('nst');
     const changed = await totals();
-    assert.equal(changed.use.wash.nst,200);
-    assert.equal(changed.media.nst,1000);
-    assert.equal(changed.media.nacl,1050);
+    assert.equal(changed.use.wash.nst,400);
+    assert.equal(changed.media.nst,400);
+    assert.equal(changed.media.nacl,650);
     await first.locator('.r-wash label').filter({hasText:/^0$/}).click();
     assert.equal((await totals()).media.nst,0);
     await page.locator('#tPlan [data-repeats="2"]').click();

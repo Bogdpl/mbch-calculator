@@ -1,0 +1,182 @@
+From ba02df67cb10093b33810cc79e9018096c4046f3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 10 Dec 2026 07:39:25 +0000
+Subject: [PATCH 2/2] Add splash sound for each intro beat; shorter repeats
+ explanation
+
+- The splash gets its own synthesized sound: pop of the dish, settle,
+  swoosh of the wordmark, tick of the dot, chime under the tagline.
+  Where the browser blocks sound before a tap, a short finale plays on
+  the tap instead of the old startup clip.
+- Boris now explains x1/x2 in one line.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014U5bb4HrXYzmSkpsnNqRKf
+---
+ incubata-sound.js |   2 +-
+ index.html        | 122 ++++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 120 insertions(+), 4 deletions(-)
+
+diff --git a/incubata-sound.js b/incubata-sound.js
+index 56ca5fd..f0d7c9f 100644
+--- a/incubata-sound.js
++++ b/incubata-sound.js
+@@ -170,7 +170,7 @@
+   function gesture(event) {
+     if (!event.isTrusted || event.target.closest?.(selector)) return;
+     unlock();
+-    if (!splashPlayed && !muted && event.target.closest?.("#intro:not(.out)")) {
++    if (!splashPlayed && !muted && !window.IncubataIntro?.owns && event.target.closest?.("#intro:not(.out)")) {
+       splashPlayed = true;
+       fx("start/startup");
+     }
+diff --git a/index.html b/index.html
+index 66cb66d..998d881 100644
+--- a/index.html
++++ b/index.html
+@@ -788,7 +788,123 @@ html.lowfx .grl-logo *{animation-duration:3.2s}
+ </div>
+ <p class="intro-desc">помощник микробиолога</p>
+ </div>
+-<script>(function(){var e=document.getElementById("intro"),t=!1;try{t=sessionStorage.getItem("incubata:intro")==="1",sessionStorage.setItem("incubata:intro","1")}catch{t=!1}if(t){e.remove();return}var i=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;e.hidden=!1;var n=function(){e.isConnected&&(e.classList.add("out"),setTimeout(function(){e.remove()},450))};e.addEventListener("click",n),setTimeout(n,i?900:2300)})();</script>
++<script>
++(function () {
++  "use strict";
++  // Звук заставки: свой звук на каждый шаг анимации.
++  // 0,06 с чашка выпрыгивает · 0,38 с оседает · 0,5 с выезжает «incubata» · 1,1 с точка над «i» · 1,3 с подпись.
++  // Браузер разрешает звук до первого касания только иногда (установленное приложение, частые визиты),
++  // поэтому, если сразу нельзя, звучит короткий финал при касании заставки.
++  const intro = document.getElementById("intro");
++  const api = window.IncubataIntro = { owns: false, start, render };
++
++  function render(ac, offset, mode, dest) {
++    const out = ac.createGain();
++    out.gain.value = .78;
++    out.connect(dest || ac.destination);
++    const now = ac.currentTime + .02;
++    const at = t => now + Math.max(0, t - offset);
++    const tone = (t, f1, f2, dur, level, type, glide) => {
++      if (t < offset) return;
++      const o = ac.createOscillator(), g = ac.createGain(), s = at(t);
++      o.type = type || "sine";
++      o.frequency.setValueAtTime(f1, s);
++      if (f2) o.frequency.exponentialRampToValueAtTime(f2, s + (glide || dur * .4));
++      g.gain.setValueAtTime(0, s);
++      g.gain.linearRampToValueAtTime(level, s + .008);
++      g.gain.exponentialRampToValueAtTime(.0008, s + dur);
++      g.gain.linearRampToValueAtTime(0, s + dur + .02);
++      o.connect(g);
++      g.connect(out);
++      o.start(s);
++      o.stop(s + dur + .05);
++    };
++    const swoosh = (t, dur, level, f1, f2) => {
++      if (t < offset) return;
++      const s = at(t), len = Math.ceil(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
++      let seed = 7;
++      for (let i = 0; i < len; i++) { seed = seed * 16807 % 2147483647; d[i] = seed / 1073741823.5 - 1; }
++      const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
++      n.buffer = buf;
++      f.type = "bandpass";
++      f.Q.value = .9;
++      f.frequency.setValueAtTime(f1, s);
++      f.frequency.exponentialRampToValueAtTime(f2, s + dur * .8);
++      g.gain.setValueAtTime(0, s);
++      g.gain.linearRampToValueAtTime(level, s + dur * .45);
++      g.gain.linearRampToValueAtTime(0, s + dur);
++      n.connect(f);
++      f.connect(g);
++      g.connect(out);
++      n.start(s);
++      n.stop(s + dur);
++    };
++    const chime = t => {
++      tone(t, 1046.5, 0, 1.1, .085, "triangle");
++      tone(t + .07, 1318.5, 0, 1, .07, "triangle");
++      tone(t + .14, 1568, 0, 1.2, .06);
++    };
++    if (mode === "tap") {
++      tone(0, 1250, 1760, .16, .1, "sine", .03);
++      chime(.06);
++      return 1.5;
++    }
++    if (mode === "still") {
++      chime(.12);
++      return 1.5;
++    }
++    tone(.06, 420, 760, .22, .16, "sine", .09);
++    tone(.06, 210, 0, .12, .07);
++    tone(.38, 900, 1040, .12, .05, "sine", .05);
++    swoosh(.5, .62, .05, 500, 2600);
++    tone(1.1, 1250, 1760, .16, .11, "sine", .03);
++    chime(1.3);
++    return 2.6;
++  }
++
++  function start(reduced) {
++    if (!intro) return;
++    try { if (localStorage.getItem("incubata:sound-off") === "1") return; } catch {}
++    const AC = window.AudioContext || window.webkitAudioContext;
++    if (!AC) return;
++    api.owns = true;
++    const t0 = performance.now();
++    let ac = null, played = false, tapped = false;
++    const make = () => {
++      if (!ac) try { ac = new AC(); } catch { ac = null; }
++      return ac;
++    };
++    const finish = () => setTimeout(() => { try { ac.close(); } catch {} }, 3000);
++    const detach = () => {
++      removeEventListener("pointerdown", tap, true);
++      removeEventListener("keydown", tap, true);
++    };
++    const go = mode => {
++      if (played || !ac || ac.state !== "running" || tapped && mode !== "tap") return;
++      const offset = mode === "tap" ? 0 : (performance.now() - t0) / 1000;
++      if (mode !== "tap" && offset > 1.6) return;
++      played = true;
++      detach();
++      render(ac, offset, mode);
++      finish();
++    };
++    function tap() {
++      if (played || !intro.isConnected || intro.classList.contains("out")) { detach(); return; }
++      if (!make()) return;
++      tapped = true;
++      ac.resume().then(() => go("tap"), () => {});
++    }
++    addEventListener("pointerdown", tap, true);
++    addEventListener("keydown", tap, true);
++    const policy = navigator.getAutoplayPolicy ? navigator.getAutoplayPolicy("audiocontext") : "";
++    if (policy === "disallowed" || !make()) return;
++    const mode = reduced ? "still" : "full";
++    if (ac.state === "running") go(mode);
++    else ac.resume().then(() => go(mode), () => {});
++  }
++})();
++</script>
++<script>(function(){var e=document.getElementById("intro"),t=!1;try{t=sessionStorage.getItem("incubata:intro")==="1",sessionStorage.setItem("incubata:intro","1")}catch{t=!1}if(t){e.remove();return}var i=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;e.hidden=!1;window.IncubataIntro&&IncubataIntro.start(i);var n=function(){e.isConnected&&(e.classList.add("out"),setTimeout(function(){e.remove()},450))};e.addEventListener("click",n),setTimeout(n,i?900:2300)})();</script>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.7"/><path d="M12 17h.01" stroke-width="2.6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+@@ -2565,7 +2681,7 @@ function repeatScene(host, confirmed = false) {
+ function repeatsOpen() {
+   const dialog = $("repeatsDlg");
+   if (dialog.open) return;
+-  $("repeatsText").textContent = "Мур! Обычно ставим две: на пробу 2 TSA и 2 SDA, это 4 фильтра. Мало разбавителя? Ставь одну: 1 TSA и 1 SDA, 2 фильтра, на промывку уйдёт вдвое меньше. Касается бионагрузки и флаконов PM/PPM.";
++  $("repeatsText").textContent = "Мур! Обычно ставим две повторности. Если разбавителя мало, ставь одну.";
+   dialog.querySelectorAll("[data-repeats]").forEach(button=>
+     button.setAttribute("aria-pressed",String(Number(button.dataset.repeats)===state.bioRepeats)));
+   dialog.showModal();
+@@ -3778,7 +3894,7 @@ function vrPasteMakers(cols, content, start) {
+ })();
+ </script>
+ <script src="incubata-audio-2.0.0.js"></script>
+-<script src="incubata-sound.js?v=2.0.0"></script>
++<script src="incubata-sound.js?v=2.0.3"></script>
+ <script src="incubata-sound-actions.js?v=2.0.0"></script>
+ <script src="incubata-release-notes.js?v=2.0.2"></script>
+ </body>
+-- 
+2.43.0
+

@@ -170,7 +170,7 @@
   function gesture(event) {
     if (!event.isTrusted || event.target.closest?.(selector)) return;
     unlock();
-    if (!splashPlayed && !muted && event.target.closest?.("#intro:not(.out)")) {
+    if (!splashPlayed && !muted && !window.IncubataIntro?.owns && event.target.closest?.("#intro:not(.out)")) {
       splashPlayed = true;
       fx("start/startup");
     }
