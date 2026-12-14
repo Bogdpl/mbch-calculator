@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e16">
+<meta name="robots" content="noindex">
+<title>Прощание Бориса · Incubata</title>
+<link rel="icon" href="favicon.ico">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#100e16;color:#fbf9ff;font:16px/1.5 system-ui,sans-serif}
+main{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% 108%,#413050 0%,#20192d 40%,transparent 75%)}
+section{padding:24px;text-align:center;max-width:38em}
+svg{display:block;width:102px;height:80px;margin:auto;color:#dfcafa}
+h1{font:400 clamp(32px,5.2vw,56px)/1.14 Georgia,serif;letter-spacing:-.04em;margin:28px 0 14px;text-wrap:balance}
+p{margin:0 0 30px;color:#d0c8de;text-wrap:balance}
+button,a{color:#fbf9ff;font:inherit;font-weight:500;cursor:pointer}
+button{border:1px solid #ffffff36;background:#ffffff0d;padding:11px 22px;border-radius:32px;transition:background .2s}
+button:hover{background:#ffffff1a}
+button:focus-visible,a:focus-visible{outline:2px solid #cfafff;outline-offset:6px}
+a{display:block;margin:20px auto;text-underline-offset:4px}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#sound{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));background:#130e1ed9;font-size:14px}
+@media (max-height:430px){svg{height:44px}h1{margin-top:10px}p{margin-bottom:16px}}
+@media (prefers-reduced-motion:no-preference){section{animation:appear .65s ease-out}@keyframes appear{from{opacity:0;transform:translateY(5px)}}}
+</style>
+</head>
+<body>
+<main id="farewell">
+  <section id="card">
+    <svg viewBox="0 0 51 40" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
+      <path d="M15 11h2v2h2v2h8v-2h2v-2h2v11h-2v3h-2v2h2v2h2v6h6v-2h2v-3h-2v-2h4v2h1v5h-2v2h-3v1H13v-2h2v-7h2v-2h2v-2h-2v-3h-2Z"/>
+      <path d="M38 1h1v3h1v1h3v1h-3v1h-1v3h-1V7h-1V6h-3V5h3V4h1Z" fill="#ffe5ab"/>
+      <path d="M7 16h1v1H7zM20 5h1v1h-1zM45 19h2v2h-2zM5 32h1v1H5z" opacity=".65"/>
+    </svg>
+    <h1 id="line">Берегите друг друга.</h1>
+    <p id="status" role="status">Incubata завершила работу</p>
+    <button id="play" type="button">Посмотреть прощание Бориса</button>
+    <a id="link" href="boris.mp4" hidden>Открыть видео отдельно</a>
+    <noscript><a href="boris.mp4">Открыть видео</a></noscript>
+  </section>
+  <video id="film" playsinline controls preload="none" hidden aria-label="Прощание Бориса с командой Incubata"></video>
+  <button type="button" id="sound" hidden>Включить звук</button>
+</main>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const film = byId('film'), card = byId('card'), play = byId('play'), sound = byId('sound');
+  const watched = 'incubata:end';
+  function saved(key) {
+    try { return localStorage.getItem(key) === '1'; } catch (_) { return false; }
+  }
+  // Прямой просмотр ролика до конца таймера не меняет состояние сайта.
+  const preview = window.top === window && location.pathname.endsWith('/farewell.html');
+  let resume = false, running = false, loading, token = 0;
+  function showCard(message, retry = false) {
+    ++token;
+    clearTimeout(loading);
+    resume = running = false;
+    film.pause();
+    film.hidden = sound.hidden = true;
+    card.hidden = false;
+    byId('status').textContent = message;
+    play.textContent = retry ? 'Попробовать ещё раз' : 'Посмотреть прощание Бориса';
+    byId('link').hidden = !retry;
+  }
+  const done = () => showCard('Incubata завершила работу');
+  const failed = () => showCard('Не удалось загрузить видео. Проверьте подключение к интернету.', true);
+  function slow() {
+    clearTimeout(loading);
+    loading = setTimeout(() => { if (running && film.readyState < 3) failed(); }, 30000);
+  }
+  function volume() { sound.hidden = !running || !film.muted; }
+  async function start(manual = false) {
+    if (document.hidden) { resume = true; return; }
+    if (!manual && !preview && saved(watched)) return done();
+    const id = ++token;
+    resume = false;
+    running = true;
+    card.hidden = true;
+    film.hidden = false;
+    if (!film.hasAttribute('src') || film.error) film.src = 'boris.mp4';
+    if (film.ended) film.currentTime = 0;
+    if (manual) film.muted = false;
+    slow();
+    try {
+      await film.play();
+    } catch (e) {
+      if (id !== token) return;
+      if (e.name !== 'NotAllowedError') return failed();
+      film.muted = true;
+      try { await film.play(); }
+      catch (err) {
+        if (id !== token) return;
+        if (err.name !== 'NotAllowedError') return failed();
+        showCard('Браузер ждёт нажатия для запуска видео');
+        play.textContent = 'Воспроизвести';
+      }
+    }
+    if (id === token) volume();
+  }
+  film.muted = saved('incubata:sound-off');
+  play.addEventListener('click', () => start(true));
+  sound.addEventListener('click', () => { film.muted = false; if (film.paused) start(true); });
+  film.addEventListener('volumechange', volume);
+  film.addEventListener('playing', () => clearTimeout(loading));
+  film.addEventListener('waiting', slow);
+  film.addEventListener('error', () => { if (running) failed(); });
+  film.addEventListener('ended', () => {
+    if (!preview) try { localStorage.setItem(watched,'1'); } catch (_) {}
+    done();
+    play.focus({preventScroll:true});
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && running && !film.paused) {
+      ++token;
+      clearTimeout(loading);
+      resume = true;
+      film.pause();
+    } else if (!document.hidden && resume) start();
+  });
+  if (preview || !saved(watched)) start();
+})();
+</script>
+</body>
+</html>

@@ -9,6 +9,7 @@ const types = {
   ".webmanifest": "application/manifest+json",
   ".png": "image/png",
   ".ico": "image/x-icon",
+  ".mp4": "video/mp4",
 };
 
 function staticServer(root) {
