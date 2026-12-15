@@ -54,6 +54,52 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     assert.equal(await page.evaluate(() => nextCode('MP-Stab-0099/26')),'MP-Stab-0100/26');
   });
 
+  await t.test('registry paste keeps BB sites and never treats embedded IP as its own sample', async () => {
+    await reset();
+    await paste('BB-BFS2-IP-0980/26');
+    assert.deepEqual(await codes(), ['BB-BFS2-0980']);
+    assert.equal(await page.locator('#rows .is-bb').count(), 1);
+    await page.evaluate(() => navigator.clipboard.writeText('ВB–BFS3-IP-0981/26'));
+    await page.locator('#rows .r-code').first().focus();
+    await page.keyboard.press('Control+v');
+    assert.deepEqual(await codes(), ['BB-BFS3-0981']);
+    await reset();
+    await paste([
+      'Дата\tРегистрационный номер\tПартия',
+      '15.12.2026\tBB-BFS1-IP-0979/26\t037029',
+      'МР-ИП-5555/26\tBВ–BFS2‑IP−0980/26\t591807',
+      'bb-bfs3-\u200bip-0981/1/26',
+      'ВВ-ХИМ1-ИП-0982/26',
+      'BB-XИM2\t039426\tIP-0983/26',
+      'BB\tХИМ3\tIP-0984/26',
+      'MP-IP-0985/26'
+    ].join('\r\n'));
+    assert.deepEqual(await codes(), [
+      'BB-BFS1-0979','BB-BFS2-0980','BB-BFS3-0981/1','BB-ХИМ1-0982',
+      'BB-ХИМ2-0983','BB-ХИМ3-0984','IP-0985'
+    ]);
+    assert.equal(await page.locator('#rows .is-bb').count(), 6);
+    await reset();
+  });
+
+  await t.test('BB identifiers remain intact with mixed alphabets, nonprinting characters and table separators',async () => {
+    const variants = await page.evaluate(() => {
+      const bad = [];
+      for (const prefix of ['BB','BВ','ВB','ВВ','bb','bв']) {
+        for (const site of ['BFS1','BFS2','BFS3','ХИМ1','ХИМ2','ХИМ3']) {
+          for (const sep of ['-', '\u200b‑', ' – ', '_', '\t']) {
+            const raw = prefix + '-' + site + sep + 'IP-0980/26';
+            const {codes} = parsePasted(raw,'IP');
+            if (codes.length !== 1 || codes[0] !== 'BB-' + site + '-0980') bad.push([raw,codes]);
+          }
+        }
+      }
+      return bad;
+    });
+    assert.deepEqual(variants,[]);
+  });
+
+
   await t.test('registry rows of every prefix skip batch numbers; Cyrillic D and Stab are recognised',async () => {
     const parse = text => page.evaluate(([value,prefix]) => parsePasted(value,prefix),[text,'PM']);
     assert.deepEqual((await parse('08.12.2026\tMP-FP-0010/26\t581502')).codes,['FP-0010']);
