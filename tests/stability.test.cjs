@@ -1,0 +1,209 @@
+// node --test tests/stability.test.cjs
+const assert = require('node:assert/strict');
+const {existsSync} = require('node:fs');
+const {join} = require('node:path');
+const {test} = require('node:test');
+const {chromium} = require('playwright');
+const {staticServer} = require('./static-server.cjs');
+
+test('Incubata — перенос данных, черновики и навигация', async t => {
+  const server = staticServer(join(__dirname,'..'));
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const url = 'http://127.0.0.1:' + server.address().port + '/';
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined)
+  });
+  t.after(() => browser.close());
+
+  async function open(t, existing) {
+    const context = existing || await browser.newContext({viewport:{width:1366,height:840},reducedMotion:'reduce'});
+    if (!existing) {
+      t.after(() => context.close());
+      await context.route('https://**', r => r.abort());
+      await context.grantPermissions(['clipboard-write','clipboard-read'], {origin:url});
+      await context.addInitScript(() => sessionStorage.setItem('incubata:intro','1'));
+    }
+    const p = await context.newPage();
+    const errors = [];
+    p.on('pageerror', e => errors.push(e.message));
+    t.after(() => assert.deepEqual(errors, []));
+    p.setDefaultTimeout(6000);
+    await p.goto(url, {waitUntil:'domcontentloaded'});
+    await p.waitForFunction(() => !!document.getElementById('tab-mbch'));
+    return p;
+  }
+  async function protocol(t) {
+    const p = await open(t);
+    await p.evaluate(() => { stOpenMem = true; });
+    await p.click('#tab-stamp');
+    const close = () => p.evaluate(() => { if ($('guide').open) gdEnd(); });
+    await close();
+    await p.click('#stTabs [data-sttab="pm"]');
+    await p.locator('#stFile').setInputFiles(join(__dirname,'fixtures','ppm-series-manufacturer.docx'));
+    await p.waitForFunction(() => !!ST?.proto);
+    await close();
+    return p;
+  }
+  const cell = (p,row,col) => p.locator('[data-pcell="'+(row-1)+'|c'+col+'"]');
+  async function table(p, text) {
+    // Копируем настоящую таблицу со структурой HTML и plain text.
+    await p.evaluate(s => {
+      document.activeElement?.blur();
+      const table = document.createElement('table');
+      table.id = 'testSource';
+      for (const fields of s.split('\n')) {
+        const tr = table.insertRow();
+        for (const value of fields.split('\t')) tr.insertCell().textContent = value;
+      }
+      document.body.prepend(table);
+      const range = document.createRange();
+      range.selectNodeContents(table);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+    },text);
+    await p.keyboard.press('Control+c');
+    await p.evaluate(() => document.getElementById('testSource').remove());
+  }
+  const word = p => p.evaluate(async () => {
+    const entry = stZipRead(await (await stBuild({})).arrayBuffer()).find(item=>item.name==='word/document.xml');
+    const doc = new DOMParser().parseFromString(new TextDecoder().decode(await stInflate(entry)),'application/xml');
+    return stProtoFind0(doc).cols.map(c=>c.tmpl);
+  });
+
+  await t.test('Спецификация в строках 6–12, пустые ячейки, заголовок и выделение', async t => {
+    const p = await protocol(t);
+    await p.fill('#stPAddN','11');
+    await p.press('#stPAddN','Enter');
+    const list = () => p.evaluate(() => ST.prow.map(row=>row.v.c4 || ''));
+    const paste = async (row, value) => {
+      await p.evaluate(s=>navigator.clipboard.writeText(s),value);
+      await cell(p,row,4).click();
+      await p.keyboard.press('Control+v');
+    };
+    const expected = await list();
+    assert.equal(expected.length,13);
+    for (let row=6; row<=12; row++) {
+      const code = 'SP-PPM-'+(500+row)+'-01';
+      await paste(row,'\r\n'+code+'\r\n');
+      expected[row-1]=code;
+      assert.deepEqual(await list(),expected);
+    }
+    await paste(6,'Спецификация\nSP-PPM-601-01\n\nSP-PPM-603-01\n');
+    expected.splice(5,3,'SP-PPM-601-01','','SP-PPM-603-01');
+    assert.deepEqual(await list(),expected);
+    await table(p,'\nSP-PPM-702-01\nSP-PPM-703-01');
+    await cell(p,6,4).click();
+    await p.keyboard.press('Control+v');
+    expected.splice(5,3,'','SP-PPM-702-01','SP-PPM-703-01');
+    assert.deepEqual(await list(),expected);
+    await p.evaluate(()=>navigator.clipboard.writeText('\nSP-PPM-900-02\n'));
+    await cell(p,6,4).click();
+    await cell(p,12,4).click({modifiers:['Shift']});
+    await p.keyboard.press('Control+v');
+    expected.fill('SP-PPM-900-02',5,12);
+    assert.deepEqual(await list(),expected);
+  });
+
+  await t.test('Заменить реестр, обновить часть, отменить и проверить Word', async t => {
+    const p = await protocol(t);
+    const header = 'Регистрационный номер\tДата приема\tНаименование\tСерия\tСпецификация\tВерификация\n';
+    const a = 'MP-PPM-1001/26\t14.12.2026\tАльфа\t218/01 (42001)\tSP-PPM-111-10\tVER-PM-003/1';
+    const b = 'MP-PPM-1002/26\t14.12.2026\tБета\t218/02 (42002)\tSP-PPM-222-10\tVER-PM-003/2';
+    const c = 'MP-PPM-2002/26\t15.12.2026\tДельта\t218/04 (42004)\t\t';
+    const review = async (text,row=1) => {
+      await table(p,text);
+      await cell(p,row,0).focus();
+      await p.keyboard.press('Control+v');
+      await p.waitForSelector('#stReview[open]');
+    };
+    const values = () => p.evaluate(() => ST.prow.map(r=>r.v.c0));
+    const choose = async (button, ids) => {
+      await p.click(button);
+      await p.waitForFunction(s=>JSON.stringify(ST.prow.map(r=>r.v.c0))===JSON.stringify(s),ids);
+    };
+    const ids = ['MP-PPM-1001/26','MP-PPM-1002/26'];
+    await review(header+a+'\n'+b);
+    await choose('#stReplace',ids);
+    assert.deepEqual((await word(p))[4],['SP-PPM-111-10','SP-PPM-222-10']);
+    await review(header+a+'\n'+c.slice(c.indexOf('\t')));
+    assert.equal(await p.locator('#stReplace').isDisabled(),true);
+    assert.equal(await p.locator('#stPatch').isDisabled(),true);
+    await p.keyboard.press('Escape');
+    assert.deepEqual(await values(),ids);
+    await review(a+'\n'+c);
+    await choose('#stReplace',[ids[0],'MP-PPM-2002/26']);
+    const doc = await word(p);
+    assert.deepEqual(doc[4],['SP-PPM-111-10','']);
+    assert.deepEqual(doc[5],['VER-PM-003/1','']);
+    await p.keyboard.press('Control+z');
+    assert.deepEqual(await values(),ids);
+    await review(header+c,2);
+    assert.equal(await p.locator('#stReplace').isVisible(),false);
+    await choose('#stPatch',[ids[0],'MP-PPM-2002/26']);
+    assert.deepEqual((await word(p))[4],doc[4]);
+    await review(header+a);
+    await choose('#stReplace',[ids[0]]);
+    assert.deepEqual((await word(p))[0],[ids[0]]);
+  });
+
+  await t.test('Две вкладки не перезаписывают правки при переходе и перезагрузке', async t => {
+    const a = await open(t);
+    await a.evaluate(()=>{addPasted(['FP-1414']); hideToast(); flushDraft();});
+    const b = await open(t,a.context());
+    await a.bringToFront();
+    await a.click('#plusBtn');
+    await a.evaluate(()=>flushDraft());
+    await b.bringToFront();
+    await b.click('#tab-seed');
+    const count = () => b.evaluate(()=>JSON.parse(localStorage.getItem(KEY)).samples.length);
+    await b.evaluate(()=>flushDraft());
+    assert.equal(await count(),2);
+    await b.click('#tab-mbch');
+    await b.evaluate(()=>{state.cmt='Мой текст';save();flushDraft();});
+    assert.equal(await count(),2);
+    await b.reload({waitUntil:'domcontentloaded'});
+    await b.waitForSelector('#draftKeep');
+    assert.equal(await b.evaluate(()=>state.cmt),'Мой текст');
+    await b.click('#draftKeep');
+    assert.equal(await count(),1);
+    await a.bringToFront();
+    await a.click('#draftTake');
+    assert.deepEqual(await a.evaluate(()=>[state.samples.length,state.cmt]),[1,'Мой текст']);
+    await a.evaluate(()=>{state.cmt='Последняя правка';save();});
+    await a.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await a.evaluate(()=>state.cmt),'Последняя правка');
+  });
+
+  await t.test('Ошибка хранилища видна, сохранение можно повторить', async t => {
+    const p = await open(t);
+    await p.evaluate(()=>{
+      const set = Storage.prototype.setItem;
+      window.restoreStorage = () => { Storage.prototype.setItem = set; };
+      Storage.prototype.setItem = function(key,value) {
+        if (key===KEY) throw new DOMException('Нет места','QuotaExceededError');
+        return set.call(this,key,value);
+      };
+      addPasted(['FP-1234']); flushDraft();
+    });
+    await p.waitForSelector('#draftRetry');
+    await p.evaluate(()=>window.restoreStorage());
+    await p.click('#draftRetry');
+    assert.deepEqual(await p.evaluate(()=>[$('draftNotice').hidden,JSON.parse(localStorage.getItem(KEY)).samples.length]),[true,1]);
+  });
+
+  await t.test('Вкладки на планшете и новая сборка той же версии', async t => {
+    const p = await open(t);
+    for (const width of [701,768,872,873,1024]) {
+      await p.setViewportSize({width,height:800});
+      for (const tab of ['mbch','stamp']) {
+        await p.locator('#tab-'+tab).click({trial:true});
+      }
+    }
+    const version = await p.evaluate(()=>APP_VER);
+    await p.route('**/?v=*', r=>r.fulfill({contentType:'text/html',
+      body:'<meta name="incubata-build" content="209912312359"><meta name="incubata-version" content="'+version+'">'}));
+    await p.evaluate(()=>updCheck());
+    await p.waitForSelector('#updDlg[open]');
+  });
+});

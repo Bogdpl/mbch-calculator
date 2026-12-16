@@ -24,6 +24,7 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
   await page.addInitScript(() => sessionStorage.setItem('incubata:intro','1'));
   await page.goto(url,{waitUntil:'domcontentloaded'});
   const reset = () => page.evaluate(() => {
+    if ($('sheetDlg').open) $('sheetDlg').close();
     state.samples = [];
     state.series = [];
     state.cur = null;
@@ -197,8 +198,11 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     await openPlan();
     await page.locator('#lvEd select[data-pool]').selectOption('2');
     assert.equal((await totals()).bio.dz,1);
-    assert.equal((await totals()).tools.bottles,1);
-    assert.equal((await totals()).tools.bottles100,0);
+    // Since 2.0.5 the screen and sheet expose one combined count.
+    const combined = (await totals()).tools.bottles;
+    assert.equal(combined,3);
+    assert.equal(Object.hasOwn((await totals()).tools,'bottles100'),false);
+    assert.match(await back.innerText(), /Флаконы\s+3 шт/);
     assert.match(await front.innerText(),/2 пробы · 1 посев/);
     await page.locator('#lvEd select[data-pool]').selectOption('1');
     assert.equal((await totals()).bio.dz,2);
@@ -272,21 +276,20 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     await rows.first().locator('.r-liq').selectOption('pep5');
     await rows.first().locator('label:has(.k-d50)').click();
     const summary = await totals();
-    assert.equal(summary.tools.weigh+summary.tools.weigh200,5);
-    assert.equal(summary.tools.bottles+summary.tools.jars200,5);
-    assert.equal(summary.tools.jars200+summary.tools.weigh200,3);
-    assert.equal(summary.tools.dilution,1);
+    assert.equal(summary.tools.bottles,11);
     assert.equal(summary.media.pep5,140);
     await page.locator('#tCmt summary').click();
     await page.locator('[data-cmt-time="Время Вода"]').click();
     await page.keyboard.insertText('12:00–14:30');
     await page.locator('[data-cmt-time="Время МБЧ"]').click();
     await page.keyboard.insertText('16:00–19:00');
-    await page.keyboard.insertText('\nЗаметка к смене');
-    await page.locator('[data-cmt-time="Время Вода"]').click();
-    assert.equal(await page.locator('#tCmtT').inputValue(),'Время Вода: 12:00–14:30\nВремя МБЧ: 16:00–19:00\nЗаметка к смене');
+    await page.locator('#tCmtT').fill('Заметка к смене');
+    assert.equal(await page.locator('#tCmtT').inputValue(),'Заметка к смене');
+    assert.equal(await page.locator('[data-cmt-time="Время Вода"]').inputValue(),'12:00-14:30');
+    assert.equal(await page.locator('[data-cmt-time="Время МБЧ"]').inputValue(),'16:00-19:00');
     await openPlan();
-    assert.deepEqual(await front.locator('.lvh .lv-times li').allTextContents(),['Время Вода: 12:00–14:30','Время МБЧ: 16:00–19:00']);
+    assert.deepEqual(await front.locator('.lvh .lv-times .lv-tl').allTextContents(),['Вода','МБЧ']);
+    assert.deepEqual(await front.locator('.lvh .lv-times b').allTextContents(),['12:00-14:30','16:00-19:00']);
     assert.match(await front.innerText(),/PEP5/);
     assert.match(await back.innerText(),/PEP5\s+140 мл/);
     assert.match(await back.innerText(),/Заметка к смене/);
@@ -299,14 +302,12 @@ test('MBCh imports registry rows and uses the same quantities on screen and in t
     await pep5.locator('[data-ml]').fill('140');
     assert.match(await page.locator('#shMsg').innerText(),/PEP5.*140 мл/);
   });
-  await t.test('each calculator category has its own weighing and sowing inventory',async () => {
+  await t.test('the unified inventory is numeric for every category and format',async () => {
     const counts = await page.evaluate(() => CATEGORIES.map(cat => {
-      const regular = jarSupplies({cat,code:'FP-0001',format:'tablet'});
-      const capsule = jarSupplies({cat,code:'FP-0001',format:'capsule'});
-      return [cat,regular.weigh,regular.bottles+regular.bottles100,capsule.weigh200,capsule.jars200];
+      const byFormat = ['tablet','capsule'].map(format=>jarSupplies({cat,code:'FP-0001',format}).bottles);
+      return [cat,...byFormat];
     }));
-    assert.deepEqual(counts,[['2.2',1,1,0,0],['4.2',2,2,1,2],['3Б',2,2,1,2],
-      ['3.2',2,2,1,2],['1.2Б',1,1,1,1],['1.2Б+2.2',1,2,1,2]]);
+    assert.deepEqual(counts,[['2.2',2,2],['4.2',4,4],['3Б',4,4],['3.2',4,4],['1.2Б',2,2],['1.2Б+2.2',3,3]]);
   });
   assert.deepEqual(faults,[]);
 });
