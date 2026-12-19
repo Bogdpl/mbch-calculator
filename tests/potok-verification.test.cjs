@@ -100,6 +100,7 @@ test('Potok uses pasted manufacturers and shares FP verification with IP', async
   await t.test('EX, PPM/PM, D and auto-detected API accept the manufacturer column', async () => {
     for (const [tab,first,second] of [
       ['ex','VER-EX-501/1',''],
+      ['ppm','VER-PPM-601/1','VER-PM-602/1'],
       ['pm','VER-PPM-601/1','VER-PM-602/1'],
       ['d','VER-D-701/1',''],
       ['oth','VER-API-102/1',''],
@@ -162,7 +163,7 @@ test('Potok uses pasted manufacturers and shares FP verification with IP', async
   });
 
   await t.test('PPM series and ID from a three-column Excel range keep their own fields', async () => {
-    await choose('pm');
+    await choose('ppm');
     await page.locator('#stFile').setInputFiles(fixture('ppm-series-manufacturer.docx'));
     await page.waitForFunction(() => ST?.name==='ppm-series-manufacturer.docx' && !!ST.proto);
     await closeGuide();
@@ -206,7 +207,7 @@ test('Potok uses pasted manufacturers and shares FP verification with IP', async
   });
 
   await t.test('Ctrl+C from spreadsheet cells keeps the series, ID and manufacturer apart and preserves later samples',async()=>{
-    await choose('pm');
+    await choose('ppm');
     const seriesLabel='Серия (номер) / идентификационный код';
     const series = cells(seriesLabel.replace('(','\\(').replace(')','\\)'));
     const name = cells('Наименование').first();

@@ -33,14 +33,14 @@ test('Incubata — перенос данных, черновики и навиг
     await p.waitForFunction(() => !!document.getElementById('tab-mbch'));
     return p;
   }
-  async function protocol(t) {
+  async function protocol(t,tab='ppm',fixture='ppm-series-manufacturer.docx') {
     const p = await open(t);
     await p.evaluate(() => { stOpenMem = true; });
     await p.click('#tab-stamp');
     const close = () => p.evaluate(() => { if ($('guide').open) gdEnd(); });
     await close();
-    await p.click('#stTabs [data-sttab="pm"]');
-    await p.locator('#stFile').setInputFiles(join(__dirname,'fixtures','ppm-series-manufacturer.docx'));
+    if (tab!=='oth') await p.click('#stTabs [data-sttab="'+tab+'"]');
+    await p.locator('#stFile').setInputFiles(join(__dirname,'fixtures',fixture));
     await p.waitForFunction(() => !!ST?.proto);
     await close();
     return p;
@@ -111,41 +111,137 @@ test('Incubata — перенос данных, черновики и навиг
     const a = 'MP-PPM-1001/26\t14.12.2026\tАльфа\t218/01 (42001)\tSP-PPM-111-10\tVER-PM-003/1';
     const b = 'MP-PPM-1002/26\t14.12.2026\tБета\t218/02 (42002)\tSP-PPM-222-10\tVER-PM-003/2';
     const c = 'MP-PPM-2002/26\t15.12.2026\tДельта\t218/04 (42004)\t\t';
-    const review = async (text,row=1) => {
+    const insert = async (text,row=1) => {
       await table(p,text);
       await cell(p,row,0).focus();
       await p.keyboard.press('Control+v');
-      await p.waitForSelector('#stReview[open]');
+      assert.equal(await p.locator('#stReview').count(),0);
     };
     const values = () => p.evaluate(() => ST.prow.map(r=>r.v.c0));
-    const choose = async (button, ids) => {
-      await p.click(button);
-      await p.waitForFunction(s=>JSON.stringify(ST.prow.map(r=>r.v.c0))===JSON.stringify(s),ids);
-    };
     const ids = ['MP-PPM-1001/26','MP-PPM-1002/26'];
-    await review(header+a+'\n'+b);
-    await choose('#stReplace',ids);
-    assert.deepEqual((await word(p))[4],['SP-PPM-111-10','SP-PPM-222-10']);
-    await review(header+a+'\n'+c.slice(c.indexOf('\t')));
-    assert.equal(await p.locator('#stReplace').isDisabled(),true);
-    assert.equal(await p.locator('#stPatch').isDisabled(),true);
-    await p.keyboard.press('Escape');
+    await insert(header+a+'\n'+b);
     assert.deepEqual(await values(),ids);
-    await review(a+'\n'+c);
-    await choose('#stReplace',[ids[0],'MP-PPM-2002/26']);
+    assert.deepEqual((await word(p))[4],['SP-PPM-111-10','SP-PPM-222-10']);
+    await insert(header+a+'\n'+c.slice(c.indexOf('\t')));
+    assert.deepEqual(await values(),ids);
+    await insert(a+'\n'+c);
+    assert.deepEqual(await values(),[ids[0],'MP-PPM-2002/26']);
     const doc = await word(p);
     assert.deepEqual(doc[4],['SP-PPM-111-10','']);
     assert.deepEqual(doc[5],['VER-PM-003/1','']);
     await p.keyboard.press('Control+z');
     assert.deepEqual(await values(),ids);
-    await review(header+c,2);
-    assert.equal(await p.locator('#stReplace').isVisible(),false);
-    await choose('#stPatch',[ids[0],'MP-PPM-2002/26']);
+    await insert(header+c,2);
     assert.deepEqual((await word(p))[4],doc[4]);
-    await review(header+a);
-    await choose('#stReplace',[ids[0]]);
+    await insert(header+a);
+    assert.deepEqual(await values(),[ids[0]]);
     assert.deepEqual((await word(p))[0],[ids[0]]);
   });
+
+  await t.test('Отдельные документы PPM и PM, серые реквизиты и явная очистка',async t=>{
+    const p = await protocol(t);
+    const paste = async value => {
+      await p.evaluate(s=>navigator.clipboard.writeText(s),value);
+      await cell(p,1,0).focus();
+      await p.keyboard.press('Control+v');
+    };
+    const grid='MP-PPM-2101/26\t19.12.2026\tОбразец А\t0123456';
+    await paste(grid);
+    assert.deepEqual((await word(p))[4],['SP-PPM-320-03']);
+    assert.equal(await cell(p,1,4).inputValue(),'');
+    assert.equal(await cell(p,1,4).getAttribute('placeholder'),'SP-PPM-320-03');
+    await p.click('[data-sttab="pm"]');
+    assert.equal(await p.evaluate(()=>!!ST?.entries),false);
+    await p.locator('#stFile').setInputFiles(join(__dirname,'fixtures','ppm-series-manufacturer.docx'));
+    await p.waitForFunction(()=>!!ST?.proto);
+    await p.evaluate(()=>{if($('guide').open)gdEnd()});
+    await paste(grid.replace('PPM','PM').replace('2101','3711'));
+    await cell(p,1,4).fill('SP-PM-003-01');
+    await p.click('[data-sttab="ppm"]');
+    assert.equal(await cell(p,1,0).inputValue(),'MP-PPM-2101/26');
+    assert.equal(await cell(p,1,4).getAttribute('placeholder'),'SP-PPM-320-03');
+    await paste(grid+'\t\t');
+    assert.equal(await cell(p,1,4).getAttribute('placeholder'),'');
+    assert.deepEqual((await word(p))[4],['']);
+    await p.click('[data-sttab="pm"]');
+    assert.equal(await cell(p,1,0).inputValue(),'MP-PM-3711/26');
+    assert.equal(await cell(p,1,4).inputValue(),'SP-PM-003-01');
+  });
+
+  await t.test('Без столбцов SP и VER сохраняются серые реквизиты шаблона, при ручной правке сохраняется новый код',async t=>{
+    const p=await protocol(t,'api','verification-protocol.docx');
+    await table(p,'MP-API-9050/26\t19.12.2026\tОбразец А\t0123456');
+    await cell(p,1,0).focus();
+    await p.keyboard.press('Control+v');
+    const before=await word(p);
+    for(const [col,code] of [[4,'SP-API-001-01'],[5,'VER-API-000/1']]) {
+      const field=cell(p,1,col);
+      assert.equal(await field.inputValue(),'');
+      assert.equal(await field.getAttribute('placeholder'),code);
+      assert.deepEqual(before[col],[code]);
+      assert.equal(await field.evaluate(e=>e.classList.contains('st-keep')),false);
+    }
+    await cell(p,1,5).fill('VER-API-111/3');
+    assert.deepEqual((await word(p))[5],['VER-API-111/3']);
+    await cell(p,1,5).fill('');
+    assert.deepEqual((await word(p))[5],['']);
+  });
+
+  await t.test('Стерильность — A–J, смешанные номера, разные даты, связанные таблицы Word',async t=>{
+    const p=await protocol(t,'oth','sterility-layout.docx');
+    const line=(key,qty='25 шт',date='19.12.2026 (09:50)')=>[
+      date,'01549-IP/26-BFS1','Образец А (конец наполнения)','0321226','FP-259','Иванов М.И.',
+      key,'18.12.2026','н/п',qty
+    ].join('\t');
+    const paste=async (rows,start=1,plain=false)=>{
+      if(plain)await p.evaluate(s=>navigator.clipboard.writeText(s),rows.join('\r\n'));
+      else await table(p,rows.join('\n'));
+      await cell(p,start,0).focus();
+      await p.keyboard.press('Control+v');
+    };
+    const a='ST-BFS1-IP-9124/26',b='ST-BFS2-IP-9125/26',c='ST-ХИМ2-IP-9126/26';
+    const other=[line('BB-BFS1-IP-9124/26'),line('BE-BFS1-IP-9124/26')];
+    const verify = async keys=>{
+      const output=await p.evaluate(async()=>{
+        ST.view=-2;stRender();
+        const entry=stZipRead(await (await stBuild({})).arrayBuffer()).find(item=>item.name==='word/document.xml');
+        const doc=new DOMParser().parseFromString(new TextDecoder().decode(await stInflate(entry)),'application/xml');
+        const read=xml=>Array.from(xml.getElementsByTagNameNS(ST_W,'tbl'),t=>stRowsOf(t).map(row=>stTcText(stCellAt(row,0))).filter(x=>/^ST-/.test(x)));
+        return [read(doc),read(ST.pv.doc),doc.documentElement.textContent];
+      });
+      assert.deepEqual(output[0],[keys,keys,keys,keys]);
+      assert.deepEqual(output[1],output[0]);
+      assert.doesNotMatch(output[2],/Иванов|FP-259|01549-IP|BB-|BE-|09:50|18\.12\.2026|ST-DEMO/);
+      assert.match(output[2],/Служебное поле/);
+      assert.equal(output[2].split('☐ Вариант один').length-1,keys.length);
+      assert.equal(output[2].split('Контроль образца').length-1,keys.length*2);
+    };
+    await paste([line(a)]);
+    const doc=await word(p);
+    assert.deepEqual(doc.slice(0,5).map(col=>col[0]),[a,'19.12.2026','Образец А (конец наполнения)','0321226','25 шт']);
+    await verify([a]);
+    await paste(other);
+    await verify([a]);
+    await paste([other[0],line(a),other[1],line(b,'20 мл'),line(c)]);
+    await verify([a,b,c]);
+    assert.deepEqual((await word(p))[4],['25 шт','20 мл','25 шт']);
+    await paste([line(c,'18 шт','"19.12.2026\n(09:50)"')],2,true);
+    assert.deepEqual((await word(p))[1],['19.12.2026','19.12.2026','19.12.2026']);
+    assert.deepEqual((await word(p))[4],['25 шт','18 шт','25 шт']);
+    await p.keyboard.press('Control+z');
+    await verify([a,b,c]);
+    const keys=Array.from({length:7},(_,i)=>'ST-BFS3-IP-000'+i+'/26');
+    await paste(keys.map(k=>line(k)));
+    await verify(keys);
+    await paste([line(a,'25 шт','19.12.2026\n(09:50)')],1,true);
+    await verify([a]);
+    const header=['Дата получения','Код','Наименование','Серия','Идентификационный код','ФИО','Регистрационный номер','Дата изготовления','Прочее','Количество'];
+    await paste([header.join('\t'),line(b),other[1]]);
+    await verify([b]);
+    await paste([line(a).replace(a,'')]);
+    await verify([b]);
+  });
+
 
   await t.test('Две вкладки не перезаписывают правки при переходе и перезагрузке', async t => {
     const a = await open(t);
