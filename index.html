@@ -18,7 +18,7 @@
   }
   let away = document.hidden;
   function showFilm(late) {
-    const url = 'farewell.html?v=2.0.12&entry=' + (late ? 'late' : 'live');
+    const url = 'farewell.html?v=2.0.13&entry=' + (late ? 'late' : 'live');
     // Не выгружаем открытый документ и не трогаем данные пользователя.
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -119,8 +119,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="incubata-build" content="202612200805">
-<meta name="incubata-version" content="2.0.12">
+<meta name="incubata-build" content="202612201244">
+<meta name="incubata-version" content="2.0.13">
 <meta name="application-name" content="Incubata">
 <meta name="apple-mobile-web-app-title" content="Incubata">
 <meta name="theme-color" content="#FFFFFF">
@@ -1427,7 +1427,7 @@ html.lowfx .grl-logo *{animation-duration:3.2s}
 <div class="ny-gifts" aria-hidden="true"><svg viewBox="0 0 300 74"><ellipse cx="150" cy="70" rx="138" ry="4" fill="#000" opacity=".06"/><rect x="54" y="30" width="56" height="40" rx="5" fill="#E5484D"/><rect x="50" y="24" width="64" height="12" rx="4" fill="#F0616A"/><rect x="78" y="24" width="8" height="46" fill="#F2C14E"/><path d="M82 24C74 12 62 14 66 22C69 26 78 25 82 24ZM82 24C90 12 102 14 98 22C95 26 86 25 82 24Z" fill="#F2C14E" stroke="#D49A1C" stroke-width="1"/><rect x="112" y="40" width="44" height="30" rx="4" fill="#8B5CF6"/><rect x="109" y="35" width="50" height="9" rx="3" fill="#A07BF7"/><rect x="130" y="35" width="7" height="35" fill="#fff" opacity=".9"/><path d="M133.5 35C127 26 118 28 121 34C123 37 130 36 133.5 35ZM133.5 35C140 26 149 28 146 34C144 37 137 36 133.5 35Z" fill="#fff" stroke="#DCD3F7" stroke-width="1"/><rect x="160" y="48" width="32" height="22" rx="3.5" fill="#2E9B5B"/><rect x="158" y="44" width="36" height="7" rx="2.5" fill="#3DB26D"/><rect x="173" y="44" width="6" height="26" fill="#E5484D"/><circle cx="166" cy="58" r="1.6" fill="#fff" opacity=".7"/><circle cx="186" cy="62" r="1.6" fill="#fff" opacity=".7"/><circle cx="167" cy="66" r="1.3" fill="#fff" opacity=".7"/><rect x="196" y="26" width="30" height="44" rx="4" fill="#5B8DEF"/><rect x="193" y="21" width="36" height="9" rx="3" fill="#77A2F3"/><rect x="208" y="21" width="6" height="49" fill="#F2C14E"/><circle cx="211" cy="19" r="4" fill="#F2C14E" stroke="#D49A1C" stroke-width="1"/><circle cx="36" cy="62" r="8" fill="#F2C14E"/><rect x="33" y="51" width="6" height="4" rx="1" fill="#C9CED8"/><path d="M31 60a6 6 0 0 1 5-4" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/><circle cx="244" cy="64" r="6" fill="#E5484D"/><rect x="241.6" y="55.6" width="4.8" height="3.4" rx="1" fill="#C9CED8"/><path d="M262 40v14M255 47h14M257 42l10 10M267 42l-10 10" stroke="#B9C6E4" stroke-width="1.6" stroke-linecap="round"/><path d="M24 30v10M19 35h10M20.5 31.5l7 7M27.5 31.5l-7 7" stroke="#C9D3EC" stroke-width="1.4" stroke-linecap="round"/></svg></div>
 <p><span class="app-dim">Разработчик</span> <b class="app-nick">Bogdpl</b><span class="app-dim">. Если что-то сломалось или есть идея, пишите:</span> <span class="app-links"><a href="https://t.me/Poletaev_bd" target="_blank" rel="noopener noreferrer"><svg class="app-li" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="app-tg" x1="16" y1="2" x2="16" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#37BBFE"/><stop offset="1" stop-color="#007DBB"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="url(#app-tg)"/><path d="M22.9866 10.2088C23.1112 9.40332 22.3454 8.76755 21.6292 9.082L7.36482 15.3448C6.85123 15.5703 6.8888 16.3483 7.42147 16.5179L10.3631 17.4547C10.9246 17.6335 11.5325 17.541 12.0228 17.2023L18.655 12.6203C18.855 12.4821 19.073 12.7665 18.9021 12.9426L14.1281 17.8646C13.665 18.3421 13.7569 19.1512 14.314 19.5005L19.659 22.8523C20.2585 23.2282 21.0297 22.8506 21.1418 22.1261L22.9866 10.2088Z" fill="#fff"/></svg>Telegram</a><a href="https://max.ru/u/f9LHodD0cOI_3T_iyaHHLMPdL3g-_I2YEGhGAXsfeDtPBoJEjEvW-_ehfoQ" target="_blank" rel="noopener noreferrer"><svg class="app-li" viewBox="0 0 1000 1000" aria-hidden="true"><defs><linearGradient id="app-mx-b"><stop offset="0" stop-color="#00f"/><stop offset="1" stop-opacity="0"/></linearGradient><linearGradient id="app-mx-a"><stop offset="0" stop-color="#4cf"/><stop offset=".662" stop-color="#53e"/><stop offset="1" stop-color="#93d"/></linearGradient><linearGradient id="app-mx-c" x1="117.847" x2="1000" y1="760.536" y2="500" gradientUnits="userSpaceOnUse" href="#app-mx-a"/><radialGradient id="app-mx-d" cx="-87.392" cy="1166.116" r="500" fx="-87.392" fy="1166.116" gradientTransform="rotate(51.356 1551.478 559.3)scale(2.42703433 1)" gradientUnits="userSpaceOnUse" href="#app-mx-b"/></defs><rect width="1000" height="1000" fill="url(#app-mx-c)" ry="249.681"/><rect width="1000" height="1000" fill="url(#app-mx-d)" ry="249.681"/><path fill="#fff" fill-rule="evenodd" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z" clip-rule="evenodd"/></svg>MAX</a></span></p>
 <p class="ny-snowp"><button type="button" class="ny-snowb" id="nySnowBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg><span>Снег</span></button></p>
-<span id="draftStatus"></span><p class="app-ver"><button type="button" class="app-vn" id="verBtn" aria-haspopup="dialog" title="Что изменилось">Версия Incubata 2.0.12 от 20.12.26</button><span class="app-dev" hidden> · режим разработчика · <button type="button" class="link" id="devOff">выключить</button></span></p>
+<span id="draftStatus"></span><p class="app-ver"><button type="button" class="app-vn" id="verBtn" aria-haspopup="dialog" title="Что изменилось">Версия Incubata 2.0.13 от 20.12.26</button><span class="app-dev" hidden> · режим разработчика · <button type="button" class="link" id="devOff">выключить</button></span></p>
 <div class="cd" id="cd" hidden><b class="cd-t" id="cdT">0:00:00</b><span class="cd-l">до конца</span></div>
 </footer>
 </div>
@@ -3752,19 +3752,37 @@ const lvLiqOf=t=>[...new Set(t.map(e=>e.liq||"fbr"))],lvLiqGroup=t=>{const e=lvL
 const LV_BRACE='<svg class="br" viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1Q7 1 7 9V42Q7 50 11 50Q7 50 7 58V91Q7 99 1 99" vector-effect="non-scaling-stroke"/></svg>';
 // На лицевой стороне — введённые объёмы в порядке выбора. Итоги остаются на обороте.
 function lvLiquidDetails(sample) {
-  if (!sample.wx?.length || lvIpFree(sample) || !hasWashFields(sample)) return "";
+  if (!sample.wx?.length || lvWashStyle(sample)!=="standard") return "";
   const parts = washEntries(sample).filter(entry=>entry.n>0).map(({liq,n},index)=>{
     const name = liq==="nacl" ? "NaCL" : liqName(liq);
     return `<span>${index?"+":""}<b>${n * BIO.washPortionMl}мл</b> ${esc(name)}</span>`;
   });
   return parts.length ? `<small class="lv-liquids">${parts.join("")}</small>` : "";
 }
-// Mirror the form values in order. Never derive a count from a volume or a group total.
+// Меняем только подписи на лицевой стороне. Для каждого номера используем его собственные поля.
+function lvWashStyle(sample) {
+  if (!hasWashFields(sample) || lvIpFree(sample)) return "hidden";
+  if (isBB(sample)) {
+    const site=bbText(sample.code).replace(PREFIX_RE,"").replace(/[\s._-]*(\d+)/,"$1");
+    if (/^(?:[BВ]FS|[БВ]ФС)[12](?!\d)/u.test(site)) return "hidden";
+    if (/^(?:[BВ]FS3|[БВ]ФС3|[XХ]И[MМ][123])(?!\d)/u.test(site)) return "named";
+  } else if (sample.bio && !isDez(sample)) return "named";
+  return "standard";
+}
 function lvWashLabel(sample,compact=false) {
-  if (!hasWashFields(sample) || lvIpFree(sample)) return "";
-  const counts=washEntries(sample).map(entry=>entry.n);
-  if (!counts.length || !counts.every(Number.isInteger)) return "";
-  const value=counts.join("+");
+  const style=lvWashStyle(sample);
+  if (style==="hidden") return "";
+  const entries=washEntries(sample);
+  if (!entries.length || !entries.every(({n})=>Number.isInteger(n))) return "";
+  if (style==="named") {
+    const pairs=entries.map(({n,liq})=>{
+      const label=WLIQ.find(([key])=>key===liq)?.[1];
+      return n===0 ? "Пром. 0" : label ? n+"×"+label : String(n);
+    });
+    const text=pairs.map((pair,i)=>'<span>'+(i?'+':'')+esc(pair)+'</span>').join("");
+    return '<small class="lv-wash-count lv-wash-named" aria-label="Промывок '+esc(pairs.join(" + "))+'">'+text+'</small>';
+  }
+  const value=entries.map(({n})=>n).join("+");
   return `<small class="lv-wash-count" aria-label="Промывок ${value}">${compact?"Пром.":"Промывок"} <b>${value}</b></small>`;
 }
 function lvBlockHTML(t,e){const s=[],J=new Map;e.forEach(l=>l.jars.forEach(a=>a.forEach((r,i)=>J.set(r.id,a.length<2?"":i===0?"lj-a":i===a.length-1?"lj-c":"lj-b"))));const H=[...J.values()].some(Boolean);e.forEach(group=>{
@@ -3812,11 +3830,16 @@ return`<div class="lvh${times.length?" lv-with-times":""}"><b>Посев</b>${ti
 .lvn .gh{visibility:hidden}
 .lv-code{display:inline-block;max-width:12em;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
 /* Reserve both markers even when a label adds a second line. */
-.lvt:has(.br,.dash) .lv-code{width:3.85em}
+.lvt:has(.br,.dash) .lvn{text-align:right;padding-left:.32em!important;padding-right:.2em}
+.lvt:has(.br,.dash) .lv-code{width:3.3em}
+.lvt:has(.br,.dash):not(:has(.lvj)) .lv-code{width:auto;max-width:3.3em}
 .lvn:has(.lv-wash-count){white-space:normal}
 .lv-wash-count{display:inline-block;margin-left:.65em;font-size:.75em;line-height:1.15;vertical-align:middle;font-weight:400;color:#494951;white-space:nowrap}
 .lv-wash-count b{font-weight:600;color:#23232b}
-.lvt:has(.br,.dash) .lv-wash-count{display:block;width:max-content;margin:0;font-size:.7em;line-height:1.04;letter-spacing:-.02em}
+.lvt:has(.br,.dash) .lv-wash-count{display:block;width:max-content;margin:0 0 0 auto;font-size:.65em;line-height:1.1;letter-spacing:-.025em}
+.lvn .lv-wash-named{display:inline-flex;flex-wrap:wrap;max-width:100%;margin-left:.5em;gap:0 .14em;line-height:1.15;font-size:.73em}
+.lvt:has(.br,.dash) .lv-wash-named{display:flex;justify-content:flex-end;max-width:5.07em;line-height:1.16}
+.lv-wash-named span{white-space:nowrap}
 .lv-code .lv-note{display:block;color:#44444d;font-size:.81em;line-height:1.16;font-weight:400}
 .lvt:has(.br,.dash) .lvn>.lvq{display:block;white-space:normal;overflow-wrap:anywhere;max-width:5.3em;margin-left:0}
 .lvbr:not(:empty){min-width:.75em}
@@ -3829,7 +3852,7 @@ return`<div class="lvh${times.length?" lv-with-times":""}"><b>Посев</b>${ti
 .lvbr{position:relative;width:.75em;padding:0!important}
 .lvbr .br{position:absolute;left:0;top:.15em;bottom:.15em;width:.75em;height:calc(100% - .3em);fill:none;stroke:#14141a;stroke-width:1.4px}
 .lvbr .dash{display:block;width:.6em;border-top:1.4px solid #14141a;margin-left:.1em}
-.lvm{font-size:.86em;line-height:1.25;padding-left:.35em!important}
+.lvm{font-size:.86em;line-height:1.25;padding-left:.22em!important}
 .lvm span{display:block;white-space:nowrap}
 .lvm .lvq{font-weight:400;font-style:italic;color:#55555f}
 .lvn .lvq{margin-left:.35em;font-size:.78em;font-style:italic;color:#55555f}
@@ -3940,6 +3963,11 @@ function lvOpen(){if(!DESK.matches||!washPlanReady())return;if(!state.samples.le
 }
 // Список изменений по версиям: открывается кликом по номеру версии внизу страницы.
 const INCUBATA_CHANGES=[
+  ["2.0.13","20.12.26",[
+    "В плане у BFS1 и BFS2 скрыты подписи промывок. У BFS3, ХИМ1–3 и препаратов с мембранной фильтрацией рядом с номером видны количество и название выбранной жидкости.",
+    "В печатном плане номера проб стоят ближе к тире и фигурным скобкам. Длинные пометки переносятся внутри своей строки.",
+    "В прощании Борис плавно поворачивается и идёт к закату. Для этой сцены использована та же 3D-модель, что и в фильме."
+  ]],
   ["2.0.12","20.12.26",[
     "Если вы пропустили конец отсчёта, Борис дождётся вас. Нажмите «Завершение», чтобы посмотреть прощание.",
     "В плане рядом с номером пробы мелким шрифтом показано выбранное число промывок. Для нескольких строк значения идут в порядке выбора."

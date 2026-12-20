@@ -22,7 +22,9 @@ test('Печать — длинная подпись не сжимает ско�
     between('const PREFIX_RE =','const prefixName ='),
     between('function lvCodes(','const lvLiqOf='),
     between("const LV_BRACE=",';\n')+';',
-    between('function lvWashLabel(','const lvToday='),
+    between('const sampleDashes =','function prefixOf('),
+    between('const bbText =','const BB_SEP ='),
+    between('function lvLiquidDetails(','const lvToday='),
     between('function lvFit(','const LV_CSS=')
   ].join('\n')});
   await page.evaluate(()=>{
@@ -31,20 +33,23 @@ test('Печать — длинная подпись не сжимает ско�
       prefixName:identity,esc:x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;'),
       lvCat:r=>r.category,lvCatHTML:identity,isVial:()=>false,lvLiqOf:()=>[],
       hasWashFields:r=>!!r.visible,lvIpFree:r=>!!r.skipped,
-      washEntries:r=>r.chosen.map(n=>({n})),
-      lvLiquidDetails:()=>'',lvLiqRow:()=>'',lvLiqGroup:()=>'',
+      isBB:r=>!!r.bb,isDez:r=>!!r.dez,
+      WLIQ:[['nacl','NaCl'],['ns','NS'],['nsl','NSL'],['pf2','ПЖ №2'],['pep5','PEP5']],
+      washEntries:r=>r.chosen.map((n,i)=>({n,liq:r.selected?.[i]})),
+      lvLiqRow:()=>'',lvLiqGroup:()=>'',
       lvGroupMediaHTML:g=>g.plain?"":'<span>Группа № 123</span><span>Заметка</span>'
     });
   });
-  async function measure(code,count=3,choices=[],plain=false){
-    return page.evaluate(({code,count,choices,plain})=>{
+  async function measure(code,count=3,choices=[],plain=false,extra=null){
+    return page.evaluate(({code,count,choices,plain,extra})=>{
       const groups=Array.from({length:count},(_,i)=>{
         const rows=Array.from({length:3},(_,j)=>({id:i*3+j,code:i||j?'API-'+(2321+i*3+j):code,category:i===0?'3А':'4.2'}));
         rows.forEach((row,j)=>{
           row.chosen=choices[j]||[];
           row.visible=!!choices[j];
+          if (extra) Object.assign(row,extra,{wx:row.chosen.slice(1)});
         });
-        return {rows,jars:[rows],plain};
+        return {rows,jars:extra?.separate?rows.map(r=>[r]):[rows],plain};
       });
       const section=lvBlockHTML('API',groups);
       document.body.innerHTML='<div class="lvx"><div class="lvp lvp-front"><div class="lvin"><div class="lvcols">'+section+'</div></div></div></div>';
@@ -55,6 +60,13 @@ test('Печать — длинная подпись не сжимает ско�
       const round=x=>Math.round(x/em*100)/100;
       const pos=el=>el.getBoundingClientRect();
       return {
+        gaps:[...table.querySelectorAll('.lvbr:has(svg,.dash)')].map(marker=>{
+          const row=marker.closest('tr'),code=row.querySelector('.lv-code');
+          const range=document.createRange();
+          range.selectNodeContents(code);
+          const edge=row.querySelector('.lvj')||marker;
+          return round(pos(edge).left-range.getBoundingClientRect().right);
+        }),
         label:table.querySelector('.lv-code').textContent,
         labels:[...table.querySelectorAll('.lvn')].map(c=>c.querySelector('.lv-wash-count')?.textContent||''),
         clipped:[...table.querySelectorAll('.lv-wash-count')].some(l=>pos(l).right>pos(l.parentNode).right+1 || l.scrollWidth>l.clientWidth+1),
@@ -66,11 +78,16 @@ test('Печать — длинная подпись не сжимает ско�
         }),
         tooWide:[...table.querySelectorAll('.lvn')].some(c=>c.scrollWidth>c.clientWidth+1)
       };
-    },{code,count,choices,plain});
+    },{code,count,choices,plain,extra});
   }
   for(const medium of ['screen','print']){
     await page.emulateMedia({media:medium});
     const short=await measure('API-2321');
+    const separate=await measure('API-2425',3,[],false,{separate:true});
+    for(const result of [short,separate]){
+      assert.equal(result.gaps.length,3);
+      assert.ok(result.gaps.every(g=>g>.05 && g<.35), 'Номер близко к скобке без наложения');
+    }
     for(const code of ['API-2321/1 неофиц.','API-2321/1 неофициальная запись','API-2321/1-длиннаяприпискабезпробелов']){
       const long=await measure(code);
       assert.equal(long.label,code.replace('API-',''));
@@ -88,6 +105,24 @@ test('Печать — длинная подпись не сжимает ско�
       assert.deepEqual(labels.labels,Array(3).fill([title+' 0',title+' 2+1','']).flat());
       assert.ok(!labels.clipped && !labels.overflow && !labels.tooWide);
       if(!plain) assert.deepEqual(labels.brackets,short.brackets);
+    }
+    const sites=await page.evaluate(()=>{
+      const sample={visible:true,bb:true,chosen:[2,1],selected:['ns','nacl'],wx:[{}]};
+      return ['BB-BFS1-0980','BB-BFS2-IP-0980/26','ВВ–БФС 2–0980','BB-BFS3-0012','BB-ХИМ1-0123',
+        'BB-XИM2-0011','BB-ХИМ-3-IP-0005/26','BB-BFS12-0091'].map(code=>{
+        const row={...sample,code};
+        const el=document.createElement('div');
+        el.innerHTML=lvWashLabel(row);
+        return [el.textContent,lvWashStyle(row)==='standard'?'standard':lvLiquidDetails(row)];
+      });
+    });
+    assert.deepEqual(sites,[...Array(3).fill(['','']),...Array(4).fill(['2×NS+1×NaCl','']),['Промывок 2+1','standard']]);
+    for(const plain of [true,false]){
+      const filtered=await measure('FP-1234',3,[[1],[1,1],[1,1,1]],plain,{bio:true,selected:['nacl','pf2','pep5']});
+      assert.deepEqual(filtered.labels,Array(3).fill(['1×NaCl','1×NaCl+1×ПЖ №2','1×NaCl+1×ПЖ №2+1×PEP5']).flat());
+      assert.ok(filtered.gaps.every(g=>g>.05 && g<.35));
+      assert.ok(!filtered.clipped && !filtered.overflow && !filtered.tooWide);
+      if(!plain)assert.deepEqual(filtered.brackets,short.brackets);
     }
     const absent=await page.evaluate(()=>[
       lvWashLabel({visible:true,chosen:[]}),lvWashLabel({visible:false,chosen:[2]}),

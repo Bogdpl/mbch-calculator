@@ -21,7 +21,7 @@ button{border:1px solid #ffffff36;background:#ffffff0d;padding:11px 22px;border-
 button:hover{background:#ffffff1a}
 button:focus-visible,a:focus-visible{outline:2px solid #cfafff;outline-offset:6px}
 a{display:block;margin:20px auto;text-underline-offset:4px}
-video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#film{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 #sound{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));background:#130e1ed9;font-size:14px}
 @media (max-height:430px){#card svg{height:44px}h1{margin-top:10px}p{margin-bottom:16px}}
 @media (prefers-reduced-motion:no-preference){section{animation:appear .65s ease-out}@keyframes appear{from{opacity:0;transform:translateY(5px)}}}
@@ -40,7 +40,7 @@ video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;backgroun
   background:radial-gradient(ellipse at 50% 53%,#57314b66,transparent 60%),
     radial-gradient(ellipse at 50% 100%,#322344,#151120 72%,#0e0d16);
 }
-#dusk{width:min(72%,32vh,252px);height:auto;display:block;margin:auto;border-radius:50%;
+#dusk{width:min(72%,32vh,252px);aspect-ratio:1;object-fit:cover;background:#372540;pointer-events:none;display:block;margin:auto;border-radius:50%;
   box-shadow:0 0 0 1px #ffd6b757,0 0 0 7px #ffd5ae08,0 14px 36px #130a1d66}
 #late h1{font-size:clamp(31px,5.3vh,44px);margin:26px 0 10px;letter-spacing:-.035em;color:#fff4e8}
 #late p{font-size:15px;line-height:1.55;margin-bottom:25px;color:#d9cfe5}
@@ -52,8 +52,9 @@ video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;backgroun
 #finish:disabled{cursor:default}
 #late.departing button{opacity:0;pointer-events:none}
 #late.departing .letter{opacity:0;transform:translateY(8px)}
-#late.departing #dusk{transform:translateY(min(12vh,94px)) scale(1.17)}
+#late.departing #dusk{transform:translateY(93px) scale(1.55)}
 #late.departing{border-color:transparent}
+#late.fade{opacity:0}
 #late.departing::before{opacity:0}
 @media (prefers-reduced-motion:no-preference){
   #late .letter{transition:opacity .55s,transform .6s}
@@ -66,134 +67,14 @@ video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;backgroun
   #late{display:flex;width:min(620px,96%);align-items:center;justify-content:space-evenly;gap:20px;padding:22px}
   #late h1{margin-top:0}#late p{font-size:14px;margin-bottom:16px}
   #dusk{width:min(40%,54vh);margin:0}
-  #late.departing #dusk{transform:translateX(calc(50% + 28px)) scale(1.18)}
+  #late.departing #dusk{transform:translateX(64%) scale(1.25)}
 }
 </style>
 </head>
 <body>
 <main id="farewell">
   <section id="late" hidden role="dialog" aria-modal="true" aria-labelledby="goodbye" aria-describedby="note">
-    <svg id="dusk" viewBox="0 0 400 400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky" x2="0" y2="1">
-          <stop stop-color="#292553"/><stop offset=".23" stop-color="#995184"/>
-          <stop offset=".39" stop-color="#fd8972"/><stop offset=".5" stop-color="#ffca80"/>
-          <stop offset=".63" stop-color="#ef8972"/><stop offset="1" stop-color="#37213d"/>
-        </linearGradient>
-        <radialGradient id="halo">
-          <stop stop-color="#fff5ac"/><stop offset=".34" stop-color="#ffcd69" stop-opacity=".85"/>
-          <stop offset="1" stop-color="#ff7448" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="land" x2="0" y2="1"><stop stop-color="#99516e"/><stop offset="1" stop-color="#221936"/></linearGradient>
-        <linearGradient id="road" x2="0" y2="1"><stop stop-color="#ffdc8d"/><stop offset=".5" stop-color="#c47577"/><stop offset="1" stop-color="#834e6c"/></linearGradient>
-        <linearGradient id="fur" x1=".2" y1="0" x2=".35" y2="1">
-          <stop stop-color="#ffbd56"/><stop offset=".38" stop-color="#f98a38"/><stop offset=".81" stop-color="#d65e30"/><stop offset="1" stop-color="#9f4235"/>
-        </linearGradient>
-        <linearGradient id="coat" x1="0" y1=".1" x2="1" y2=".6">
-          <stop stop-color="#fff3cd"/><stop offset=".55" stop-color="#eed9d7"/><stop offset="1" stop-color="#b899b6"/>
-        </linearGradient>
-        <linearGradient id="glass" x2=".36" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".58" stop-color="#ffefef" stop-opacity="0"/><stop offset="1" stop-color="#8f74dc" stop-opacity=".18"/></linearGradient>
-        <path id="faceShape" d="M-94 -6C-94 -49 -60 -77 0 -77S94 -49 94 -6L103 3L94 5L101 16L91 17C86 47 48 69 0 69S-86 47 -91 17L-101 16L-94 5L-103 3Z"/>
-        <clipPath id="mask"><use href="#faceShape"/></clipPath>
-        <g id="ear">
-          <path d="M-88 -10Q-108 -98 -98 -99Q-78 -101 -32 -66Z" fill="url(#fur)" stroke="#ffce7e" stroke-width="2"/>
-          <path class="inside" d="M-85 -34Q-97 -86 -92 -88Q-79 -86 -52 -65Z" fill="#ca504a"/>
-        </g>
-        <g id="eye">
-          <ellipse rx="25" ry="27" fill="#fff4e4"/>
-          <ellipse rx="21" ry="25" cy="-1" cx="2" fill="#70343a"/>
-          <ellipse rx="18.5" ry="21" cy="-3" cx="2" fill="#291a30"/>
-          <circle cx="-6" cy="-14" r="6.8" fill="#fffef0"/><circle cx="10" cy="5" r="2.6" fill="#ffd89b"/>
-          <path d="M-24 -9Q-14 -36 15 -24" stroke="#542530" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </g>
-        <g id="lens">
-          <circle r="39" cy="2" fill="#582533" opacity=".23"/>
-          <circle r="38" fill="url(#glass)" stroke="#302036" stroke-width="5"/>
-          <path d="M-37 -14A40 40 0 0 1 11 -38" fill="none" stroke="#ffde9c" stroke-width="1.8"/>
-          <path d="M-31 -14Q-27 -25 -13 -30" fill="none" stroke="#fff9ee" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
-        </g>
-        <path id="spark" d="M0 -7Q.9 -1 5 0Q1 1 0 7Q-1 1 -5 0Q-1 -1 0 -7" fill="#ffe4ae"/>
-        <path id="grass" d="M0 0q1 -28 -11 -48q11 12 13 29q3 -22 14 -33q-8 15 -10 39q6 -13 14 -15L6 0Z"/>
-      </defs>
-      <rect width="400" height="400" fill="url(#sky)"/>
-      <circle cx="244" cy="174" r="169" fill="url(#halo)"/>
-      <g fill="#fff1d8" opacity=".9">
-        <circle cx="120" cy="64" r="1.2"/><circle cx="190" cy="32" r="1.4"/><circle cx="261" cy="67" r="1.1"/><circle cx="316" cy="87" r="1.3"/>
-        <circle cx="201" cy="91" r="1"/><circle cx="73" cy="117" r="1.4"/><circle cx="255" cy="28" r=".9"/>
-        <circle cx="89" cy="71" r="1"/><circle cx="155" cy="43" r=".9"/>
-        <use href="#spark" x="146" y="77"/><use href="#spark" x="230" y="47"/><use href="#spark" x="296" y="98"/>
-      </g>
-      <g id="clouds" fill="#ffd395" opacity=".48">
-        <path d="M-40 125Q92 108 164 122L85 124L121 128Z M215 105Q273 95 306 99L410 90L420 98Z"/>
-        <path d="M260 144Q340 133 379 138L441 137V144Z M48 152L184 146L147 152Z"/>
-      </g>
-      <circle cx="244" cy="175" r="36" fill="#fff4bc"/>
-      <path d="M0 176L56 149L132 174L164 161L226 194L285 194L336 161L393 173L420 146V204H0Z" fill="#d67072"/>
-      <path d="M0 136Q71 145 118 177L196 200H0ZM296 200L365 169L410 160V200Z" fill="#955179"/>
-      <path d="M196 201H292L231 205L284 207L204 212L265 215L239 219L269 223L203 227L260 232H188L227 219L206 217L243 210L194 208L225 205Z" fill="#fff6bb" opacity=".82"/>
-      <path d="M0 173Q93 190 190 223L225 230Q285 211 400 188V400H0Z" fill="url(#land)"/>
-      <path d="M221 229C222 238 116 247 139 279C162 311 293 329 67 400H349C372 321 177 298 168 273C160 253 236 242 226 229Z" fill="url(#road)"/>
-      <g fill="#392340">
-        <path d="M0 227Q85 237 128 293L171 323L100 400H0ZM400 227Q347 254 259 277L355 342L377 400H400Z"/>
-        <use href="#grass" x="68" y="264"/><use href="#grass" x="45" y="255"/><use href="#grass" x="98" y="286"/>
-        <use href="#grass" x="325" y="269"/><use href="#grass" x="340" y="293"/><use href="#grass" x="375" y="242"/>
-      </g>
-      <path fill="#221830" d="M0 256Q132 285 160 363L91 400H0ZM400 242Q332 300 267 312L340 400H400Z"/>
-      <g id="walker" transform="translate(200 210) scale(1.22)">
-        <ellipse cy="222" rx="64" ry="9" fill="#421f36" opacity=".38"/>
-        <g id="feet" fill="#8c3d35" stroke="#ffae56" stroke-width="2">
-          <rect x="-32" y="164" width="25" height="58" rx="12"/><rect x="7" y="164" width="25" height="58" rx="12"/>
-        </g>
-        <g id="torso">
-          <g id="arms" fill="url(#coat)" stroke="#ffe0ad" stroke-width="2">
-            <g><circle cx="-60" cy="157" r="14" fill="url(#fur)"/><path d="M-29 68Q-75 81 -74 145Q-61 155 -44 147L-19 83Z"/></g>
-            <g><circle cx="60" cy="157" r="14" fill="url(#fur)"/><path d="M29 68Q75 81 74 145Q61 155 44 147L19 83Z"/></g>
-          </g>
-          <path d="M-29 54Q-47 63 -48 104L-53 181Q0 198 53 181L48 104Q47 63 29 54Z" fill="url(#coat)" stroke="#ffd394" stroke-width="2"/>
-          <g id="lapel">
-            <path d="M-20 62H20L0 117Z" fill="#544066"/>
-            <path d="M-29 61L-43 84L-30 87L-33 96L0 121L33 96L30 87L43 84L29 61L0 116Z" fill="#fff9e9"/>
-            <circle cy="133" r="3" fill="#9d7e99"/><circle cy="158" r="3" fill="#9d7e99"/>
-            <path d="M14 109H40V130L27 135L14 130Z" fill="#fff5e0"/><path d="M27 114V128M20 121H34" stroke="#c76565" stroke-width="4"/>
-          </g>
-          <g id="tail" fill="none" stroke-linecap="round" opacity="0">
-            <path d="M0 164C-34 192 -65 196 -87 172S-92 125 -110 127" stroke="#ae4e36" stroke-width="24"/>
-            <path d="M0 164C-34 192 -65 196 -87 172S-92 125 -110 127" stroke="#f08e3c" stroke-width="21" stroke-dasharray="31 11"/>
-            <path d="M-98 144Q-101 127 -110 127" stroke="#ffe3a9" stroke-width="22"/>
-          </g>
-          <g id="head">
-            <g id="ears"><use href="#ear"/><use href="#ear" transform="scale(-1 1)"/></g>
-            <use href="#faceShape" fill="url(#fur)" stroke="#ffd07a" stroke-width="2"/>
-            <g clip-path="url(#mask)">
-              <g id="stripes" fill="#a64028">
-                <path d="M-12 -80Q-8 -47 0 -45Q8 -47 12 -80M-50 -80Q-44 -58 -33 -52L-30 -80M50 -80Q44 -58 33 -52L30 -80"/>
-                <path d="M-99 -14L-70 -2L-99 -4M-99 4L-74 13L-99 15M99 -14L70 -2L99 -4M99 4L74 13L99 15"/>
-              </g>
-              <g id="face">
-                <g id="eyes"><use href="#eye" x="-42" y="-3"/><use href="#eye" transform="translate(42 -3) scale(-1 1)"/></g>
-                <g fill="none" stroke="#623033" stroke-width="6" stroke-linecap="round">
-                  <path d="M-56 -47Q-42 -54 -30 -54M56 -47Q42 -54 30 -54"/>
-                </g>
-                <ellipse cy="38" rx="26" ry="16" fill="#ffd596"/>
-                <path d="M0 23C-24 8 -47 25 -37 39Q-26 51 0 43Q26 51 37 39C47 25 24 8 0 23Z" fill="#ffedc7"/>
-                <path d="M-11 43Q-6 46 0 40Q6 46 11 43" fill="none" stroke="#643039" stroke-linecap="round" stroke-width="2.6"/>
-                <path d="M-10 26Q-11 19 0 20Q11 19 10 26Q0 39 -10 26" fill="#953843"/>
-                <path d="M-6 23L1 22" stroke="#ffada0" stroke-linecap="round" stroke-width="2"/>
-                <path d="M-85 -17L-104 -24M85 -17L104 -24M-6 -5Q0 -11 6 -5" fill="none" stroke="#2e223a" stroke-width="5"/>
-                <use href="#lens" x="-42" y="-5"/><use href="#lens" x="42" y="-5"/>
-              </g>
-            </g>
-            <path id="whiskers" d="M-30 32L-111 24M-32 37Q-62 38 -105 48M30 32L111 24M32 37Q62 38 105 48" fill="none" stroke="#fff2cb" stroke-width="1.5" stroke-linecap="round"/>
-          </g>
-        </g>
-      </g>
-      <g id="fireflies" fill="#ffe8ab">
-        <circle cx="70" cy="287" r="2.2"/><circle cx="96" cy="326" r="1.8"/><circle cx="322" cy="290" r="1.5"/>
-        <circle cx="364" cy="219" r="1.3"/><circle cx="284" cy="332" r="2"/><circle cx="135" cy="362" r="1.3"/>
-        <circle cx="51" cy="237" r="1.8"/><circle cx="44" cy="202" r="1.2"/>
-      </g>
-      <circle id="glow" cx="240" cy="182" r="178" fill="url(#halo)" opacity="0"/>
-    </svg>
+    <video id="dusk" muted playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="letter">
       <h1 id="goodbye">Время вышло</h1>
       <p id="note">Incubata завершила работу.<br>Борис хочет с вами попрощаться.</p>
@@ -298,91 +179,70 @@ video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;backgroun
     } else if (!document.hidden && resume) start();
   });
   function waitForGoodbye() {
-    const late = byId('late'), finish = byId('finish');
+    const late = byId('late'), finish = byId('finish'), dusk = byId('dusk');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const children = id => Array.from(byId(id).children);
-    const ears = children('ears'), arms = children('arms'), feet = children('feet');
-    const flies = children('fireflies'), innerEar = document.querySelector('.inside');
-    const transform = (el, value) => el.setAttribute('transform', value);
-    const fade = (id, value) => byId(id).setAttribute('opacity', value);
-    function ease(t, from, to) {
-      const x = Math.max(0, Math.min(1, (t-from)/(to-from)));
-      return x*x*(3-2*x);
-    }
-    let time = 0, last = null, frame, departure = null, finished = false;
-    function draw(t) {
-      const d = departure === null ? 0 : t - departure;
-      const dip = Math.max(ease(t, .7, 2.3), ease(d, 0, .62));
-      const turn = ease(d, .58, 1.65), side = Math.sin(Math.PI*turn);
-      const zoom = ease(d, .32, 1.96);
-      const walk = ease(d, 1.56, 5.34);
-      const phase = 2*Math.PI*(d-1.6)*1.24;
-      const moving = ease(d, 1.56, 1.88)*(1-ease(d, 4.95, 5.34));
-      const step = Math.sin(phase)*moving;
-      const size = 1.22-.61*zoom-.46*walk;
-      const pathX = 200+5*zoom+19*walk-62*Math.sin(Math.PI*walk);
-      const ground = 480-167*zoom-81*walk;
-      transform(byId('walker'), 'translate('+pathX+' '+(ground-222*size)+') scale('+size+')');
-      transform(byId('torso'), 'translate('+step*4+' '+(-5*Math.abs(step)+1.4*Math.sin(t*2.7))+') scale('+(1-.24*side)+' 1)');
-      transform(byId('head'), 'translate('+side*17+' '+(dip*6+5*side)+') rotate('+(-dip*3*(1-turn)+step*2)+')');
-      ears.forEach((ear,i) => {
-        const sign = i ? -1 : 1;
-        transform(ear,'scale('+sign+' 1) rotate('+(-dip*36+turn*16+step*3)+' -71 -42)');
-        transform(feet[i],'translate('+(sign*side*15)+' '+(-Math.max(0,sign*step)*21)+')');
-        transform(arms[i],'rotate('+(-sign*(3+side*7)+step*12)+' 0 70)');
-      });
-      const blink = Math.max(1-ease(Math.abs((t%4.6)-1.48),.02,.16),ease(d,.29,.46)*(1-ease(d,.57,.72)));
-      transform(byId('eyes'),'scale(1 '+(1-.956*blink)+')');
-      transform(byId('face'),'translate('+turn*171+' '+(dip*4)+') scale('+(1-.43*side)+' 1)');
-      transform(byId('stripes'),'translate('+side*21+' 0)');
-      fade('whiskers',1-ease(d,.58,.96));
-      fade('lapel',1-ease(d,.8,1.22));
-      fade('tail',ease(d,1.08,1.54));
-      transform(byId('tail'),'rotate('+(step*11+6*Math.sin(t*3))+' 0 164)');
-      innerEar.setAttribute('opacity',1-ease(d,.94,1.37));
-      transform(byId('clouds'),'translate('+(Math.sin(t*.12)*18)+' 0)');
-      flies.forEach((fly,i) => {
-        transform(fly,'translate('+Math.sin(t+i)*4+' '+Math.cos(.8*t+i*2)*8+')');
-        fly.setAttribute('opacity',.65+.35*Math.sin(2*t+i*3));
-      });
-      fade('glow',ease(d,3.8,5.4)*.68);
-      if (d>4.9) late.style.opacity = 1-ease(d,4.9,5.5);
-    }
+    // В одном непрерывном плане первые две секунды отведены взгляду.
+    // На паузе не сбрасываем кадр, после клика продолжаем с той же позы.
+    const hold = 1.98;
+    let leaving = false, finished = false, stalled, callback;
     function playFilm() {
-      if (finished) return;
+      if (finished || !leaving) return;
       finished = true;
-      cancelAnimationFrame(frame);
+      clearTimeout(stalled);
+      if (callback !== undefined) dusk.cancelVideoFrameCallback(callback);
       document.removeEventListener('visibilitychange', schedule);
       reduced.removeEventListener('change', schedule);
+      dusk.pause();
       late.hidden = true;
       start();
     }
-    function tick(now) {
-      if (last !== null) time += (now-last)/1000;
-      last = now;
-      if (departure !== null && time-departure >= 5.5) return playFilm();
-      draw(time);
-      frame = requestAnimationFrame(tick);
+    function checkFrame() {
+      if (finished || document.hidden) return;
+      if (!leaving && dusk.currentTime >= hold) dusk.pause();
+      if (leaving && dusk.currentTime >= 7.38) late.classList.add('fade');
+    }
+    function frame() {
+      callback = undefined;
+      checkFrame();
+      if (!finished && !dusk.paused) callback = dusk.requestVideoFrameCallback(frame);
+    }
+    function guard() {
+      clearTimeout(stalled);
+      if (!finished && leaving && !document.hidden) stalled = setTimeout(playFilm, 12000);
     }
     function schedule() {
-      cancelAnimationFrame(frame);
-      last = null;
-      if (document.hidden) return;
-      if (reduced.matches) {
-        if (departure !== null) playFilm();
-        else draw(2.4);
-      } else frame = requestAnimationFrame(tick);
+      if (finished) return;
+      guard();
+      if (document.hidden || reduced.matches || dusk.error || dusk.ended) {
+        dusk.pause();
+        if (!document.hidden) playFilm();
+        return;
+      }
+      if (!leaving && dusk.currentTime >= hold) return;
+      if (!dusk.hasAttribute('src')) dusk.src = 'sunset.mp4';
+      dusk.play().catch(err => {
+        if (err.name !== 'AbortError' && !document.hidden) playFilm();
+      });
     }
+    dusk.addEventListener('playing', () => {
+      if (dusk.requestVideoFrameCallback && callback === undefined) {
+        callback = dusk.requestVideoFrameCallback(frame);
+      }
+    });
+    dusk.addEventListener('timeupdate', () => { checkFrame(); guard(); });
+    dusk.addEventListener('ended', playFilm);
+    dusk.addEventListener('error', playFilm);
     card.hidden = true;
     late.hidden = false;
+    dusk.poster = 'sunset.png';
     finish.addEventListener('click', () => {
-      departure = time;
+      leaving = true;
       finish.disabled = true;
       late.classList.add('departing');
-      if (reduced.matches) return playFilm();
-      // Буферизуем только после нажатия, пока Борис идёт к горизонту.
+      if (reduced.matches || dusk.error) return playFilm();
       film.preload = 'auto';
       film.src = 'boris.mp4';
+      schedule();
     }, {once:true});
     document.addEventListener('visibilitychange', schedule);
     reduced.addEventListener('change', schedule);
