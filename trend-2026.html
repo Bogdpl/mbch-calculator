@@ -144,6 +144,8 @@ main.ready .lead #clear{font-weight:550}
 #mdrView small{display:block}#mdrView .plain{margin-top:9px;white-space:normal;text-align:left}
 #mdrView .choices button[aria-pressed=true] b:before{content:'✓ '}
 #matrixFileName{color:var(--muted)}
+#normalChoice{font-size:14px;align-items:flex-start;margin:14px 0 0;gap:9px;display:flex}
+#normalChoice input{margin-top:2px}#normalChoice small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -222,7 +224,9 @@ main.ready .lead #clear{font-weight:550}
   </div>
   <details id="sourceSettings" hidden><summary>Образец для нового листа</summary><div id="origin"></div></details>
  </article>
- <div id="exportSlot"><label id="agreeBox"><input id="agree" type="checkbox"><span id="agreeText"></span></label>
+ <div id="exportSlot">
+ <label id="normalChoice" hidden><input type="checkbox" id="normalView"><span>Открывать в обычном режиме Excel<small>Если книга долго открывается. Разметка и шапки останутся в печатном виде.</small></span></label>
+ <label id="agreeBox"><input id="agree" type="checkbox"><span id="agreeText"></span></label>
 <div class="act"><div class="muted" id="actionHint"></div><button id="save" class="btn primary"><svg><use href="#down"/></svg>Скачать Excel</button></div>
 <div id="output" class="notice" role="status" aria-live="polite"></div>
 <details id="todo" hidden><summary id="todoSummary"></summary>
@@ -253,8 +257,8 @@ main.ready .lead #clear{font-weight:550}
 <p id="unmatched" class="muted"></p><div id="advice" class="notice"></div>
 </section></details>
 <div class="info"><svg><use href="#safe"/></svg><p>Книги обрабатываются в памяти этой вкладки. Исходные файлы остаются без изменений. Для работы подойдёт актуальный Chrome или Edge на компьютере.</p></div>
-<details><summary>Как устроена сверка</summary><p>Дата из A и название из C на первом листе. Производитель определяется по заголовку. Номер из G сопоставляется с E на листе «БЭ результаты». Сверяются название из B, серия и, при наличии, номер акта. Результат берётся из G. В копии сохраняются прежние даты и результаты. Разница считается от предыдущей строки итогового листа, включая старые записи. При совпадении даты и разных результатах можно подтвердить замену или оставить оба. Массовое разрешение действует только на однозначные пары. Программа учитывает пробелы, типы тире и похожие буквы в BE.</p><p>При знаках «&lt;» или «&gt;» процент показывает изменение записанной числовой границы. Точное изменение измеренного значения неизвестно. Для разных единиц, разных знаков и нулевого предыдущего значения программа оставит «н/п» и покажет причину.</p><p>Если результат не подтверждён, сохраняются дата и отдельная строка для каждой серии. В расчёт входят только заполненные результаты. Список для проверки доступен под кнопкой скачивания.</p><p>Для МДР ищем полное совпадение названия из C с заголовком столбца матрицы. Регистр и лишние пробелы не влияют на поиск. Дозировка остаётся частью названия. Берём минимум по столбцу, пропуская воду. Если единицы различаются, показываем минимум для каждой отдельно. До выбора прежняя шапка сохраняется, а у нового листа МДР остаётся пустым. Для формул нужны сохранённые в Excel результаты.</p><p>Выбирайте только разрешённые для обработки файлы. Скачанная копия может содержать исходные листы, формулы и свойства книги. Храните её и сверку по правилам организации.</p></details>
-<footer>Incubata · Тестовая версия «Тренды» · T8</footer>
+<details><summary>Как устроена сверка</summary><p>Дата из A и название из C на первом листе. Производитель определяется по заголовку. Номер из G сопоставляется с E на листе «БЭ результаты». Сверяются название из B, серия и, при наличии, номер акта. Результат берётся из G. В копии сохраняются прежние даты и результаты. Разница считается от предыдущей строки итогового листа, включая старые записи. При совпадении даты и разных результатах можно подтвердить замену или оставить оба. Массовое разрешение действует только на однозначные пары. Программа учитывает пробелы, типы тире и похожие буквы в BE.</p><p>При знаках «&lt;» или «&gt;» процент показывает изменение записанной числовой границы. Точное изменение измеренного значения неизвестно. Для разных единиц, разных знаков и нулевого предыдущего значения программа оставит «н/п» и покажет причину.</p><p>Если результат не подтверждён, сохраняются дата и отдельная строка для каждой серии. В расчёт входят только заполненные результаты. В списке для проверки указаны регистрационные номера из G и серии.</p><p>Для МДР ищем полное совпадение названия из C с заголовком столбца матрицы. Регистр и лишние пробелы не влияют на поиск. Дозировка остаётся частью названия. Берём минимум по столбцу, пропуская воду. Если единицы различаются, показываем минимум для каждой отдельно. До выбора прежняя шапка сохраняется, а у нового листа МДР остаётся пустым. Для формул нужны сохранённые в Excel результаты.</p><p>Выбирайте только разрешённые для обработки файлы. Скачанная копия может содержать исходные листы, формулы и свойства книги. Храните её и сверку по правилам организации.</p></details>
+<footer>Incubata · Тестовая версия «Тренды» · T9</footer>
 </main><script>
 const exampleReg='UEsDBBQAAAgIAAAAIQDwr8hWFAEAANkBAAAPAAAAeGwvd29ya2Jvb2sueG1stdGxTsMwEAbgVzl5DnWSFrCiplWlMnSoVDGxps65sRrbke1CRlRGWOAdGJFYEAMv4bwRakEtEgsLy+l0+nX6dDcct6qGa7ROGp2TpBcTQM1NKfUqJxsvThgZj4ZtdmPsemnMGlpVa5e1Oam8bzJKHa9QFa5nGtStqoWxqvCuZ+yKusZiUboK0auapnF8RlUhNdnt20/doQNdKMxJeArPMJlHcHEVwWQxi2Axj2CxK1MC++SszElCwGayzMml4ELE6RKXp/10wEtGvn32Lz4jhOQ4NXyjUPsvoMW68NJoV8nGEaC/hI/hBbrb8Bbeu7vw0T102/Dabbv7H7z0wGNswDiWrH+eiAFLzv+BR4+3pMc3jT4BUEsDBBQAAAgIAAAAIQCHy4k+IwIAAJsLAAANAAAAeGwvc3R5bGVzLnhtbO2WTW/bMAyG/4qgw26LP9KmXRan2IIa2KWX9rCrbMu2AEr0ZCWz++sHS7bjBEvXr0NbLBeRhPlQrxSJWl01EsiO61qgimgw8ynhKsVMqCKiW5N/vqRX61WzrE0L/Lbk3JBGgqqXTURLY6ql59VpySWrZ1hx1UjIUUtm6hnqwqsrzVlWd2kSvND3F55kQtGOqLYylqYmKW6ViWgwCRI3/MgiGvo+JQ65wYxHNMs+/dqi+Tpzg5QHbtu2LSnLpZSUeOuVN5bp4Dmqfb05HUJW3j3ZMYhoENi8ZqmY5C60YRqEwYE3ZJzMTBFQE10kEY3j8Et4Mb/4CxNEosUpZuK+fxjtfo9D94ZbBQEwrsKZWwUB0I0VM4ZrFQsA0tt3bcUjqlDxkdh//M+kQrM2CM+fnFcjiMzNq9gcKPavr+PFwJvkvxL/3D+7XMQP83vDrmSCOuP66B/sgp0FPDdud7Qoyt40WDkjQWNQOjsTrEDFoK88IEbTVks5wG13Cn/mRyWbfHJg7HFRoykAetOhescVmiKHElO6/1x8k+/rnAYEjwCwqoL2ZisTrmN7C9g0G41RTT0BsPe+W5j138AUrP8NRKEk328bGwLkt2bVHW8cym1Nk7/9ae+4NiLtLp2UK8M1fZGQ8KMImb9rIeF/Ia8ppEQt7lGZqZTniuvfQh/h5JyS8h5uM29slAdt+agpj3HSvc0ietPNGg5b47QF19bdP7PXfwBQSwMEFAAACAAAAAAhAKcCnW+ZDQAAmQ0AABMAAAB4bC90aGVtZS90aGVtZTEueG1sPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48YTp0aGVtZSB4bWxuczphPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvZHJhd2luZ21sLzIwMDYvbWFpbiIgbmFtZT0iQ3VzdG9tIj48YTp0aGVtZUVsZW1lbnRzPjxhOmNsclNjaGVtZSBuYW1lPSJDdXN0b20iPjxhOmRrMT48YTpzeXNDbHIgdmFsPSJ3aW5kb3dUZXh0IiBsYXN0Q2xyPSIwMDAwMDAiLz48L2E6ZGsxPjxhOmx0MT48YTpzeXNDbHIgdmFsPSJ3aW5kb3ciIGxhc3RDbHI9IkZGRkZGRiIvPjwvYTpsdDE+PGE6ZGsyPjxhOnNyZ2JDbHIgdmFsPSIwRTI4NDEiLz48L2E6ZGsyPjxhOmx0Mj48YTpzcmdiQ2xyIHZhbD0iRThFOEU4Ii8+PC9hOmx0Mj48YTphY2NlbnQxPjxhOnNyZ2JDbHIgdmFsPSIxNTYwODIiLz48L2E6YWNjZW50MT48YTphY2NlbnQyPjxhOnNyZ2JDbHIgdmFsPSJFOTcxMzIiLz48L2E6YWNjZW50Mj48YTphY2NlbnQzPjxhOnNyZ2JDbHIgdmFsPSIxOTZCMjQiLz48L2E6YWNjZW50Mz48YTphY2NlbnQ0PjxhOnNyZ2JDbHIgdmFsPSIwRjlFRDUiLz48L2E6YWNjZW50ND48YTphY2NlbnQ1PjxhOnNyZ2JDbHIgdmFsPSJBMDJCOTMiLz48L2E6YWNjZW50NT48YTphY2NlbnQ2PjxhOnNyZ2JDbHIgdmFsPSI0RUE3MkUiLz48L2E6YWNjZW50Nj48YTpobGluaz48YTpzcmdiQ2xyIHZhbD0iNDY3ODg2Ii8+PC9hOmhsaW5rPjxhOmZvbEhsaW5rPjxhOnNyZ2JDbHIgdmFsPSI5NjYwN0QiLz48L2E6Zm9sSGxpbms+PC9hOmNsclNjaGVtZT48YTpmb250U2NoZW1lIG5hbWU9Ik9mZmljZSI+PGE6bWFqb3JGb250PjxhOmxhdGluIHR5cGVmYWNlPSJDYWxpYnJpIExpZ2h0Ii8+PGE6ZWEgdHlwZWZhY2U9IkNhbGlicmkgTGlnaHQiLz48YTpjcyB0eXBlZmFjZT0iQ2FsaWJyaSBMaWdodCIvPjwvYTptYWpvckZvbnQ+PGE6bWlub3JGb250PjxhOmxhdGluIHR5cGVmYWNlPSJDYWxpYnJpIi8+PGE6ZWEgdHlwZWZhY2U9IkNhbGlicmkiLz48YTpjcyB0eXBlZmFjZT0iQ2FsaWJyaSIvPjwvYTptaW5vckZvbnQ+PC9hOmZvbnRTY2hlbWU+PGE6Zm10U2NoZW1lIG5hbWU9IkN1c3RvbSI+PGE6ZmlsbFN0eWxlTHN0PjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIvPjwvYTpzb2xpZEZpbGw+PGE6Z3JhZEZpbGw+PGE6Z3NMc3Q+PGE6Z3MgcG9zPSIwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjY3MDAwIi8+PGE6bHVtTW9kIHZhbD0iMTEwMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTA1MDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSI1MDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI3MzAwMCIvPjxhOmx1bU1vZCB2YWw9IjEwNTAwMCIvPjxhOnNhdE1vZCB2YWw9IjEwMzAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iMTAwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjgxMDAwIi8+PGE6bHVtTW9kIHZhbD0iMTA1MDAwIi8+PGE6c2F0TW9kIHZhbD0iMTA5MDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOmxpbiBhbmc9IjU0MDAwMDAiIHNjYWxlZD0iMCIvPjwvYTpncmFkRmlsbD48YTpncmFkRmlsbD48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iOTQwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDIwMDAiLz48YTpzYXRNb2QgdmFsPSIxMDMwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjUwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6c2hhZGUgdmFsPSIxMDAwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDAwMDAiLz48YTpzYXRNb2QgdmFsPSIxMTAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnNoYWRlIHZhbD0iNzgwMDAiLz48YTpsdW1Nb2QgdmFsPSI5OTAwMCIvPjxhOnNhdE1vZCB2YWw9IjEyMDAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjwvYTpnc0xzdD48YTpsaW4gYW5nPSI1NDAwMDAwIiBzY2FsZWQ9IjAiLz48L2E6Z3JhZEZpbGw+PC9hOmZpbGxTdHlsZUxzdD48YTpsblN0eWxlTHN0PjxhOmxuIHc9IjEyNzAwIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOnByc3REYXNoIHZhbD0ic29saWQiLz48L2E6bG4+PGE6bG4gdz0iMTkwNTAiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIvPjwvYTpzb2xpZEZpbGw+PGE6cHJzdERhc2ggdmFsPSJzb2xpZCIvPjwvYTpsbj48YTpsbiB3PSIyNTQwMCI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpwcnN0RGFzaCB2YWw9InNvbGlkIi8+PC9hOmxuPjwvYTpsblN0eWxlTHN0PjxhOmVmZmVjdFN0eWxlTHN0PjxhOmVmZmVjdFN0eWxlPjxhOmVmZmVjdExzdC8+PC9hOmVmZmVjdFN0eWxlPjxhOmVmZmVjdFN0eWxlPjxhOmVmZmVjdExzdC8+PC9hOmVmZmVjdFN0eWxlPjxhOmVmZmVjdFN0eWxlPjxhOmVmZmVjdExzdD48YTpvdXRlclNoZHcgYmx1clJhZD0iNTcxNTAiIGRpc3Q9IjE5MDUwIiBkaXI9IjU0MDAwMDAiPjxhOnNyZ2JDbHIgdmFsPSIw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',exampleTpl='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YTpmb2xIbGluaz48YTpzcmdiQ2xyIHZhbD0iOTY2MDdEIi8+PC9hOmZvbEhsaW5rPjwvYTpjbHJTY2hlbWU+PGE6Zm9udFNjaGVtZSBuYW1lPSJPZmZpY2UiPjxhOm1ham9yRm9udD48YTpsYXRpbiB0eXBlZmFjZT0iQ2FsaWJyaSBMaWdodCIvPjxhOmVhIHR5cGVmYWNlPSJDYWxpYnJpIExpZ2h0Ii8+PGE6Y3MgdHlwZWZhY2U9IkNhbGlicmkgTGlnaHQiLz48L2E6bWFqb3JGb250PjxhOm1pbm9yRm9udD48YTpsYXRpbiB0eXBlZmFjZT0iQ2FsaWJyaSIvPjxhOmVhIHR5cGVmYWNlPSJDYWxpYnJpIi8+PGE6Y3MgdHlwZWZhY2U9IkNhbGlicmkiLz48L2E6bWlub3JGb250PjwvYTpmb250U2NoZW1lPjxhOmZtdFNjaGVtZSBuYW1lPSJDdXN0b20iPjxhOmZpbGxTdHlsZUxzdD48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOmdyYWRGaWxsPjxhOmdzTHN0PjxhOmdzIHBvcz0iMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI2NzAwMCIvPjxhOmx1bU1vZCB2YWw9IjExMDAwMCIvPjxhOnNhdE1vZCB2YWw9IjEwNTAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iNTAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iNzMwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDUwMDAiLz48YTpzYXRNb2QgdmFsPSIxMDMwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI4MTAwMCIvPjxhOmx1bU1vZCB2YWw9IjEwNTAwMCIvPjxhOnNhdE1vZCB2YWw9IjEwOTAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjwvYTpnc0xzdD48YTpsaW4gYW5nPSI1NDAwMDAwIiBzY2FsZWQ9IjAiLz48L2E6Z3JhZEZpbGw+PGE6Z3JhZEZpbGw+PGE6Z3NMc3Q+PGE6Z3MgcG9zPSIwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9Ijk0MDAwIi8+PGE6bHVtTW9kIHZhbD0iMTAyMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTAzMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSI1MDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnNoYWRlIHZhbD0iMTAwMDAwIi8+PGE6bHVtTW9kIHZhbD0iMTAwMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTEwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSIxMDAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTpzaGFkZSB2YWw9Ijc4MDAwIi8+PGE6bHVtTW9kIHZhbD0iOTkwMDAiLz48YTpzYXRNb2QgdmFsPSIxMjAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48L2E6Z3NMc3Q+PGE6bGluIGFuZz0iNTQwMDAwMCIgc2NhbGVkPSIwIi8+PC9hOmdyYWRGaWxsPjwvYTpmaWxsU3R5bGVMc3Q+PGE6bG5TdHlsZUxzdD48YTpsbiB3PSIxMjcwMCI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpwcnN0RGFzaCB2YWw9InNvbGlkIi8+PC9hOmxuPjxhOmxuIHc9IjE5MDUwIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOnByc3REYXNoIHZhbD0ic29saWQiLz48L2E6bG4+PGE6bG4gdz0iMjU0MDAiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIvPjwvYTpzb2xpZEZpbGw+PGE6cHJzdERhc2ggdmFsPSJzb2xpZCIvPjwvYTpsbj48L2E6bG5TdHlsZUxzdD48YTplZmZlY3RTdHlsZUxzdD48YTplZmZlY3RTdHlsZT48YTplZmZlY3RMc3QvPjwvYTplZmZlY3RTdHlsZT48YTplZmZlY3RTdHlsZT48YTplZmZlY3RMc3QvPjwvYTplZmZlY3RTdHlsZT48YTplZmZlY3RTdHlsZT48YTplZmZlY3RMc3Q+PGE6b3V0ZXJTaGR3IGJsdXJSYWQ9IjU3MTUwIiBkaXN0PSIxOTA1MCIgZGlyPSI1NDAwMDAwIj48YTpzcmdiQ2xyIHZhbD0iMDAwMDAwIj48YTphbHBoYSB2YWw9IjYzMDAwIi8+PC9hOnNyZ2JDbHI+PC9hOm91dGVyU2hkdz48L2E6ZWZmZWN0THN0PjwvYTplZmZlY3RTdHlsZT48L2E6ZWZmZWN0U3R5bGVMc3Q+PGE6YmdGaWxsU3R5bGVMc3Q+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI5NTAwMCIvPjxhOnNhdE1vZCB2YWw9IjE3MDAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOnNvbGlkRmlsbD48YTpncmFkRmlsbD48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iOTMwMDAiLz48YTpzaGFkZSB2YWw9Ijk4MDAwIi8+PGE6bHVtTW9kIHZhbD0iMTAyMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTUwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSI1MDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI5ODAwMCIvPjxhOnNoYWRlIHZhbD0iOTAwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDMwMDAiLz48YTpzYXRNb2QgdmFsPSIxMzAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnNoYWRlIHZhbD0iNjMwMDAiLz48YTpzYXRNb2QgdmFsPSIxMjAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48L2E6Z3NMc3Q+PGE6bGluIGFuZz0iNTQwMDAwMCIgc2Nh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';
 'use strict';
@@ -301,6 +305,23 @@ class Archive{
   check(!all(doc,'parsererror').length,'Не удалось прочитать XML в '+path);return doc
  }
  put(path,doc){const bytes=enc.encode(new XMLSerializer().serializeToString(doc));this.parts.set(path,{method:0,sum:crc(bytes),length:bytes.length,bytes})}
+ // Compress changed or formerly stored members. Keep original compressed entries intact.
+ async packedBlob(){
+  if(typeof CompressionStream==='undefined')return this.blob();
+  const queue=Array.from(this.parts).filter(([path,e])=>!e.method&&e.length>125&&/\.(?:xml|rels|vml|bin)$/i.test(path));
+  let i=0;
+  const worker=async()=>{
+   while(i<queue.length){
+    const [path,e]=queue[i++];
+    try{
+     const bytes=await streamBytes(e.bytes,new CompressionStream('deflate-raw'),e.length+65536);
+     if(bytes.length<e.length)this.parts.set(path,{...e,bytes,method:8})
+    }catch{ /* Stored ZIP entries are valid on browsers without raw DEFLATE support. */ }
+   }
+  };
+  await Promise.all(Array.from({length:Math.min(4,queue.length)},worker));
+  return this.blob()
+ }
  blob(){
   const local=[],dir=[];let off=0,dirLen=0;
   function header(n,...fields){const b=new Uint8Array(n),v=new DataView(b.buffer);let i=0;for(let f of fields){if(Array.isArray(f)){v.setUint32(i,f[0],true);i+=4}else{v.setUint16(i,f,true);i+=2}}return b}
@@ -746,7 +767,7 @@ function sheetsReport(){
  return {total:0,skipped:0,visible:0,locked:0,cells:0,table:0,layout:0,manual:0,unknown:0,broken:0,invalidTitle:0,otherColumns:0,registration:0,blocked:0}
 }
 function diagnosticsText(d){
- return 'T8 · Листов '+d.total+' · видимых '+d.visible+' · защита '+d.locked+' · заголовки '+d.cells+' · таблицы '+d.table+' · разметка '+d.layout+' · вручную '+d.manual+' · без шапки '+d.invalidTitle+' · другие столбцы '+d.otherColumns+' · не распознано '+d.unknown+' · ошибки чтения '+d.broken+' · структура '+d.blocked
+ return 'T9 · Листов '+d.total+' · видимых '+d.visible+' · защита '+d.locked+' · заголовки '+d.cells+' · таблицы '+d.table+' · разметка '+d.layout+' · вручную '+d.manual+' · без шапки '+d.invalidTitle+' · другие столбцы '+d.otherColumns+' · не распознано '+d.unknown+' · ошибки чтения '+d.broken+' · структура '+d.blocked
 }
 async function sheetMetadata(wb,path,doc){
  const filters=new Set(all(doc,'autoFilter').map(f=>abcRef(attr(f,'ref'))).filter(Boolean));
@@ -1079,6 +1100,20 @@ function asNumber(ref,v,raw){
  }
  return 'IF(ISNUMBER('+ref+'),'+ref+',VALUE(SUBSTITUTE(SUBSTITUTE('+q+',".",","),",",MID(1/2,2,1))))'
 }
+// Optional screen-only change, made after full validation of the default print layout.
+async function inNormalView(file,selected){
+ const wb=await book(new Uint8Array(await file.arrayBuffer()));
+ const names=new Set(selected);
+ for(const sheet of wb.sheets){
+  if(!names.has(sheet.name))continue;
+  const xml=await wb.zip.xml(sheet.path);
+  const views=all(xml,'sheetView').filter(v=>attr(v,'view')==='pageLayout');
+  if(!views.length)continue;
+  for(const view of views)view.setAttribute('view','normal');
+  wb.zip.put(sheet.path,xml)
+ }
+ return wb.zip.packedBlob()
+}
 function formula(d,prev,percent){
  const read=row=>asNumber('B'+row.at,row.x.val,row.preserve?row.old.raw.B:undefined);
  const a=read(d),b=read(prev),delta='ROUND(('+a+'-'+b+')/'+b+'*100,0)';
@@ -1179,8 +1214,14 @@ async function placeHeaderImages(wb,sheet,doc,images){
  ensure('png','image/png');
  for(const image of images){
   const {bytes,width,height}=await printImage(doc,image.lines,image.source);
-  const id=next(rels),path=fresh('xl/media/image','.png');
-  zip.parts.set(path,{method:0,sum:crc(bytes),length:bytes.length,bytes});
+  const id=next(rels),sum=crc(bytes);
+  wb.printMedia??=new Map();
+  let path=wb.printMedia.get(sum);
+  const old=path&&zip.parts.get(path);
+  if(!old||old.length!==bytes.length||!bytes.every((v,i)=>old.bytes[i]===v)){
+   path=fresh('xl/media/image','.png');
+   zip.parts.set(path,{method:0,sum,length:bytes.length,bytes});wb.printMedia.set(sum,path)
+  }
   tag(rels.documentElement,'Relationship',{Id:id,Type:REL+'/image',Target:'../'+path.slice(3)});
   const key=shapeKey[image.type];
   const existing=all(root,'shape').find(s=>attr(s,'id')===key);
@@ -1324,6 +1365,20 @@ function populate(wb,item,doc,sheet,cloned,builtin){
  }
  return ref
 }
+// All generated percentages carry the verified cached value. Respect other spreadsheets'
+ // calculation policy if there are additional formulas or unrecognized sheets.
+function prepareCalculation(wb,temp,hasChanges){
+ const doc=wb.doc,current=one(doc,'calcPr');
+ if(!hasChanges&&(!current||!boolFlag(current,'fullCalcOnLoad')))return false;
+ if(temp.other.length||temp.forms.some(f=>all(f.doc,'f').some(formula=>{
+  const c=formula.parentElement;
+  return !/^C\d+$/.test(attr(c,'r'))||!txt(c,'v')||!/^IF\(IF\(ISNUMBER\(B\d+\)/.test(formula.textContent)
+ })))return false;
+ const calc=current||orderedTag(doc.documentElement,'calcPr',['oleSize','customWorkbookViews','pivotCaches','smartTagPr','smartTagTypes','webPublishing','fileRecoveryPr','webPublishObjects','extLst']);
+ if(attr(calc,'fullCalcOnLoad')==='0')return false;
+ calc.setAttribute('fullCalcOnLoad','0');
+ return true
+}
 async function generate(temp,plans,report={}){
  report.continued=[];report.retained=[];report.linked=[];
  // The writer uses the exact rows shown in the preview, including form-only history.
@@ -1340,7 +1395,13 @@ async function generate(temp,plans,report={}){
  check(!plans.some(p=>p.form?.readOnly||p.create&&temp.structure),'На защищённый лист запись не выполняется.');
  const wb=await book(temp.bytes,true),{zip,doc,rels,types}=wb;
  const themeUpdated=await normalizeThemeLabels(zip);
- if(plans.every(p=>!p.create&&p.edits===0))return themeUpdated?zip.blob():new Blob([temp.bytes],{type:mime});
+ const changed=plans.some(p=>p.create||p.edits);
+ const calcUpdated=prepareCalculation(wb,temp,changed);
+ if(!changed){
+  if(calcUpdated)zip.put(bookPath,doc);
+  const stored=[...zip.parts].some(([path,e])=>!e.method&&e.length>1024&&/\.(?:xml|rels|vml|bin)$/i.test(path));
+  return themeUpdated||calcUpdated||stored?zip.packedBlob():new Blob([temp.bytes],{type:mime})
+ }
  const inputParts=new Map(zip.parts);wb.tableID=0;
  wb.tableNames=new Set(all(doc,'definedName').map(d=>attr(d,'name').toLowerCase()));
  for(const p of zip.parts.keys())if(/^xl\/tables\/[^/]+\.xml$/.test(p)){
@@ -1378,13 +1439,14 @@ async function generate(temp,plans,report={}){
   if(images?.length){await placeHeaderImages(wb,sheet,out,images);report.continued.push(name)}
   zip.put(sheet.path,out)
  }
- const calc=one(doc,'calcPr')||orderedTag(doc.documentElement,'calcPr',['oleSize','customWorkbookViews','pivotCaches','smartTagPr','smartTagTypes','webPublishing','fileRecoveryPr','webPublishObjects','extLst']);
- calc.setAttribute('fullCalcOnLoad','1');calc.setAttribute('calcMode','auto');
- zip.parts.delete('xl/calcChain.xml');
- all(rels,'Relationship').filter(r=>attr(r,'Type').endsWith('/calcChain')).forEach(r=>r.remove());
- all(types,'Override').filter(r=>attr(r,'PartName')==='/xl/calcChain.xml').forEach(r=>r.remove());
+ // Keep the original chain for header-only edits. Invalidate obsolete references after row changes.
+ if(plans.some(p=>p.create||p.edits>Number(!!p.makerChange)+Number(!!p.mdr?.write))){
+  zip.parts.delete('xl/calcChain.xml');
+  all(rels,'Relationship').filter(r=>attr(r,'Type').endsWith('/calcChain')).forEach(r=>r.remove());
+  all(types,'Override').filter(r=>attr(r,'PartName')==='/xl/calcChain.xml').forEach(r=>r.remove())
+ }
  zip.put(bookPath,doc);zip.put(relPath(bookPath),rels);zip.put('[Content_Types].xml',types);
- const result=zip.blob();
+ const result=await zip.packedBlob();
  const rebuilt=await book(new Uint8Array(await result.arrayBuffer()));
  check(rebuilt.zip.parts.get('xl/styles.xml').sum===inputParts.get('xl/styles.xml').sum,'Изменилось оформление книги.');
  for(const [path,part] of inputParts)if(/^xl\/(media|printerSettings)\//i.test(path))check(rebuilt.zip.parts.get(path)?.sum===part.sum,'Не сохранились изображения или настройки печати.');
@@ -1604,31 +1666,45 @@ function matrixChecklist(){
  if(!matrix)return '';
  const rows=matrixPending().map(p=>{
   const m=p.mdr;
-  return p.g.name+' — '+p.g.producer+'\n'+[m.reason,m.prior?'В форме '+m.prior:'В форме не заполнено'].join('. ')+
+  return p.g.name+' — '+p.g.producer+registrationText([...p.g.list,...(p.g.pending||[])])+'\n'+[m.reason,m.prior?'В форме '+m.prior:'В форме не заполнено'].join('. ')+
    m.choices.map(q=>'\n  '+matrixLabel(q)+' · '+matrixSource(q)).join('')
  });
  return rows.length?'Проверить МДР · '+matrix.name+'\n'+rows.join('\n\n'):''
 }
 
-// Local, plain-text handoff. Preserve every occurrence in Excel, list each product/manufacturer once.
+// Use G exactly as recorded so a copied number can be found in the source workbook.
+function registrationText(records){
+ const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
+ return [...records].sort((a,b)=>a.i-b.i).map(x=>
+  '\n  № '+(clean(x.raw)||'не указан')+(x.series?' · серия '+clean(x.series):'')+' · G'+x.i
+ ).join('')
+}
 function reviewText(){
- const seen=new Set(),sections=new Map();
- function add(title,name,maker){
+ const seen=new Map(),sections=new Map();
+ function add(title,name,maker,records=[],onlyHistory=false){
   const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
   const a=clean(name)||'Название не указано',b=clean(maker?producerLabel(maker):'')||'Производитель не указан',k=pair(a,b);
-  if(seen.has(k))return;
-  seen.add(k);
-  if(!sections.has(title))sections.set(title,[]);
-  sections.get(title).push(a+' — '+b)
+  if(!seen.has(k)){
+   const entry={label:a+' — '+b,records:new Map()};
+   seen.set(k,entry);
+   if(!sections.has(title))sections.set(title,[]);
+   sections.get(title).push(entry)
+  }
+  const entry=seen.get(k);
+  for(const x of records)entry.records.set(x.i,x);
+  if(onlyHistory)entry.onlyHistory=true
  }
- for(const x of data.items)if(x.errors.length)add('Результат не подтверждён',x.name,x.producer);
+ for(const x of data.items)if(x.errors.length)add('Результат не подтверждён',x.name,x.producer,[x]);
  for(const p of slides){
   if(p.orphan)add(p.unknown?'Не удалось прочитать лист':'Нет пары в регистрации',p.form?.name||p.name,p.form?.producer);
-  else if(p.issue||p.locked)add('Проверить назначение листа',p.g.name,p.g.producer);
-  else if(p.kept)add('Есть записи только в форме',p.g.name,p.g.producer)
+  else if(p.issue||p.locked)add('Проверить назначение листа',p.g.name,p.g.producer,[...p.g.list,...(p.g.pending||[])]);
+  else if(p.kept)add('Есть записи только в форме',p.g.name,p.g.producer,[],true)
  }
  let n=0;
- const basic=Array.from(sections,([label,lines])=>label+'\n'+lines.sort((a,b)=>a.localeCompare(b,'ru')).map(s=>++n+'. '+s).join('\n')).join('\n\n');
+ const basic=Array.from(sections,([label,lines])=>label+'\n'+lines.sort((a,b)=>a.label.localeCompare(b.label,'ru')).map(entry=>
+  ++n+'. '+entry.label+registrationText(entry.records.values())+
+  (entry.onlyHistory?'\n  Для прежних строк нет подтверждённого номера.':!entry.records.size?'\n  Регистрационный номер не найден.':'')
+ ).join('\n')).join('\n\n');
  const extra=matrixChecklist();
  return {text:[basic,extra].filter(Boolean).join('\n\n'),count:n+(extra?matrixPending().length:0)}
 }
@@ -1669,6 +1745,7 @@ function uploadState(k,name,sub){
 }
 function clearTemplate(){
  matrixChoices.clear();$('mdrView').replaceChildren();$('matrixBar').hidden=true;$('matrixFileName').textContent='';
+ $('normalChoice').hidden=true;$('normalView').checked=false;
  $('todo').hidden=true;$('todo').open=false;$('todoList').value='';resetSlides();resetDiagnosis();$('tpl').classList.remove('problem');temp=null;manual.clear();plans=[];if(data)for(const x of data.items){x.outName='';x.onHold=false;delete x.preview}
  $('sheets').hidden=true;$('extras').hidden=!data;$('extras').open=!!data;$('tplNote').textContent='Оформление из вашего файла .xlsx';uploadState('tpl');$('agree').checked=false;notice('output','')
 }
@@ -1686,7 +1763,7 @@ function enable(){
  for(const id of ['useRow','retryForm','backToForm','rowChoices'])$(id).disabled=busy;
  $('previewWithout').disabled=busy||!data?.good;
  for(const id of ['unlock','allowAll','nextConfirm','keepBoth','jumpApproval'])$(id).disabled=busy;for(const e of $('origin').querySelectorAll('select'))e.disabled=busy;
- $('agree').disabled=busy;
+ $('agree').disabled=busy;$('normalView').disabled=busy;
  for(const s of $('groups').querySelectorAll('select'))s.disabled=busy;
  $('save').disabled=busy||temp?.builtin&&!isDemo||!active().length||(!$('agreeBox').hidden&&!$('agree').checked)
 }
@@ -1762,6 +1839,7 @@ function mapping(){
 
  const viewOnly=temp.builtin&&!isDemo;
  $('save').hidden=viewOnly||!active().length;
+ $('normalChoice').hidden=$('save').hidden||!temp.forms.some(f=>!f.readOnly&&all(f.doc,'sheetView').some(v=>attr(v,'view')==='pageLayout'));
  if(viewOnly){$('agreeBox').hidden=true;$('actionHint').textContent='Для выгрузки укажите форму на шаге 2.'}
  if(!active().length)$('agreeBox').hidden=true;
  $('save').lastChild.textContent=isDemo?'Скачать пример':'Скачать копию формы';
@@ -1830,11 +1908,14 @@ $('prev').onclick=()=>{page--;review()};$('next').onclick=()=>{page++;review()};
 $('modes').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;page=0;review()}};
 $('save').onclick=()=>run(async()=>{
  check(!temp.builtin||isDemo,'Для выгрузки нужна исходная форма.');
- const report={};const file=await generate(temp,active(),report);
- download(file,(isDemo?'Тренды 2026 — пример':temp.fileName.replace(/\.xlsx$/i,'')+' — копия')+(needsCheck()?' — к проверке':'')+'.xlsx');
+ const report={},selected=active(),normal=!$('normalChoice').hidden&&$('normalView').checked;
+ let file=await generate(temp,selected,report);
+ if(normal)file=await inNormalView(file,[...temp.forms.filter(f=>!f.readOnly).map(f=>f.sheet.name),...selected.map(p=>p.name)]);
+ download(file,(isDemo?'Тренды 2026 — пример':temp.fileName.replace(/\.xlsx$/i,'')+' — копия')+(needsCheck()?' — к проверке':'')+(normal?' — обычный вид':'')+'.xlsx');
  if(!$('todo').hidden){$('todo').open=true;$('todo').scrollIntoView({block:'nearest'})}
  const retained=active().reduce((n,p)=>n+p.kept,0);
  const notes=['Копия проверена. Подтверждено строк — '+numReady()+', к проверке — '+(data.items.length-numReady())+'. '+(matrix?matrixInfo(true)+'. Проверьте печатный вид.':'Проверьте МДР и печатный вид.')];
+ if(normal)notes.push('В Excel шапки и подписи видны в режиме «Разметка страницы» и при печати.');
  if(retained)notes.push('Учтено прежних записей из формы — '+retained+'.');
  if(report.linked.length)notes.push('Имя вкладки используется в шапке. Не переименовывайте эти листы — '+report.linked.join(', ')+'.');
  if(report.continued.length)notes.push('Часть длинной шапки сохранена как изображение. МДР можно редактировать. Листы — '+report.continued.join(', ')+'.');
@@ -2122,7 +2203,7 @@ function resetDiagnosis(){
 function formReport(name,report,problem=''){
  const section=$('diagnosis');
  section.hidden=false;$('diagTitle').textContent='Форма · '+name;
- $('diagSafe').textContent=report?diagnosticsText(report):'T8 · Ошибка открытия .xlsx';
+ $('diagSafe').textContent=report?diagnosticsText(report):'T9 · Ошибка открытия .xlsx';
  const info=[];
  if(report?.locked)info.push('Листов с включённой защитой — '+report.locked+'. Они остаются без изменений.');
  if(report?.blocked)info.push('Структура книги защищена. Добавление листов отключено.');
