@@ -113,6 +113,19 @@ main.ready .lead #clear{font-weight:550}
 #diagSafe{user-select:all;line-height:1.75}#diagReason.bad{overflow-wrap:anywhere}
 #files .after{gap:5px}#files .after button{white-space:normal;text-align:left}
 @media(max-width:600px){.sampleHeaders{grid-template-columns:1fr}.sampleHeaders b{display:inline;margin-right:10px}.sampleHeaders div{padding:8px 11px}#diagTitle{font-size:14px}#recovery button{width:100%}}
+#confirmBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;border-radius:15px;background:#f5f4fa}
+#pendingStatus{margin-right:auto;line-height:1.45;font-size:14px;color:#494361;font-weight:600}
+#pendingStatus small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+#confirmBar button{font-size:13px;font-weight:600;color:var(--violet);padding:9px 13px;border-radius:11px}
+#confirmBar #nextConfirm{background:var(--violet);color:#fff;border:0}
+#nextConfirm span{font-size:18px;line-height:1}
+#approvalRow{display:flex;gap:8px 18px;align-items:baseline;flex-wrap:wrap}
+#unlockLine{overflow-wrap:anywhere;line-height:1.45}
+#keepBoth{font-size:13px;padding:8px 0}
+#jumpApproval{margin-left:auto;align-self:center;line-height:1;font-size:21px;padding:0;width:44px;color:var(--violet);border-radius:50%}
+#unlockLine input{flex-shrink:0}
+#sheetAlert{white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:620px){#confirmBar{display:grid;grid-template-columns:1fr;padding:12px}#confirmBar button{min-height:44px;width:100%;white-space:normal}#pendingStatus{margin:0}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -159,6 +172,11 @@ main.ready .lead #clear{font-weight:550}
 <section class="card" id="preview" hidden aria-label="Предпросмотр книги">
  <div class="h previewTop"><h2>Что изменится</h2><button class="plain" id="needReview" hidden></button></div>
  <div id="changeStats"></div>
+ <div id="confirmBar" hidden>
+   <div id="pendingStatus" role="status"></div>
+   <button id="allowAll" class="btn"></button>
+   <button id="nextConfirm" class="btn" aria-label="Следующее подтверждение">Следующее подтверждение <span aria-hidden="true">→</span></button>
+ </div>
  <article id="slide">
   <div class="slideHead">
    <div class="h navLine">
@@ -172,7 +190,11 @@ main.ready .lead #clear{font-weight:550}
   <div class="h" id="moreRows"><button class="plain" id="prevRows">← Ранее</button><span id="rowCount"></span><button class="plain" id="nextRows">Далее →</button></div>
   <div id="lineModes" class="h"><label><input type="checkbox" id="onlyNew" checked><span id="onlyLabel">Только изменения</span></label><span id="rowHint"></span></div>
   <p id="sheetAlert"></p>
+  <div id="approvalRow">
   <label id="unlockLine" hidden><input type="checkbox" id="unlock"><span id="unlockText"></span></label>
+  <button class="plain" id="keepBoth" hidden>Оставить оба результата</button>
+  <button class="btn" id="jumpApproval" aria-label="Перейти к следующему подтверждению" title="Следующее подтверждение" hidden>→</button>
+  </div>
   <details id="sourceSettings" hidden><summary>Образец для нового листа</summary><div id="origin"></div></details>
  </article>
  <div id="exportSlot"><label id="agreeBox"><input id="agree" type="checkbox"><span id="agreeText"></span></label>
@@ -202,8 +224,8 @@ main.ready .lead #clear{font-weight:550}
 <p id="unmatched" class="muted"></p><div id="advice" class="notice"></div>
 </section></details>
 <div class="info"><svg><use href="#safe"/></svg><p>Книги обрабатываются в памяти этой вкладки. Исходные файлы остаются без изменений. Для работы подойдёт актуальный Chrome или Edge на компьютере.</p></div>
-<details><summary>Как устроена сверка</summary><p>Дата из A и название из C на первом листе. Производитель определяется по заголовку. Номер из G сопоставляется с E на листе «БЭ результаты». Сверяются название из B, серия и, при наличии, номер акта. Результат берётся из G. Программа учитывает пробелы, типы тире и похожие буквы в BE.</p><p>При знаках «&lt;» или «&gt;» процент показывает изменение записанной числовой границы. Точное изменение измеренного значения неизвестно. Для разных единиц, разных знаков и нулевого предыдущего значения программа оставит «н/п» и покажет причину.</p><p>Выбирайте только разрешённые для обработки файлы. Скачанная копия может содержать исходные листы, формулы и свойства книги. Храните её и сверку по правилам организации.</p></details>
-<footer>Incubata · Тестовая версия «Тренды» · T5</footer>
+<details><summary>Как устроена сверка</summary><p>Дата из A и название из C на первом листе. Производитель определяется по заголовку. Номер из G сопоставляется с E на листе «БЭ результаты». Сверяются название из B, серия и, при наличии, номер акта. Результат берётся из G. В копии сохраняются прежние даты и результаты. Разница считается от предыдущей строки итогового листа, включая старые записи. При совпадении даты и разных результатах можно подтвердить замену или оставить оба. Массовое разрешение действует только на однозначные пары. Программа учитывает пробелы, типы тире и похожие буквы в BE.</p><p>При знаках «&lt;» или «&gt;» процент показывает изменение записанной числовой границы. Точное изменение измеренного значения неизвестно. Для разных единиц, разных знаков и нулевого предыдущего значения программа оставит «н/п» и покажет причину.</p><p>Выбирайте только разрешённые для обработки файлы. Скачанная копия может содержать исходные листы, формулы и свойства книги. Храните её и сверку по правилам организации.</p></details>
+<footer>Incubata · Тестовая версия «Тренды» · T6</footer>
 </main><script>
 const exampleReg='UEsDBBQAAAgIAAAAIQDwr8hWFAEAANkBAAAPAAAAeGwvd29ya2Jvb2sueG1stdGxTsMwEAbgVzl5DnWSFrCiplWlMnSoVDGxps65sRrbke1CRlRGWOAdGJFYEAMv4bwRakEtEgsLy+l0+nX6dDcct6qGa7ROGp2TpBcTQM1NKfUqJxsvThgZj4ZtdmPsemnMGlpVa5e1Oam8bzJKHa9QFa5nGtStqoWxqvCuZ+yKusZiUboK0auapnF8RlUhNdnt20/doQNdKMxJeArPMJlHcHEVwWQxi2Axj2CxK1MC++SszElCwGayzMml4ELE6RKXp/10wEtGvn32Lz4jhOQ4NXyjUPsvoMW68NJoV8nGEaC/hI/hBbrb8Bbeu7vw0T102/Dabbv7H7z0wGNswDiWrH+eiAFLzv+BR4+3pMc3jT4BUEsDBBQAAAgIAAAAIQCHy4k+IwIAAJsLAAANAAAAeGwvc3R5bGVzLnhtbO2WTW/bMAyG/4qgw26LP9KmXRan2IIa2KWX9rCrbMu2AEr0ZCWz++sHS7bjBEvXr0NbLBeRhPlQrxSJWl01EsiO61qgimgw8ynhKsVMqCKiW5N/vqRX61WzrE0L/Lbk3JBGgqqXTURLY6ql59VpySWrZ1hx1UjIUUtm6hnqwqsrzVlWd2kSvND3F55kQtGOqLYylqYmKW6ViWgwCRI3/MgiGvo+JQ65wYxHNMs+/dqi+Tpzg5QHbtu2LSnLpZSUeOuVN5bp4Dmqfb05HUJW3j3ZMYhoENi8ZqmY5C60YRqEwYE3ZJzMTBFQE10kEY3j8Et4Mb/4CxNEosUpZuK+fxjtfo9D94ZbBQEwrsKZWwUB0I0VM4ZrFQsA0tt3bcUjqlDxkdh//M+kQrM2CM+fnFcjiMzNq9gcKPavr+PFwJvkvxL/3D+7XMQP83vDrmSCOuP66B/sgp0FPDdud7Qoyt40WDkjQWNQOjsTrEDFoK88IEbTVks5wG13Cn/mRyWbfHJg7HFRoykAetOhescVmiKHElO6/1x8k+/rnAYEjwCwqoL2ZisTrmN7C9g0G41RTT0BsPe+W5j138AUrP8NRKEk328bGwLkt2bVHW8cym1Nk7/9ae+4NiLtLp2UK8M1fZGQ8KMImb9rIeF/Ia8ppEQt7lGZqZTniuvfQh/h5JyS8h5uM29slAdt+agpj3HSvc0ietPNGg5b47QF19bdP7PXfwBQSwMEFAAACAAAAAAhAKcCnW+ZDQAAmQ0AABMAAAB4bC90aGVtZS90aGVtZTEueG1sPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48YTp0aGVtZSB4bWxuczphPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvZHJhd2luZ21sLzIwMDYvbWFpbiIgbmFtZT0iQ3VzdG9tIj48YTp0aGVtZUVsZW1lbnRzPjxhOmNsclNjaGVtZSBuYW1lPSJDdXN0b20iPjxhOmRrMT48YTpzeXNDbHIgdmFsPSJ3aW5kb3dUZXh0IiBsYXN0Q2xyPSIwMDAwMDAiLz48L2E6ZGsxPjxhOmx0MT48YTpzeXNDbHIgdmFsPSJ3aW5kb3ciIGxhc3RDbHI9IkZGRkZGRiIvPjwvYTpsdDE+PGE6ZGsyPjxhOnNyZ2JDbHIgdmFsPSIwRTI4NDEiLz48L2E6ZGsyPjxhOmx0Mj48YTpzcmdiQ2xyIHZhbD0iRThFOEU4Ii8+PC9hOmx0Mj48YTphY2NlbnQxPjxhOnNyZ2JDbHIgdmFsPSIxNTYwODIiLz48L2E6YWNjZW50MT48YTphY2NlbnQyPjxhOnNyZ2JDbHIgdmFsPSJFOTcxMzIiLz48L2E6YWNjZW50Mj48YTphY2NlbnQzPjxhOnNyZ2JDbHIgdmFsPSIxOTZCMjQiLz48L2E6YWNjZW50Mz48YTphY2NlbnQ0PjxhOnNyZ2JDbHIgdmFsPSIwRjlFRDUiLz48L2E6YWNjZW50ND48YTphY2NlbnQ1PjxhOnNyZ2JDbHIgdmFsPSJBMDJCOTMiLz48L2E6YWNjZW50NT48YTphY2NlbnQ2PjxhOnNyZ2JDbHIgdmFsPSI0RUE3MkUiLz48L2E6YWNjZW50Nj48YTpobGluaz48YTpzcmdiQ2xyIHZhbD0iNDY3ODg2Ii8+PC9hOmhsaW5rPjxhOmZvbEhsaW5rPjxhOnNyZ2JDbHIgdmFsPSI5NjYwN0QiLz48L2E6Zm9sSGxpbms+PC9hOmNsclNjaGVtZT48YTpmb250U2NoZW1lIG5hbWU9Ik9mZmljZSI+PGE6bWFqb3JGb250PjxhOmxhdGluIHR5cGVmYWNlPSJDYWxpYnJpIExpZ2h0Ii8+PGE6ZWEgdHlwZWZhY2U9IkNhbGlicmkgTGlnaHQiLz48YTpjcyB0eXBlZmFjZT0iQ2FsaWJyaSBMaWdodCIvPjwvYTptYWpvckZvbnQ+PGE6bWlub3JGb250PjxhOmxhdGluIHR5cGVmYWNlPSJDYWxpYnJpIi8+PGE6ZWEgdHlwZWZhY2U9IkNhbGlicmkiLz48YTpjcyB0eXBlZmFjZT0iQ2FsaWJyaSIvPjwvYTptaW5vckZvbnQ+PC9hOmZvbnRTY2hlbWU+PGE6Zm10U2NoZW1lIG5hbWU9IkN1c3RvbSI+PGE6ZmlsbFN0eWxlTHN0PjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIvPjwvYTpzb2xpZEZpbGw+PGE6Z3JhZEZpbGw+PGE6Z3NMc3Q+PGE6Z3MgcG9zPSIwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjY3MDAwIi8+PGE6bHVtTW9kIHZhbD0iMTEwMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTA1MDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSI1MDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI3MzAwMCIvPjxhOmx1bU1vZCB2YWw9IjEwNTAwMCIvPjxhOnNhdE1vZCB2YWw9IjEwMzAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iMTAwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9IjgxMDAwIi8+PGE6bHVtTW9kIHZhbD0iMTA1MDAwIi8+PGE6c2F0TW9kIHZhbD0iMTA5MDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PC9hOmdzTHN0PjxhOmxpbiBhbmc9IjU0MDAwMDAiIHNjYWxlZD0iMCIvPjwvYTpncmFkRmlsbD48YTpncmFkRmlsbD48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iOTQwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDIwMDAiLz48YTpzYXRNb2QgdmFsPSIxMDMwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjUwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6c2hhZGUgdmFsPSIxMDAwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDAwMDAiLz48YTpzYXRNb2QgdmFsPSIxMTAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnNoYWRlIHZhbD0iNzgwMDAiLz48YTpsdW1Nb2QgdmFsPSI5OTAwMCIvPjxhOnNhdE1vZCB2YWw9IjEyMDAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjwvYTpnc0xzdD48YTpsaW4gYW5nPSI1NDAwMDAwIiBzY2FsZWQ9IjAiLz48L2E6Z3JhZEZpbGw+PC9hOmZpbGxTdHlsZUxzdD48YTpsblN0eWxlTHN0PjxhOmxuIHc9IjEyNzAwIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOnByc3REYXNoIHZhbD0ic29saWQiLz48L2E6bG4+PGE6bG4gdz0iMTkwNTAiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIvPjwvYTpzb2xpZEZpbGw+PGE6cHJzdERhc2ggdmFsPSJzb2xpZCIvPjwvYTpsbj48YTpsbiB3PSIyNTQwMCI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpwcnN0RGFzaCB2YWw9InNvbGlkIi8+PC9hOmxuPjwvYTpsblN0eWxlTHN0PjxhOmVmZmVjdFN0eWxlTHN0PjxhOmVmZmVjdFN0eWxlPjxhOmVmZmVjdExzdC8+PC9hOmVmZmVjdFN0eWxlPjxhOmVmZmVjdFN0eWxlPjxhOmVmZmVjdExzdC8+PC9hOmVmZmVjdFN0eWxlPjxhOmVmZmVjdFN0eWxlPjxhOmVmZmVjdExzdD48YTpvdXRlclNoZHcgYmx1clJhZD0iNTcxNTAiIGRpc3Q9IjE5MDUwIiBkaXI9IjU0MDAwMDAiPjxhOnNyZ2JDbHIgdmFsPSIwMDAwMDAiPjxhOmFscGhhIHZhbD0iNjMwMDAiLz48L2E6c3JnYkNscj48L2E6b3V0ZXJTaGR3PjwvYTplZmZlY3RMc3Q+PC9hOmVmZmVjdFN0eWxlPjwvYTplZmZlY3RTdHlsZUxzdD48YTpiZ0ZpbGxTdHlsZUxzdD48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9Ijk1MDAwIi8+PGE6c2F0TW9kIHZhbD0iMTcwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6c29saWRGaWxsPjxhOmdyYWRGaWxsPjxhOmdzTHN0PjxhOmdzIHBvcz0iMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI5MzAwMCIvPjxhOnNoYWRlIHZhbD0iOTgwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDIwMDAiLz48YTpzYXRNb2QgdmFsPSIxNTAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjUwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9Ijk4MDAwIi8+PGE6c2hhZGUgdmFsPSI5MDAwMCIvPjxhOmx1bU1vZCB2YWw9IjEwMzAwMCIvPjxhOnNhdE1vZCB2YWw9IjEzMDAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iMTAwMDAwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6c2hhZGUgdmFsPSI2MzAwMCIvPjxhOnNhdE1vZCB2YWw9IjEyMDAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjwvYTpnc0xzdD48YTpsaW4gYW5nPSI1NDAwMDAwIiBzY2FsZWQ9IjAiLz48L2E6Z3JhZEZpbGw+PC9hOmJnRmlsbFN0eWxlTHN0PjwvYTpmbXRTY2hlbWU+PC9hOnRoZW1lRWxlbWVudHM+PC9hOnRoZW1lPlBLAwQUAAAICAAAACEADR656GUAAABzAAAAFAAAAHhsL3NoYXJlZFN0cmluZ3MueG1sBcFRCsMgDADQq0j+Z9w+xpDankXatAomFpMNj7/3lm1ycz8aWrskePoAjmTvR5UrwdfOxwe2dZlR1dzkJhpngmJ2R0TdC3FW32+Sye3sg7Op7+NCvQflQwuRccNXCG/kXAUcrn9QSwMEFAAACAgAAAAhANQWFhUGBwAAuiYAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWytml1v02YUx7/KI18xaXH8+DWuSBGBQGJRqRpoQ0K7CI3bRCRxlJi22xWUil1sEoy9aBIbA+1y0lReKjJKM4lPcPwV9kmm4zhOys5xY0huWp/4/398Tn45tk989txutyO2/cGwHfTKilQ1Rfi9jaDZ7m2VldvhZqGknFs9u7uyEwxuDVu+H4rdbqc3XNktK60w7K8Ui8ONlt9tDNWg7/d2u53NYNBthEM1GGwVh/2B32jGsm6nqGuaXew22j0FDePo521/Z3hiSwxbwc7lQbt5pd3zh2VFUwQufTMIbuHb9SaGUNFv9Hzx1dV+px2WFamIMOhf8TfDC36nU1bO64pobITtbX+90fPLys0gDIMuvq+IYdgI/bKyOQi+9nuKKK6eLc6tf3JrdmyX4rTWB6LpbzZud8LPgp2a395q4eJW7LK7shF0YsFG0BHdNpZTEd3Gbvx3p90MW2VF1xXRajebfi9ObeP2MAy6X0zekzObiVxP5Hoql3YOuZHIjdnqZg65mcjNmVzLIbcSufVhcjuR27PcjRxyJ5E7H1b5UiIvzVbPUzo3kbsfdvBSm3KjzQ7fPc2gOAMwJvZiI2zgxiDYEYN4J4TVsKfiFN/467SB+5yXihjGRQvLyjAcxO9sr8LvMIaj6F70DRzCMYxxqe3Jgqm0Qkv/3f9ZwEN4E+3BgYBxtAfPYRzdgQPK4wKz/G9wACN4O1kcXsABHMMIDgWM4Tl6wevoPu14kXF8BofRHRhFD8QZ+CN2ewMHcBR9B8fRt/C3gDcwhlefUJZVxvIXeIUHGO3BKNqfGEb3YQRjOD5hSnle4uoe3YlzvCfgHzxeOI4ewBHlcJlxeAqH8BJG0d1oDyv1/hFhPd9iLSjPGpvpa3gZf5b4YRxh1pS8zsh/wCqgSMArmiUvsxwjeA0vYo9RtAeH+KmdMCnGyM+Rryfka1nk6/GSpXjJyQlqe9W0Nd1VjZJlShtfDgn+RGm+f7APC7Ko2yTmjOLJlGY4jO6Ld3/CYxhh4B35iV9kXB4XpCbFDVeTX5L40rLq9YLUDZLNVFCc0UabVKqiUL1e0DRNCib3GuFWJ2IeW6Mn8ARr8yMcwlsYC/wqwwtE+N3RpwKewji6G93Fr3Y2FMYiUBjxQbjvHYRmq5ql6ppuizNaacWyyD5RmYiN/3Ohc1wwipxcMC7IhY5c6DQXtCyDi1QwxwWz9iP4KQGDy71GuNWJmMfWaElcmItwYZLNQpol1bRLjkXiYHJtwuBwYBQ5cWBcEAcDcTBoHGhZBg6pYA4H2qSS0sClXiPM6kTMY0u0JBqsRWiw5rrE/KnDUi2pZZ46LK5FmBwTjCInE4wLMmEiEybNBC3LYCIVzDHBrP19CgWXe41wqxMxj63R+1D8BS/z4WAvgoNNX0lYtmpZulYy4heJg821CIvDgVHkxIFxQRwsxMGicaBlGTikgjkcaJNKNYGBy7xGeNWJmMdW6KNhcBaBwaF7g2urlmswZwqH6wo2hwGj+BUO8Ao5vnM4gCNM91F8P8CBwPggCDaCYNMg0LLz63WWhFQxRwLtUqkW0EjD2RGDAmFWJ2Iek93SThalRYAo0d3BsVXbyL7PKHHdweGwYBS5sWB8EAsHsXBoLGhZFhapYg4L2mWGBZd9jTCrEzGPyW5pWLiLYOGSfUJKW7UdJ/Ok4XLdosRhwShyY8H4IBYlxKJEY0HLsrBIFXNY0C4zLLjsa4RZnYh5THZLwwJne6dzgXtRtxq6ozqSu9VIRESrcDkmOAkBxUOcuET7LBacFXLhIhcuzQWjy7iemCnmwGBs0isKrgQ1yq1OBT0uw+WxIRdiQ9JNw5CqYXIXF4mI6BdSY+FgNAQcz6L9OMDCwVg9LkipiRuu1Bg4aF0WHKliHg7aZgoHW4Ia5Vangh6X4fLgWGieiXtRFxqGdepAU/ITTXakyWly3olwNogHDjUlM9RkdOtrPB7UWJOxqVQL62uIB5d+jXKrU0GPL9Sy8Fhosol7UTcmhqWaevYFRyKlOgg72eQ0efHgZ5sSZ5uSmW0yuvUsPqjxJuODfJwGCDXfpIIeX6plAbLQiBP3YvoHP+NMRFTnYKecnCYvGvycU+KcUzJzTkZ39RpPBjXpZGwq1cLVa9lgUKNOKujxhVoWGAtNO3EvsnOYp447EynVOdiBJ6fJiwc/8pQ48pTMyJPRZV13UENPxmZtffp7GYsHNfSkgh5fqGXhsdD0E/dK+8bsMHRTlTr+ZmaJM1JbMZnfzBI11UDYGSinyUsIPwWVOAWVzBSU0WURQs1BGZv0tkUWdbLn1ii3OhX0+EJ9HCHTB6amD5z0G1v+WmOw1e4NRcffDMuKpjqKGExgif8Pg378n6WIyaNZ062W32j6A9wyFLEZBGG6MXnCJX0MbfU/UEsDBBQAAAgIAAAAIQBJj5WwZAQAAOMUAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDIueG1srZjPb+NEFMf/ldEcONX1r8RJStNVu6mXlRapAgm4epNJY61jR/ZsEziVgriARBbBqQtizwgpZRU1ortdaf+C5/8IjZ04Lnov60g9JWPP5/vG/vg5yuw/mAwDdibixI/CNjd3Dc5E2I16fnja5s9lX2vyBwf7k71xFD9LBkJINhkGYbI3afOBlKM9XU+6AzH0kt1oJMLJMOhH8dCTyW4Un+rJKBZeL8OGgW4ZhqMPPT/kKjA7+oUvxsmdEUsG0fhR7Pee+KFI2tzgTJV+GkXP1OnHPXVIESMvFOzrz0eBL9vc5ExGoyeiLx+KIGjzQ4szryv9M3HihaLNn0ZSRkN1nrNEelK0eT+OvhEhZ/rBvl6qf3e0XpubXdZJzHqi7z0P5GfR+BPhnw5U8XqWMtnrRkEGdKOADX11OzkbepPsc+z35KDNLYuzgd/riTC7tO7zREbDL/Nz5jomx60lbq3x+ha4vcTtAje3qV5b4rU13toCry/x+nrx5ha4s8SdAt/m0htLurHFndPXAjPjHU96ahBHYxZnk5Rs21nBhf7sceyqOYcmZ0lWVbZ5IuPszNkB/Aqz9AJmDK5hBu9gkX4LC1XvLK9a8EcE/zvMYAFvYA5v4Rb+gRm8hQXMGbxLz+EWrtIfsbSHRNormKfnsEh/xqAOuYRbtYD0nMEM/s2v5ja9gCu4Tc9hhkUdfzjqJbyAS4x1C1Yvjj0i8v6EOVyn38FN+pNaV3pxJ1DPDJZEWkuRxiaRVlaqmZXK31dnBzXHNg1UWz679v+Fvcy0ZzcbZnDD3v8Fr9LvswOz9zeoMiLpUjPx0h0CmGqmoVsOqgVHjo614680wyA5t+BKSvAsm8Fv8LcOrzebsKuYsLMKrYom8tn2PZggkmgTBLDJBI582ETBlUzgWVY1E7UqJmp4Txgt1EStck+8gLnqW8IDkXOpmXjhDgFMtRalASdWGgyKcwuupAHPMo1qHupVPNTxjjAaqId65Y74BebwmvRA5CgPaOEOAUy1BuUBJ46OtcOTx0oEBboFWBKBhxUi3sDNZhVOFRUO0RLoMo+cyi2xWQWRo1SghTsEMNUcSgVOrFVQoFuAJRV4WLOqiUYVEw2iKeqoiQb+bP4BV+oXAa5hnv6gPFzCYsNPBJGiPKBlOwQw1eqUB5woXk0U5xZcSQOeZTo7jWovp2YVD02iI2qohyb+YG7pgUhRHtCyHQKYajXKA04UHijOLbiSBzzLtHbq1Ty0qnhoEf1gox5a99IPRIrygJbtEMBUsykPOFF4oDi34Eoe8KyPAvkxM3YMx6qowzSq+FCz0Maw8D+Cxr10BhWjlKCFOxQx1SzKCYEUUijQXYPlP3l42lKLWdmKWcmKSbSJiVsx76VPqBhlBS3coYipZpJWcORoZYUC3TVYtkIsIN+TmMO8SsusdtZWOysj71R86sWnfpiwQPRlmxu7Dc7i3FP2XUaj7Fuds3wPbzUaCK8nYjWyOetHkSwG+VZOsV958B9QSwMEFAAACAAAAAAhAO562MsoAQAAKAEAAAsAAABfcmVscy8ucmVsc++7vzw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9InV0Zi04Ij8+PFJlbGF0aW9uc2hpcHMgeG1sbnM9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wYWNrYWdlLzIwMDYvcmVsYXRpb25zaGlwcyI+PFJlbGF0aW9uc2hpcCBUeXBlPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzL29mZmljZURvY3VtZW50IiBUYXJnZXQ9Ii94bC93b3JrYm9vay54bWwiIElkPSJSYzdjZjE3MzJkMDA4NGE0MSIgLz48L1JlbGF0aW9uc2hpcHM+UEsDBBQAAAgIAAAAIQAxNeGwIQEAAJEDAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHPN0z9OwzAUBvCrRN6J/8RJLNS0SxfW0gs49nMSNbYj24X0bAwciSsgCkIJYmCpxPKG70mffn6S315eN7vZjtkThDh41yCaE5SBU14PrmvQOZk7gXbbzQFGmQbvYj9MMZvt6GKD+pSme4yj6sHKmPsJ3GxH44OVKeY+dHiS6iQ7wIyQCodlB1p3ZsfLBH9p9MYMCvZenS249EsxjukyQkTZUYYOUoPwPH5l+WxHlD3oBh1Krakmpq3KinDDCcrwzUCpBwtrzzX6nHShqpVsC6pZRU3Nib6pKvYygH5MYXDdz2stVwteUXIJvJYFk8BLJm7Je/bhFHuAtKZ9xx8PAEjL6xllDGEttGXBuNL/gccWPCG4UKBFUVPDBa2vPLz6WNt3UEsDBBQAAAgIAAAAIQChO89OGwEAANwDAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLWTQU7DMBBFrxJ5i2K3XSCEknYBbAEJLmA5k8SqPbY8k5KejQVH4gqoLqoAIUVV241nM37v/8V8vn9Uq9G7YgOJbMBazOVMFIAmNBa7WgzcljditaxetxGoGL1DqkXPHG+VItOD1yRDBBy9a0PymkmG1KmozVp3oBaz2bUyARmQS94xxLK6h1YPjouHkQH32tE7Udzt93aqWugYnTWabUC1weaPpAxtaw00wQwekCXFBLqhHoC9k3lKry1eZbD615nA0XHS71Yygcs71NtIB8XTBlKyDRTPOvGj9lALNTpFvHVA8swNM3RKzT142L/zkwNkzGTZXidoXjhZ7M7e+Sd7KshbSOv8kVQep/f/HebAPzbI4uJBVL7V5RdQSwECFAAUAAAICAAAACEA8K/IVhQBAADZAQAADwAAAAAAAAAAAAAAAAAAAAAAeGwvd29ya2Jvb2sueG1sUEsBAhQAFAAACAgAAAAhAIfLiT4jAgAAmwsAAA0AAAAAAAAAAAAAAAAAQQEAAHhsL3N0eWxlcy54bWxQSwECFAAUAAAIAAAAACEApwKdb5kNAACZDQAAEwAAAAAAAAAAAAAAAACPAwAAeGwvdGhlbWUvdGhlbWUxLnhtbFBLAQIUABQAAAgIAAAAIQANHrnoZQAAAHMAAAAUAAAAAAAAAAAAAAAAAFkRAAB4bC9zaGFyZWRTdHJpbmdzLnhtbFBLAQIUABQAAAgIAAAAIQDUFhYVBgcAALomAAAYAAAAAAAAAAAAAAAAAPARAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWxQSwECFAAUAAAICAAAACEASY+VsGQEAADjFAAAGAAAAAAAAAAAAAAAAAAsGQAAeGwvd29ya3NoZWV0cy9zaGVldDIueG1sUEsBAhQAFAAACAAAAAAhAO562MsoAQAAKAEAAAsAAAAAAAAAAAAAAAAAxh0AAF9yZWxzLy5yZWxzUEsBAhQAFAAACAgAAAAhADE14bAhAQAAkQMAABoAAAAAAAAAAAAAAAAAFx8AAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQAFAAACAgAAAAhAKE7z04bAQAA3AMAABMAAAAAAAAAAAAAAAAAcCAAAFtDb250ZW50X1R5cGVzXS54bWxQSwUGAAAAAAkACQBJAgAAvCEAAAAA',exampleTpl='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YTpmb2xIbGluaz48YTpzcmdiQ2xyIHZhbD0iOTY2MDdEIi8+PC9hOmZvbEhsaW5rPjwvYTpjbHJTY2hlbWU+PGE6Zm9udFNjaGVtZSBuYW1lPSJPZmZpY2UiPjxhOm1ham9yRm9udD48YTpsYXRpbiB0eXBlZmFjZT0iQ2FsaWJyaSBMaWdodCIvPjxhOmVhIHR5cGVmYWNlPSJDYWxpYnJpIExpZ2h0Ii8+PGE6Y3MgdHlwZWZhY2U9IkNhbGlicmkgTGlnaHQiLz48L2E6bWFqb3JGb250PjxhOm1pbm9yRm9udD48YTpsYXRpbiB0eXBlZmFjZT0iQ2FsaWJyaSIvPjxhOmVhIHR5cGVmYWNlPSJDYWxpYnJpIi8+PGE6Y3MgdHlwZWZhY2U9IkNhbGlicmkiLz48L2E6bWlub3JGb250PjwvYTpmb250U2NoZW1lPjxhOmZtdFNjaGVtZSBuYW1lPSJDdXN0b20iPjxhOmZpbGxTdHlsZUxzdD48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOmdyYWRGaWxsPjxhOmdzTHN0PjxhOmdzIHBvcz0iMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI2NzAwMCIvPjxhOmx1bU1vZCB2YWw9IjExMDAwMCIvPjxhOnNhdE1vZCB2YWw9IjEwNTAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjxhOmdzIHBvcz0iNTAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iNzMwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDUwMDAiLz48YTpzYXRNb2QgdmFsPSIxMDMwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI4MTAwMCIvPjxhOmx1bU1vZCB2YWw9IjEwNTAwMCIvPjxhOnNhdE1vZCB2YWw9IjEwOTAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOmdzPjwvYTpnc0xzdD48YTpsaW4gYW5nPSI1NDAwMDAwIiBzY2FsZWQ9IjAiLz48L2E6Z3JhZEZpbGw+PGE6Z3JhZEZpbGw+PGE6Z3NMc3Q+PGE6Z3MgcG9zPSIwIj48YTpzY2hlbWVDbHIgdmFsPSJwaENsciI+PGE6dGludCB2YWw9Ijk0MDAwIi8+PGE6bHVtTW9kIHZhbD0iMTAyMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTAzMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSI1MDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnNoYWRlIHZhbD0iMTAwMDAwIi8+PGE6bHVtTW9kIHZhbD0iMTAwMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTEwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSIxMDAwMDAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTpzaGFkZSB2YWw9Ijc4MDAwIi8+PGE6bHVtTW9kIHZhbD0iOTkwMDAiLz48YTpzYXRNb2QgdmFsPSIxMjAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48L2E6Z3NMc3Q+PGE6bGluIGFuZz0iNTQwMDAwMCIgc2NhbGVkPSIwIi8+PC9hOmdyYWRGaWxsPjwvYTpmaWxsU3R5bGVMc3Q+PGE6bG5TdHlsZUxzdD48YTpsbiB3PSIxMjcwMCI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpwcnN0RGFzaCB2YWw9InNvbGlkIi8+PC9hOmxuPjxhOmxuIHc9IjE5MDUwIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiLz48L2E6c29saWRGaWxsPjxhOnByc3REYXNoIHZhbD0ic29saWQiLz48L2E6bG4+PGE6bG4gdz0iMjU0MDAiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJwaENsciIvPjwvYTpzb2xpZEZpbGw+PGE6cHJzdERhc2ggdmFsPSJzb2xpZCIvPjwvYTpsbj48L2E6bG5TdHlsZUxzdD48YTplZmZlY3RTdHlsZUxzdD48YTplZmZlY3RTdHlsZT48YTplZmZlY3RMc3QvPjwvYTplZmZlY3RTdHlsZT48YTplZmZlY3RTdHlsZT48YTplZmZlY3RMc3QvPjwvYTplZmZlY3RTdHlsZT48YTplZmZlY3RTdHlsZT48YTplZmZlY3RMc3Q+PGE6b3V0ZXJTaGR3IGJsdXJSYWQ9IjU3MTUwIiBkaXN0PSIxOTA1MCIgZGlyPSI1NDAwMDAwIj48YTpzcmdiQ2xyIHZhbD0iMDAwMDAwIj48YTphbHBoYSB2YWw9IjYzMDAwIi8+PC9hOnNyZ2JDbHI+PC9hOm91dGVyU2hkdz48L2E6ZWZmZWN0THN0PjwvYTplZmZlY3RTdHlsZT48L2E6ZWZmZWN0U3R5bGVMc3Q+PGE6YmdGaWxsU3R5bGVMc3Q+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIi8+PC9hOnNvbGlkRmlsbD48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI5NTAwMCIvPjxhOnNhdE1vZCB2YWw9IjE3MDAwMCIvPjwvYTpzY2hlbWVDbHI+PC9hOnNvbGlkRmlsbD48YTpncmFkRmlsbD48YTpnc0xzdD48YTpncyBwb3M9IjAiPjxhOnNjaGVtZUNsciB2YWw9InBoQ2xyIj48YTp0aW50IHZhbD0iOTMwMDAiLz48YTpzaGFkZSB2YWw9Ijk4MDAwIi8+PGE6bHVtTW9kIHZhbD0iMTAyMDAwIi8+PGE6c2F0TW9kIHZhbD0iMTUwMDAwIi8+PC9hOnNjaGVtZUNscj48L2E6Z3M+PGE6Z3MgcG9zPSI1MDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnRpbnQgdmFsPSI5ODAwMCIvPjxhOnNoYWRlIHZhbD0iOTAwMDAiLz48YTpsdW1Nb2QgdmFsPSIxMDMwMDAiLz48YTpzYXRNb2QgdmFsPSIxMzAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48YTpncyBwb3M9IjEwMDAwMCI+PGE6c2NoZW1lQ2xyIHZhbD0icGhDbHIiPjxhOnNoYWRlIHZhbD0iNjMwMDAiLz48YTpzYXRNb2QgdmFsPSIxMjAwMDAiLz48L2E6c2NoZW1lQ2xyPjwvYTpncz48L2E6Z3NMc3Q+PGE6bGluIGFuZz0iNTQwMDAwMCIgc2Nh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';
 'use strict';
@@ -357,7 +379,7 @@ function sameLot(reg,res){
 }
 const pair=(n,m)=>JSON.stringify([norm(n),makerKey(m)]);
 function result(raw){
- const s=norm(raw).replace(/^(?:менее|меньше|ниже)\s*/,'<').replace(/^(?:более|больше|выше)\s*/,'>').replace(/^<=/,'≤').replace(/^>=/,'≥');
+ const s=norm(raw).replace(/^(?:менее|меньше|ниже)(?:\s+чем)?\s*/,'<').replace(/^(?:более|больше|выше)(?:\s+чем)?\s*/,'>').replace(/^([<>])\s+=/,'$1=').replace(/^<=/,'≤').replace(/^>=/,'≥');
  const m=s.match(/^([<>≤≥=]?)\s*(\d{1,15}(?:[.,]\d{1,14})?)\s*([\p{L}µ%][\p{L}\d.µ%/ ^-]*)?$/u);
  if(!m||/^[eе][+-]?\d/i.test(m[3]||''))return null;
  const n=m[2].replace('.',','),unit=(m[3]||'').trim().replace(/^еэ/,'ЕЭ'),sign=m[1];
@@ -369,6 +391,15 @@ function diff(cur,prev){
  if(!b)return null;const p=(a-b)*100n;return Number(p<0n?-((-p*2n+b)/(b*2n)):(p*2n+b)/(b*2n))
 }
 const isBound=x=>x&&/[<>≤≥]/.test(x.sign);
+function compareValues(a,b){
+ if(!a||!b)return {pct:null,reason:'Нет числового значения в текущей или предыдущей строке'};
+ if(norm(a.unit)!==norm(b.unit))return {pct:null,reason:'Единицы различаются'};
+ if((a.sign||'=')!==(b.sign||'='))return {pct:null,reason:'Условия сравнения различаются'};
+ const pct=diff(a,b);
+ if(pct===null)return {pct:null,reason:'Предыдущее значение равно нулю'};
+ if(!Number.isSafeInteger(pct)||Math.abs(pct)>999999999999999)return {pct:null,reason:'Слишком большое изменение'};
+ return {pct,reason:''}
+}
 async function analyse(bytes){
  const wb=await book(bytes),first=wb.sheets[0],rs=wb.sheets.filter(s=>/^(?:БЭ|БЕ|BE|ВЕ)РЕЗУЛЬТАТ(?:Ы)?$/.test(compact(s.name)));
  check(rs.length===1&&rs[0]!==first,'Нужен один лист «БЭ результаты» или «БЭ результат» и регистрация на первом листе.');
@@ -422,12 +453,10 @@ async function analyse(bytes){
    if(x.errors.length){missing=true;continue}
    x.pct=null;
    if(unknown||missing)x.warnings.push('В этой группе есть неразобранная запись. Проверьте порядок.');
-   else if(prev){
-    const a=x.val,b=prev.val;
-    if(norm(a.unit)!==norm(b.unit))x.warnings.push('Единицы различаются');
-    else if((a.sign||'=')!==(b.sign||'='))x.warnings.push('Условия сравнения различаются');
-    else if(Number(b.n.replace(',','.'))===0)x.warnings.push('Предыдущее значение равно нулю');
-    else{x.pct=diff(a,b);if(!Number.isSafeInteger(x.pct)){x.pct=null;x.warnings.push('Слишком большое изменение')}}
+   if(prev){
+    const comparison=compareValues(x.val,prev.val);
+    x.pct=comparison.pct;
+    if(comparison.reason)x.warnings.push(comparison.reason)
    }
    prev=x;missing=false
   }
@@ -482,6 +511,8 @@ function bodyOf(doc,rr,h,epoch,fmts){
  for(const r of table){
   const hasData=r.A||r.B||r.C||['A','B','C'].some(k=>r.cells[k]&&one(r.cells[k],'f'));if(!hasData)continue;
   const when=day(r.A,epoch);
+  // A prefilled C formula below the data does not represent a sample.
+  if(!r.A&&!r.B&&!['A','B'].some(k=>r.cells[k]&&(one(r.cells[k],'f')||attr(r.cells[k],'t')==='e'))&&r.cells.C&&(one(r.cells.C,'f')||/^(?:н[./\\]?п|0(?:[.,]0+)?%?)$/i.test(compact(r.C))))continue;
   if(!Number.isFinite(when)&&(/подготов|проверил|утверд|подпис|исполнител|согласован/i.test([r.A,r.B,r.C].join(' '))||(!r.B&&!r.C&&r.A&&!/\d/.test(r.A)))){
    boundary=Math.min(boundary,r.n);continue
   }
@@ -491,7 +522,7 @@ function bodyOf(doc,rr,h,epoch,fmts){
   if(percentCell&&pc&&Number.isFinite(+pc))pc=Number((100*Number(pc)).toFixed(8)).toString().replace('.',',')+'%';
   if(!pc&&c&&one(c,'f'))pc='Формула без значения';
   if(measurement&&['','n'].includes(attr(r.cells.B,'t'))){
-   const code=formatAt(r.cells.B).code.split(';')[0];
+   const code=(formatAt(r.cells.B).code||'').split(';')[0];
    if(code){
     const fmt=code.match(/^("[^"]*")?\s*[#0][#0.,]*\s*("[^"]*")?$/);
     if(fmt)measurement=((fmt[1]||'').replaceAll('"','')+measurement.replace('.',',')+(fmt[2]||'').replaceAll('"','')).trim()
@@ -499,7 +530,7 @@ function bodyOf(doc,rr,h,epoch,fmts){
   }
   const v=result(measurement);
   const time=Number.isFinite(when)&&(/:\d{2}/.test(r.A)||/^\d+[.,]\d+$/.test(r.A)&&Number(r.A.replace(',','.'))%1!==0);
-  prior.push({n:r.n,when,time,display:[Number.isFinite(when)?dayText(when)+(time?' (со временем)':''):r.A||'—',measurement||'—',pc||'—'],valueKey:v?valkey(v):'',raw:r})
+  prior.push({n:r.n,val:v,when,time,display:[Number.isFinite(when)?dayText(when)+(time?' (со временем)':''):r.A||'—',measurement||'—',pc||'—'],valueKey:v?valkey(v):'',raw:r})
  }
  const eligible=table.filter(r=>r.n<boundary&&(r.cells.A||r.cells.B||r.cells.C));
  const samples=prior.filter(p=>Number.isFinite(p.when)).map(p=>p.raw);
@@ -508,7 +539,7 @@ function bodyOf(doc,rr,h,epoch,fmts){
  function styleAt(n,k){
   const row=map.get(n),col=k.charCodeAt(0)-64,ref=row?.cells[k],base=styleModels[k];
   const populated=row&&(row.A||row.B||row.C);
-  const s=(populated?attr(ref,'s')||attr(row?.row,'s')||columnStyle(col):attr(base,'s')||attr(ref,'s')||attr(model?.row,'s')||columnStyle(col))||'0';
+  const s=(populated?attr(ref,'s')||attr(row?.row,'s')||columnStyle(col)||attr(base,'s'):attr(base,'s')||attr(ref,'s')||attr(model?.row,'s')||columnStyle(col))||'0';
   return {s,...fmts[+s]}
  }
  return {prior,boundary,styleAt,model:model?.n,map}
@@ -516,56 +547,126 @@ function bodyOf(doc,rr,h,epoch,fmts){
 const valkey=v=>[v.sign||'=',Number(v.n.replace(',','.')),norm(v.unit)].join('|');
 const signs=s=>norm(s).replace(/\s/g,'').replace(/−/g,'-').replace(/^\+/,'').replace(/\.|,/g,',');
 const samePct=(a,b)=>signs(a)===signs(b)||(/%$/.test(a)&&/%$/.test(b)&&Number(signs(a).slice(0,-1).replace(',','.'))===Number(b.slice(0,-1)));
-function diffSheet(p){
- const form=p.form,prior=p.create?[]:form?.prior||[],group=p.g,ordered=group?.list||[];
- const empty=()=>new Map(),exact=empty(),byDay=empty(),left=new Set(prior),missing=empty();
- const add=(m,key,row)=>{if(!m.has(key))m.set(key,[]);m.get(key).push(row)};
- for(const o of prior)if(Number.isFinite(o.when))add(exact,o.when+'|'+o.valueKey,o);
- const lines=ordered.map((x,j)=>{
-  const old=exact.get(x.when+'|'+valkey(x.val))?.shift();
-  if(old)left.delete(old);
-  const a={x,old,at:(form?.h||0)+1+j,prev:ordered[j-1],display:[dayText(x.when),x.val.label,pct(x)]};
-  if(!old)add(missing,x.when,a);
-  return a
- });
- for(const o of left)if(Number.isFinite(o.when))add(byDay,o.when,o);
- for(const [date,slots] of missing){
-  const old=byDay.get(date)||[];
-  // A three-column report has no lot IDs. Never invent an association between conflicting same-day series.
-  if(slots.length===1&&old.length===1){slots[0].old=old[0];left.delete(old[0])}
-  else if(old.length)for(const d of slots)d.uncertain=true
+// Match occurrences, not sets. The form only contains A/B/C, no registration IDs.
+function diffSheet(p,appendOnly=false){
+ const form=p.form,prior=p.create?[]:form?.prior||[],group=p.g;
+ const days=new Map(),lines=[],warnings=[];
+ function dayGroup(when){
+  if(!days.has(when))days.set(when,{when,old:[],incoming:[]});
+  return days.get(when)
  }
- for(const d of lines){
-  const {x,old}=d,match=old&&old.valueKey===valkey(x.val);
-  d.moved=old&&d.at!==old.n;
-  d.changes=!old?[true,true,true]:[!!old.time,!match||old.display[1]!==d.display[1],!samePct(old.display[2],d.display[2])];
-  d.state=!old?'added':d.changes.some(Boolean)?'fixed':d.moved?'moved':'same';
-  if(old&&!match&&(ordered.filter(v=>v.when===x.when).length>1||group?.invalidDays?.has(x.when)))d.uncertain=true
+ for(const o of prior)dayGroup(o.when).old.push(o);
+ for(const x of group?.list||[])dayGroup(x.when).incoming.push(x);
+ let replacements=0,ambiguous=0,kept=0,unsafe='';
+ const mismatch=!!(!p.create&&group&&form&&(!form.recognized||pair(form.name,form.producer)!==group.key));
+ const keepBoth=appendOnly||separate.has(p.key);
+ if(mismatch&&form.recognized)unsafe='Название или производитель на листе отличаются. Выберите соответствующий лист или создайте новый.';
+ if(new Set(prior.map(o=>o.n)).size!==prior.length)unsafe='В форме повторяются номера строк. Проверьте копию в Excel.';
+ for(const {when,old,incoming} of [...days.values()].sort((a,b)=>a.when-b.when)){
+  if(!Number.isFinite(when))unsafe='Не читается дата в A'+old[0].n+'. Лист останется без изменений.';
+  const pool=new Map();
+  for(const o of old){
+   if(!pool.has(o.valueKey))pool.set(o.valueKey,[]);
+   pool.get(o.valueKey).push(o)
+  }
+  const slots=incoming.map(x=>({x:{...x,preview:undefined},source:x,old:pool.get(valkey(x.val))?.shift()}));
+  const left=[...pool.values()].flat().sort((a,b)=>a.n-b.n),unmatched=slots.filter(d=>!d.old);
+  // Only an isolated one-to-one difference can be offered for replacement.
+  // Never infer that an unconfirmed same-day series is disposable.
+  if(left.length&&unmatched.length){
+   const single=old.length===1&&incoming.length===1&&!group.invalidDays?.has(when)&&!mismatch;
+   const cell=left[0].raw.cells.B;
+   if(single&&!left[0].raw.B&&(!cell||!one(cell,'f')&&attr(cell,'t')!=='e')){
+    unmatched[0].old=left.shift();unmatched[0].fill=true
+   }else if(single&&left[0].val&&!one(cell,'f')){
+    replacements++;
+    if(!keepBoth){unmatched[0].old=left.shift();unmatched[0].replace=true}
+   }else{
+    ambiguous+=unmatched.length;
+    for(const d of unmatched)d.uncertain=true
+   }
+  }
+  for(const o of left){
+   kept++;
+   slots.push({old:o,history:true,x:{when:when,val:o.val,refs:[],warnings:[]}})
+  }
+  // With incomplete registration, keep the original relative order of that day's rows.
+  if(left.length)slots.sort((a,b)=>(a.old?.n??Infinity)-(b.old?.n??Infinity));
+  lines.push(...slots)
  }
- for(const o of left)lines.push({old:o,state:'missing',changes:[true,true,true]});
- const totals={added:0,fixed:0,moved:0,same:0,missing:0};for(const d of lines)totals[d.state]++;
+ if(ambiguous&&replacements&&!keepBoth)return diffSheet(p,true);
+ if(ambiguous)replacements=0;
+ const nums=new Set(prior.map(o=>o.n));
+ for(let n=(form?.h||0)+1;nums.size<lines.length;n++)nums.add(n);
+ const addresses=[...nums].sort((a,b)=>a-b);
+ const totals={added:0,fixed:0,moved:0,same:0,missing:0};
+ for(const [j,d] of lines.entries()){
+  const {x,old}=d,prev=lines[j-1];
+  d.at=addresses[j];d.prev=prev?.x;d.prevAt=prev?.at;
+  d.preserve=!!old&&!d.replace&&!d.fill;
+  const cmp=prev?compareValues(x.val,prev.x.val):{pct:null,reason:''};
+  x.pct=cmp.pct;x.at=d.at;
+  x.warnings=[...(d.source?.warnings||[]).filter(s=>s.includes('неразобранная'))];
+  if(cmp.reason)x.warnings.push(cmp.reason);
+  if(!x.val&&!prev)x.warnings.push('Результат не распознан');
+  if(x.warnings.length)warnings.push('C'+d.at+' — '+x.warnings.join('. '));
+  const label=d.preserve?old.display[1]:x.val.label;
+  d.display=[old?old.display[0]:dayText(x.when),label,pct(x)];
+  d.moved=!!old&&d.at!==old.n;
+  d.changes=!old?[true,true,true]:[false,!!(d.replace||d.fill),!samePct(old.display[2],d.display[2])];
+  // Rebuild formulas even when a cached result matches, if a referenced row moved.
+  const formula=old?.raw.cells.C&&one(old.raw.cells.C,'f');
+  d.refresh=!!formula&&(d.moved||prev?.moved||prev&&!prev.old||prev?.replace||d.replace||prev?.fill||d.fill);
+  d.state=!old?'added':d.changes.some(Boolean)||d.refresh?'fixed':d.moved?'moved':'same';
+  totals[d.state]++;
+  if(d.moved&&['A','B'].some(k=>old.raw.cells[k]&&one(old.raw.cells[k],'f')))unsafe='В строке '+old.n+' есть формула даты или результата. Перенос требует ручной проверки.';
+
+  if(d.at>=form?.boundary)unsafe='Новые строки попадут на подписи. Освободите место в копии формы.';
+ }
+ if(!p.create&&form&&lines.some(d=>d.moved)){
+  const affected=new Set(lines.filter(d=>d.moved).map(d=>d.old.n));
+  if(all(form.doc,'hyperlink').some(h=>affected.has(+attr(h,'ref').match(/^[ABC](\d+)/)?.[1])))unsafe='С результатом связана гиперссылка. Перенос требует проверки.';
+  for(const d of lines){
+   const row=form.map.get(d.at);
+   if(row&&Object.keys(row.cells).some(k=>!['A','B','C'].includes(k)&&(row[k]||one(row.cells[k],'f')))){
+    unsafe='Рядом с результатами есть дополнительные данные. Перенос строк требует проверки.';break
+   }
+  }
+ }
  const makerChange=!!(!p.create&&form?.canClone&&group&&pair(form.name,form.producer)===group.key&&form.producer!==group.producer);
  const edits=lines.length-totals.same+Number(makerChange);
- const conflict=!!(left.size||lines.some(r=>r.uncertain)||(!p.create&&group&&form&&(!form.recognized||pair(form.name,form.producer)!==group.key)));
- return {lines,totals,conflict,edits,makerChange}
+ const conflict=!!(replacements||ambiguous||mismatch);
+ return {lines,totals,kept,warnings,replacements,keepBoth,ambiguous,mismatch,unsafe,conflict,edits,makerChange}
 }
-const decisions=new Set(),stylesFor=new Map();
+const decisions=new Set(),separate=new Set(),stylesFor=new Map();
+const canConfirm=p=>!!p?.conflict&&!p.issue&&!p.readOnly&&!p.unsafe;
+const batchEligible=p=>canConfirm(p)&&p.replacements&&!p.ambiguous&&!p.mismatch&&!p.keepBoth;
+const pendingSheets=()=>slides.filter(p=>canConfirm(p)&&!decisions.has(p.key));
 function compareAll(){
  for(const p of plans){
-  Object.assign(p,diffSheet(p));
   p.key=JSON.stringify([p.g.key,p.sel,p.name]);
+  Object.assign(p,diffSheet(p));
   p.readOnly=!!p.form?.readOnly;
+  if(p.unsafe)p.issue=p.unsafe;
   p.locked=p.readOnly||!!p.issue||p.conflict&&!decisions.has(p.key);
-  for(const x of p.g.list){x.outName=p.locked||p.issue?'':p.name;x.onHold=p.locked||!!p.issue}
+  for(const d of p.lines)if(d.source){
+   const x=d.source;
+   x.outName=p.locked?'':p.name;x.onHold=p.locked;x.preview=d.x
+  }
  }
  const orphan=temp.builtin?[]:temp.forms.filter(f=>!plans.some(p=>!p.create&&p.form===f)).map(form=>{
-  const o={form,name:form.sheet.name,orphan:true,readOnly:form.readOnly};return {...o,...diffSheet(o)}
+  const o={form,name:form.sheet.name,orphan:true,readOnly:form.readOnly,key:'history:'+form.sheet.i};
+  Object.assign(o,diffSheet(o));
+  // A form with no registration match can be repaired only by explicit opt-in, C only.
+  o.repair=!!(form.recognized&&!o.readOnly&&!o.unsafe&&o.edits&&o.lines.every(d=>!d.moved&&d.x.val)&&o.lines.some(d=>d.changes[2]&&d.x.pct!==null));
+  o.conflict=o.repair;o.locked=!o.repair||!decisions.has(o.key);
+  return o
  });
  slides=[...plans,...orphan,...(temp.builtin?[]:temp.other.map(name=>({name,unknown:true,orphan:true,lines:[],edits:0,totals:{}})))];
 }
-const active=()=>plans.filter(p=>!p.locked&&!p.issue);
-const numReady=()=>active().reduce((n,p)=>n+p.g.list.length,0);
-const needsCheck=()=>!!(temp?.builtin&&!isDemo||temp?.report?.broken||data.unresolved||data.notes||numReady()<data.good||slides.some(p=>p.orphan&&(p.lines.length||p.unknown)));
+const active=()=>[...plans.filter(p=>!p.locked&&!p.issue),...slides.filter(o=>o.repair&&!o.locked)];
+const numReady=()=>active().reduce((n,p)=>n+(p.g?.list.length||0),0);
+const needsCheck=()=>!!(temp?.builtin&&!isDemo||temp?.report?.broken||data.unresolved||numReady()<data.good||slides.some(p=>p.warnings?.length||p.ambiguous||p.orphan&&p.locked&&(p.lines.length||p.unknown)));
 
 
 // Read cell captions, Excel table metadata and print layout independently.
@@ -582,7 +683,7 @@ function sheetsReport(){
  return {total:0,skipped:0,visible:0,locked:0,cells:0,table:0,layout:0,manual:0,unknown:0,broken:0,invalidTitle:0,otherColumns:0,registration:0,blocked:0}
 }
 function diagnosticsText(d){
- return 'T5 · Листов '+d.total+' · видимых '+d.visible+' · защита '+d.locked+' · заголовки '+d.cells+' · таблицы '+d.table+' · разметка '+d.layout+' · вручную '+d.manual+' · без шапки '+d.invalidTitle+' · другие столбцы '+d.otherColumns+' · не распознано '+d.unknown+' · ошибки чтения '+d.broken+' · структура '+d.blocked
+ return 'T6 · Листов '+d.total+' · видимых '+d.visible+' · защита '+d.locked+' · заголовки '+d.cells+' · таблицы '+d.table+' · разметка '+d.layout+' · вручную '+d.manual+' · без шапки '+d.invalidTitle+' · другие столбцы '+d.otherColumns+' · не распознано '+d.unknown+' · ошибки чтения '+d.broken+' · структура '+d.blocked
 }
 async function sheetMetadata(wb,path,doc){
  const filters=new Set(all(doc,'autoFilter').map(f=>abcRef(attr(f,'ref'))).filter(Boolean));
@@ -890,15 +991,20 @@ async function updateRels(wb,item,sheet,doc,ref,cloned){
 }
 
 // Results stay text so '<' and units survive copy/paste. MID(1/2,2,1) obtains the local decimal separator.
-function asNumber(ref,v){
+function asNumber(ref,v,raw){
+ // Historic cells may be numeric, or use a different spelling, precision or decimal mark.
+ const text=raw??v.label;
+ const token=text.match(/^(.*?)(\d+(?:[,.]\d+)?)(.*)$/s);
  let q=ref;
- if(v.sign)q='SUBSTITUTE('+q+',"'+v.sign+' ","")';
- if(v.unit)q='SUBSTITUTE('+q+'," '+v.unit+'","")';
- return 'VALUE(SUBSTITUTE('+q+',",",MID(1/2,2,1)))'
+ for(const part of token?[token[1],token[3]]:[]){
+  if(part)q='SUBSTITUTE('+q+',"'+part.replaceAll('"','""')+'","")'
+ }
+ return 'IF(ISNUMBER('+ref+'),'+ref+',VALUE(SUBSTITUTE(SUBSTITUTE('+q+',".",","),",",MID(1/2,2,1))))'
 }
-function formula(r,a,b){
- const prev=asNumber('B'+(r-1),b),cur=asNumber('B'+r,a);
- return 'IF('+prev+'=0,"н/п",ROUND(('+cur+'-'+prev+')/'+prev+'*100,0)/100)'
+function formula(d,prev,percent){
+ const read=row=>asNumber('B'+row.at,row.x.val,row.preserve?row.old.raw.B:undefined);
+ const a=read(d),b=read(prev),delta='ROUND(('+a+'-'+b+')/'+b+'*100,0)';
+ return 'IF('+b+'=0,"н/п",'+delta+(percent?'/100':'&"%"')+')'
 }
 function orderedTag(root,k,sequence,attrs={}){
  const before=Array.from(root.children).find(e=>sequence.includes(e.localName));
@@ -1015,7 +1121,7 @@ async function placeHeaderImages(wb,sheet,doc,images){
 
 
 function populate(wb,item,doc,sheet,cloned,builtin){
- const {g,form,create}=item,{h}=form,rr=rows(doc,wb.ss),end=h+g.list.length,ref='A'+h+':C'+end;
+ const {lines,form,create}=item,{h}=form,rr=rows(doc,wb.ss),end=lines.at(-1)?.at||h,ref='A'+h+':C'+end;
  const reject=msg=>check(false,'Лист «'+form.sheet.name+'». '+msg+' Проверьте разметку копии формы.');
 
  if(cloned){
@@ -1030,6 +1136,11 @@ function populate(wb,item,doc,sheet,cloned,builtin){
   if(range&&+range[2]<=end&&+range[3]>h)reject('Объединённые ячейки попадают в область результатов.')
  }
  if(end>=form.boundary)reject('Таблица зайдёт на подписи.');
+ // Never truncate an existing sheet, even if the registration is incomplete.
+ if(!create){
+  const anchors=new Set(lines.map(d=>d.at)),saved=new Set(lines.map(d=>d.old?.n));
+  check(form.prior.every(o=>saved.has(o.n)&&anchors.has(o.n)),'Сохранены не все исходные строки. Выгрузка остановлена.')
+ }
  const lastSource=form.prior.at(-1)?.n||h;
  const blankRow=rr.find(r=>r.n>lastSource&&r.n<form.boundary&&!['A','B','C'].some(k=>isOccupied(r,k)));
  let stop=false;
@@ -1043,7 +1154,7 @@ function populate(wb,item,doc,sheet,cloned,builtin){
    continue
   }
   if(!Number.isFinite(prevDate)&&r.A&& !/^[-.\s_0-9/]+$/.test(r.A))reject('В области данных есть текст без даты.');
-  if(r.n>end){
+  if(create&&r.n>end){
    for(const col of ['A','B','C']){
     const c=r.cells[col];if(!c)continue;
     c.replaceChildren();c.removeAttribute('t');
@@ -1061,16 +1172,16 @@ function populate(wb,item,doc,sheet,cloned,builtin){
  }
  if(create&&!builtin&&rr.some(r=>r.n>h&&Object.keys(r.cells).some(k=>!['A','B','C'].includes(k)&&isOccupied(r,k))))reject('За тремя столбцами есть дополнительные данные.');
  let next=0;
- for(let j=0;j<g.list.length;j++){
-  const n=h+1+j,x=g.list[j];let r=byNo.get(n),row=r?.row;
+ for(let j=0;j<lines.length;j++){
+  const d=lines[j],n=d.at,x=d.x;let r=byNo.get(n),row=r?.row;
   if(!row){
    while(rr[next]&&rr[next].n<n)next++;
    row=tag(data,'row',{r:n},rr[next]?.row);
    for(const a of ['ht','customHeight','s','customFormat'])if(attr(base?.row,a))row.setAttribute(a,attr(base.row,a));
   }
   if(!r||!r.A&&!r.B&&!r.C)for(const a of ['ht','customHeight'])if(attr(base?.row,a))row.setAttribute(a,attr(base.row,a));
-  row.removeAttribute('hidden');
-  const cells={};for(const col of ['A','B','C']){
+  if(!item.repair)row.removeAttribute('hidden');
+  const cells={};for(const col of item.repair?['C']:['A','B','C']){
    let c=r?.cells[col];if(!c){
     const before=Array.from(row.children).find(e=>e.localName!=='c'||attr(e,'r').replace(/\d/g,'').padStart(3,' ')>col.padStart(3,' '));
     c=tag(row,'c',{r:col+n},before)
@@ -1079,20 +1190,32 @@ function populate(wb,item,doc,sheet,cloned,builtin){
    if(attr(c,'s')||style.s!=='0')c.setAttribute('s',style.s);
    cells[col]=c
   }
-  if(form.styleAt(n,'A').date)numeric(cells.A,x.when+wb.epoch);
-  else stringCell(cells.A,dayText(x.when));
-  stringCell(cells.B,x.val.label);
+  // Copy from the immutable form. Never read a previous row that we already modified.
+  function retain(col){
+   const src=d.old.raw.cells[col];
+   if(!src){cells[col].replaceChildren();cells[col].removeAttribute('t');return}
+   const cell=doc.importNode(src,true);cell.setAttribute('r',col+n);
+   cells[col].replaceWith(cell);cells[col]=cell
+  }
+  if(!item.repair){
+   if(d.old)retain('A');
+   else if(form.styleAt(n,'A').date)numeric(cells.A,x.when+wb.epoch);
+   else stringCell(cells.A,dayText(x.when));
+   if(d.preserve)retain('B');else stringCell(cells.B,x.val.label);
+  }
   if(x.pct===null)stringCell(cells.C,'н/п');
   else{
-   const f=formula(n,x.val,g.list[j-1].val);
-   if(form.styleAt(n,'C').percent)numeric(cells.C,x.pct/100,f);
+   const numericPct=form.styleAt(n,'C').percent;
+   const f=formula(d,lines[j-1],numericPct);
+   if(numericPct)numeric(cells.C,x.pct/100,f);
    else{
     const c=cells.C;c.replaceChildren();c.setAttribute('t','str');
-    tag(c,'f').textContent='IF('+asNumber('B'+(n-1),g.list[j-1].val)+'=0,"н/п",ROUND(('+f+')*100,0)&"%")';
+    tag(c,'f').textContent=f;
     tag(c,'v').textContent=x.pct+'%'
    }
   }
  }
+ if(item.repair)return ref;
  for(const s of all(doc,'sortState'))s.remove();
  let filter=one(doc,'autoFilter');
  if(!one(doc,'tableParts')&&(filter||builtin)){
@@ -1117,6 +1240,16 @@ function populate(wb,item,doc,sheet,cloned,builtin){
 }
 async function generate(temp,plans,report={}){
  report.continued=[];report.retained=[];report.linked=[];
+ // The writer uses the exact rows shown in the preview, including form-only history.
+ plans=plans.map(p=>p.lines?p:{...p,...diffSheet(p)});
+ for(const p of plans){
+  check(!p.unsafe&&!p.locked&&(!p.conflict||decisions.has(p.key)),'Есть неподтверждённая замена. Проверьте лист.');
+  if(!p.create){
+   const seen=new Set(p.lines.filter(d=>d.old).map(d=>d.old.n));
+   check(p.form.prior.every(o=>seen.has(o.n))&&p.lines.filter(d=>d.old).length===seen.size,'Потеря или повтор исходной строки. Выгрузка остановлена.');
+   check(p.lines.every(d=>!d.old||d.preserve||d.fill&&!d.old.raw.B||d.replace&&decisions.has(p.key)),'Не подтверждена замена результата.')
+  }
+ }
  check(plans.length&&!plans.some(p=>p.issue),'Сначала проверьте распределение листов.');
  check(!plans.some(p=>p.form?.readOnly||p.create&&temp.structure),'На защищённый лист запись не выполняется.');
  const wb=await book(temp.bytes,true),{zip,doc,rels,types}=wb;
@@ -1147,7 +1280,7 @@ async function generate(temp,plans,report={}){
    if(item.edits===1){zip.put(sheet.path,out);continue}
   }
   const ref=populate(wb,item,out,sheet,cloned,temp.builtin);
-  await updateRels(wb,item,sheet,out,ref,cloned);
+  if(!item.repair)await updateRels(wb,item,sheet,out,ref,cloned);
   if(images?.length){await placeHeaderImages(wb,sheet,out,images);report.continued.push(name)}
   zip.put(sheet.path,out)
  }
@@ -1179,12 +1312,24 @@ async function generate(temp,plans,report={}){
    const afterSheet=await rebuilt.zip.xml(sheet.path);
    check(one(p.form.doc,'sheetData').isEqualNode(one(afterSheet,'sheetData'))||p.form.h>1,'Данные таблицы изменились при правке шапки.');continue
   }
-  p.g.list.forEach((v,j)=>{
-   const row=index.get(p.form.h+1+j);
-   const pc=v.pct===null?row?.C==='н/п':row?.C&&one(row.cells.C,'f')&&(p.form.styleAt(row.n,'C').percent?+row.C===v.pct/100:row.C===pct(v));
-   check(row&&day(row.A,rebuilt.epoch)===v.when&&row.B===v.val.label&&pc,'Не прошла контрольная сверка при записи Excel.');
-   for(const k of ['A','B','C'])check(+attr(row.cells[k],'s')===+p.form.styleAt(row.n,k).s,'Нарушен стиль ячейки '+k+row.n)
-  })
+  const before=p.form;
+  for(const [j,d] of p.lines.entries()){
+   const row=index.get(d.at),v=d.x,where='Лист «'+p.name+'», строка '+d.at+'. ';
+   const pc=v.pct===null?row?.C==='н/п':row?.C&&one(row.cells.C,'f')&&(before.styleAt(row.n,'C').percent?+row.C===v.pct/100:row.C===pct(v));
+   check(row&&day(row.A,rebuilt.epoch)===v.when&&pc,where+'Не прошла контрольная сверка при записи Excel.');
+   if(!d.preserve)check(row.B===v.val.label,where+'Изменился результат.');
+   for(const k of ['A','B','C']){
+    const retained=k==='A'&&d.old||k==='B'&&d.preserve;
+    if(retained){
+     const src=d.old.raw.cells[k];
+     check((row[k]||'')===(d.old.raw[k]||'')&&(!src||attr(src,'s')===attr(row.cells[k],'s')&&txt(src,'f')===txt(row.cells[k],'f')),where+'Не сохранилась исходная ячейка '+k+d.old.n+'.')
+    }else check(+attr(row.cells[k],'s')===+before.styleAt(row.n,k).s,where+'Нарушен стиль ячейки '+k+row.n)
+   }
+   if(v.pct!==null){
+    const comparison=compareValues(v.val,p.lines[j-1].x.val);
+    check(comparison.pct===v.pct&&txt(row.cells.C,'f')===formula(d,p.lines[j-1],before.styleAt(row.n,'C').percent),where+'Проверьте формулу разницы.')
+   }
+  }
  }
  return result
 }
@@ -1234,7 +1379,7 @@ function download(blob,name){
 }
 function csv(){
  const grid=[['Лист регистрации','Строка','Дата получения','Рег. номер','Образец','Серия','Производитель','Лист результата','Строка результата','Наименование B','Серия C','Исходный результат G','В отчёте','Разница','Лист назначения','Причина или примечание']];
- data.items.forEach(x=>grid.push([data.first,x.i,dayText(x.when),x.raw,x.name,x.series,x.producer,data.res,x.refs.join(', '),x.resultName,x.resultSeries,x.source,x.errors.length?'Нет':x.onHold?'Пропущен лист':temp?'Да':'К сверке',x.errors.length?'':pct(x),x.outName,[...x.errors,...x.warnings,...(isBound(x.val)?['Указана граница']:[])].join('. ')]));
+ data.items.forEach(x=>grid.push([data.first,x.i,dayText(x.when),x.raw,x.name,x.series,x.producer,data.res,x.refs.join(', '),x.resultName,x.resultSeries,x.source,x.errors.length?'Нет':x.onHold?'Пропущен лист':temp?'Да':'К сверке',x.errors.length?'':pct(x.preview||x),x.outName,[...x.errors,...(x.preview||x).warnings,...(isBound(x.val)?['Указана граница']:[])].join('. ')]));
  saveCSV(grid,'Сверка-2026')
 }
 function saveCSV(grid,name){
@@ -1246,7 +1391,7 @@ function uploadState(k,name,sub){
  el.querySelector('use').setAttribute('href','#ok');el.querySelector('strong').textContent=name;el.querySelector('small').textContent=sub+' · Заменить'
 }
 function clearTemplate(){
- resetSlides();resetDiagnosis();$('tpl').classList.remove('problem');temp=null;manual.clear();plans=[];if(data)for(const x of data.items){x.outName='';x.onHold=false}
+ resetSlides();resetDiagnosis();$('tpl').classList.remove('problem');temp=null;manual.clear();plans=[];if(data)for(const x of data.items){x.outName='';x.onHold=false;delete x.preview}
  $('sheets').hidden=true;$('extras').hidden=!data;$('extras').open=!!data;$('tplNote').textContent='Оформление из вашего файла .xlsx';uploadState('tpl');$('agree').checked=false;notice('output','')
 }
 function reset(){
@@ -1260,7 +1405,7 @@ function enable(){
  $('tpl').disabled=busy||!data?.items.length;$('builtin').disabled=busy||!data?.good;$('builtin').hidden=!data?.good||!!temp&&!isDemo||!$('recovery').hidden;
  for(const id of ['useRow','retryForm','backToForm','rowChoices'])$(id).disabled=busy;
  $('previewWithout').disabled=busy||!data?.good;
- $('unlock').disabled=busy;for(const e of $('origin').querySelectorAll('select'))e.disabled=busy;
+ for(const id of ['unlock','allowAll','nextConfirm','keepBoth','jumpApproval'])$(id).disabled=busy;for(const e of $('origin').querySelectorAll('select'))e.disabled=busy;
  $('agree').disabled=busy;
  for(const s of $('groups').querySelectorAll('select'))s.disabled=busy;
  $('save').disabled=busy||temp?.builtin&&!isDemo||!active().length||(!$('agreeBox').hidden&&!$('agree').checked)
@@ -1279,18 +1424,19 @@ async function run(fn,where='feedback'){
 function pct(x){return x.pct==null?'н/п':x.pct+'%'}
 function review(){
  if(!data)return;
- const q=norm($('search').value),flag=x=>x.errors.length||x.warnings.length;
+ const q=norm($('search').value),flag=x=>x.errors.length||(x.preview||x).warnings.length;
  $('modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  const list=data.items.filter(x=>(mode==='all'||(mode==='issues'?flag(x):!x.errors.length))&&(!q||norm([x.name,x.producer,x.key,x.raw,x.series,x.i,x.act,x.resultName].join(' ')).includes(q)));
  const body=$('lines');body.replaceChildren();let start=page*60;
  $('prev').hidden=!page;$('next').hidden=list.length<=start+60;
  $('total').textContent=list.length?(start+1)+'–'+Math.min(start+60,list.length)+' из '+list.length:'Ничего не найдено';
- for(const x of list.slice(start,start+60)){
+ for(const entry of list.slice(start,start+60)){
+  const x=entry.preview||entry;
   const tr=node('tr');
   td(tr,dayText(x.when),'Строка '+x.i);td(tr,x.raw,x.series);td(tr,x.name,x.producer);
   td(tr,x.errors.length?x.source:x.val.label,x.errors.length?'':pct(x)+(isBound(x.val)&&x.pct!==null?' по границе':''));
   const status=node('td',null,'reason'),issues=[...x.errors,...x.warnings];
-  status.append(node('span',x.errors.length?'Пропущено':x.warnings.length?'Без процента':'Совпало','pill '+(issues.length?'bad':'good')));
+  status.append(node('span',x.errors.length?'Пропущено':x.warnings.length?(x.pct===null?'Без процента':'Проверить'):'Совпало','pill '+(issues.length?'bad':'good')));
   if(issues.length)status.append(node('div',issues.join('. ')));
   if(x.refs.length)status.append(node('small',data.res+' · '+x.refs.join(', ')));
   if(x.errors.length&&x.resultName)status.append(node('small',x.resultName+' · '+x.resultSeries));
@@ -1303,6 +1449,8 @@ function mapping(){
  if(!temp)return;
  const first=!slides.length;plans=plan(data,temp,manual);compareAll();
  if(first)slideIndex=Math.max(0,slides.findIndex(s=>s.edits||s.issue));
+ $('summaryText').textContent='Разница рассчитана по порядку строк в форме. При «<» или «>» сравниваются числовые границы.';
+ review();
  showSlides();$('sheets').hidden=false;$('agree').checked=false;notice('output','');
  const body=$('groups');body.replaceChildren();let changed=0,old=0,newCount=0;
  plans.forEach((p,i)=>{
@@ -1315,13 +1463,14 @@ function mapping(){
    if(sel==='?')select.add(new Option('Укажите лист','?'));
    select.add(new Option('＋ Новый лист','new'));
    for(const f of temp.forms)select.add(new Option(f.sheet.name,String(f.sheet.i)));
-   select.value=sel;select.onchange=()=>{decisions.clear();manual.set(i,select.value);slideIndex=i;mapping()};dest.append(select)
+   select.value=sel;select.onchange=()=>{resetApprovals();manual.set(i,select.value);slideIndex=i;mapping()};dest.append(select)
   }
   dest.append(node('small',p.issue||(create?'Новый · '+p.name:(form.producer?form.name+' · '+form.producer:'Проверьте шапку вручную')+' · прежних строк '+form.old)));
   const peek=node('button',p.locked?'Проверить лист ↑':'Сравнить ↑','plain peek');peek.onclick=()=>gotoSlide(i,true);dest.append(peek);tr.append(dest);body.append(tr)
  });
+ changed+=active().filter(p=>p.repair).length;
  $('groupCount').textContent='Новых листов '+newCount+' · Обновляемых '+changed;
- const other=temp.builtin?[]:[...temp.other,...temp.forms.filter(f=>!plans.some(p=>!p.create&&p.form===f)).map(f=>f.sheet.name)];
+ const other=temp.builtin?[]:[...temp.other,...temp.forms.filter(f=>!plans.some(p=>!p.create&&p.form===f)&&!active().some(p=>p.repair&&p.form===f)).map(f=>f.sheet.name)];
  $('unmatched').textContent=other.length?'Останутся без изменений ('+other.length+') — '+other.slice(0,8).join(', ')+(other.length>8?'…':''):'';
  const problems=plans.some(p=>p.issue);
  const locked=plans.filter(p=>p.locked).length;
@@ -1343,7 +1492,7 @@ async function registration(bytes,name,demo=false){
  $('extras').hidden=false;$('extras').open=true;$('summary').hidden=false;$('review').hidden=!data.items.length;
  const items=[[data.items.length,'К сверке'],[data.good,'Совпало'],[data.unresolved,'Пропущено'],[data.groups.length,'Групп по производителям']];
  for(const [n,label] of items){const el=node('div');el.append(node('strong',n),node('span',label));$('stats').append(el)}
- $('summaryText').textContent=data.items.length?('Без расчёта из-за расхождений — '+data.notes+'. При «<» или «>» сравниваются числовые границы.'): 'Проверьте год и префиксы. Подходящих строк нет.';
+ $('summaryText').textContent=data.items.length?('Требуют проверки — '+data.notes+'. При «<» или «>» сравниваются числовые границы.'): 'Проверьте год и префиксы. Подходящих строк нет.';
  $('skips').textContent='Исключено по фильтрам · '+(Array.from(data.skip,([s,n])=>s+' — '+n).join(' · ')||'0');
  $('fields').textContent='«'+data.first+'» → «'+data.res+'». Номер G ↔ E, название C ↔ B, серия D ↔ C. Производитель из '+data.maker+', дата из A регистрации. Результат из G на листе «'+data.res+'».';
  mode=data.unresolved||data.notes?'issues':'good';review()
@@ -1394,7 +1543,9 @@ $('save').onclick=()=>run(async()=>{
  check(!temp.builtin||isDemo,'Для выгрузки нужна исходная форма.');
  const report={};const file=await generate(temp,active(),report);
  download(file,(isDemo?'Тренды 2026 — пример':temp.fileName.replace(/\.xlsx$/i,'')+' — копия')+(needsCheck()?' — к проверке':'')+'.xlsx');
+ const retained=active().reduce((n,p)=>n+p.kept,0);
  const notes=['Копия проверена. Подтверждено строк — '+numReady()+', пропущено — '+(data.items.length-numReady())+'. Проверьте МДР и печатный вид.'];
+ if(retained)notes.push('Учтено прежних записей из формы — '+retained+'.');
  if(report.linked.length)notes.push('Имя вкладки используется в шапке. Не переименовывайте эти листы — '+report.linked.join(', ')+'.');
  if(report.continued.length)notes.push('Часть длинной шапки сохранена как изображение. МДР можно редактировать. Листы — '+report.continued.join(', ')+'.');
  if(report.retained.length)notes.push('Сохранено исходное написание производителя на листах — '+report.retained.join(', ')+'.');
@@ -1408,42 +1559,66 @@ if(typeof DecompressionStream==='undefined'||typeof CompressionStream==='undefin
 
 
 let slides=[],slideIndex=0,slidePage=0;
+const bulkAdded=new Set();
+function confirmationBar(){
+ const pending=pendingSheets(),batch=plans.filter(p=>batchEligible(p)&&p.locked);
+ const count=batch.reduce((n,p)=>n+p.replacements,0);
+ const next=pending.find(p=>slides.indexOf(p)>slideIndex)||pending.find(p=>slides.indexOf(p)!==slideIndex);
+ const bar=$('confirmBar'),all=$('allowAll'),jump=$('nextConfirm');
+ bar.hidden=!pending.length&&!bulkAdded.size;
+ all.hidden=!count&&!bulkAdded.size;
+ all.textContent=count?'Разрешить замену везде ('+count+')':'Отменить массовое разрешение';
+ jump.hidden=!next;
+ $('jumpApproval').hidden=!next||!canConfirm(slides[slideIndex]);
+ $('pendingStatus').replaceChildren(node('span',pending.length?'Ждут подтверждения · '+pending.length:'Все замены подтверждены'));
+ if(count)$('pendingStatus').append(node('small','Только по одному результату на дату в каждой книге.'));
+ if(count&&pending.length>batch.length)$('pendingStatus').append(node('small','Остальные листы проверяются отдельно.'));
+ all.onclick=()=>{
+  if(busy)return;
+  if(count){for(const p of batch){bulkAdded.add(p.key);decisions.add(p.key)}}
+  else{for(const key of bulkAdded)decisions.delete(key);bulkAdded.clear()}
+  mapping()
+ };
+ $('jumpApproval').onclick=jump.onclick=()=>{if(next&&!busy)gotoSlide(slides.indexOf(next),true)}
+}
+function resetApprovals(){decisions.clear();bulkAdded.clear();separate.clear()}
+const requiresReview=p=>!!(p.issue||p.locked||p.unknown||p.warnings?.length);
 const labels={added:'Добавлено',fixed:'Исправлено',same:'Без правок',moved:'Перенос',missing:'Не найдено'};
 const stat=(n,one,two,many)=>n+' '+(n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?two:many);
 const rowStat=n=>stat(n,'строка','строки','строк');
 function resetSlides(){
- slides=[];slideIndex=slidePage=0;decisions.clear();stylesFor.clear();
+ slides=[];slideIndex=slidePage=0;resetApprovals();stylesFor.clear();$('confirmBar').hidden=true;
  $('preview').hidden=true;$('onlyNew').checked=true;$('extras').open=false;
  document.querySelector('main').classList.remove('ready');
  $('files').classList.remove('done');$('files').open=true;$('selectedFiles').textContent='';
  $('extraBar').hidden=true;$('extras').hidden=true;
  for(const id of ['slidePick','product','maker','origin','comparison','changeStats','sheetAlert','unlockText','headerDiff','position','statusTag','rowCount','needReview'])$(id).replaceChildren()
 }
-const status=p=>p.readOnly?'Только просмотр':p.unknown?'Нет таблицы':p.orphan?'Нет пары':p.issue?'Проверить':p.locked?'На проверке':p.create?'Новый лист':p.edits?'Обновление':'Совпало';
+const status=p=>p.readOnly?'Только просмотр':p.unknown?'Нет таблицы':p.repair?(p.locked?'Проверить %':'Пересчёт'):p.orphan?'Нет пары':p.issue?'Проверить':p.locked?'На проверке':p.create?'Новый лист':p.edits?'Обновление':'Совпало';
 function showSlides(){
  $('preview').hidden=!slides.length;
  if(!slides.length)return;
  const count=fn=>slides.filter(fn).length;
- const changes=active().reduce((n,p)=>n+p.edits-p.totals.missing,0);
+ const changes=active().reduce((n,p)=>n+p.edits,0);
  const total=active().reduce((n,p)=>n+p.totals.added,0);
  const changed=active().reduce((n,p)=>n+p.totals.fixed,0);
  const makers=count(s=>s.makerChange&&!s.locked&&!s.issue);
- const created=count(s=>s.create&&!s.issue),moved=count(s=>s.totals.moved&&!s.locked&&!s.issue);
- const lost=active().reduce((n,p)=>n+p.totals.missing,0);
+ const created=count(s=>s.create&&!s.issue),moved=active().reduce((n,p)=>n+p.totals.moved,0);
+ const kept=active().reduce((n,p)=>n+p.kept,0);
  const notes=[];
- if(total)notes.push('Новых строк '+total);if(changed)notes.push('Исправлений '+changed);if(makers)notes.push('Правок в шапках '+makers);if(created)notes.push('Новых листов '+created);if(moved)notes.push('Переносов '+moved);if(lost)notes.push('Будет удалено строк '+lost);
+ if(total)notes.push('Новых строк '+total);if(changed)notes.push('Исправлений '+changed);if(makers)notes.push('Правок в шапках '+makers);if(created)notes.push('Новых листов '+created);if(moved)notes.push('Переносов '+moved);if(kept)notes.push('Сохранено из формы '+kept);
  $('changeStats').textContent=temp.readOnly?'Листы защищены. Можно сравнить результаты без изменения книги.':notes.length?notes.join(' · '):changes?'Обновятся выбранные листы.':'Нет автоматических изменений.';
- const pending=data.unresolved+data.notes,sheets=count(s=>s.orphan||s.issue||s.locked),notice=[];
+ const pending=data.unresolved,sheets=count(requiresReview),notice=[];
  if(pending)notice.push(rowStat(pending));if(sheets)notice.push(stat(sheets,'лист','листа','листов'));
  $('needReview').hidden=!notice.length;$('needReview').textContent='Проверить · '+notice.join(' и ');
  $('needReview').onclick=()=>{
-  const next=slides.findIndex((s,i)=>i>slideIndex&&(s.orphan||s.issue||s.locked)),first=slides.findIndex(s=>s.orphan||s.issue||s.locked);
+  const next=slides.findIndex((s,i)=>i>slideIndex&&requiresReview(s)),first=slides.findIndex(requiresReview);
   if(pending&&(!sheets||slides[slideIndex]?.locked||slides[slideIndex]?.orphan||slides[slideIndex]?.issue)){
    $('extras').open=true;mode='issues';page=0;$('search').value='';review();$('review').scrollIntoView({block:'start'})
   }else if(first>=0)gotoSlide(next>=0?next:first,true)
  };
  const select=$('slidePick');select.replaceChildren();
- slides.forEach((s,i)=>select.add(new Option((s.name||s.g?.name||'Лист')+(s.issue||s.orphan||s.locked?' · проверить':''),i)));
+ slides.forEach((s,i)=>select.add(new Option((s.name||s.g?.name||'Лист')+(requiresReview(s)?' · проверить':''),i)));
  slideIndex=Math.max(0,Math.min(slides.length-1,slideIndex));showSlide(false)
 }
 function comparisonCell(d,i,held){
@@ -1457,8 +1632,9 @@ function drawDiff(p,d){
  const div=node('details',null,'delta '+(!d.x?'is-old':d.old?'is-fix':'is-new')),summary=node('summary',null,'dataGrid'),x=d.x,old=d.old;
  const dates=comparisonCell(d,0,p.locked);
  let label=labels[d.state];
- if(!x)label=p.orphan||p.locked?'Сохранено':'Удалится';
+ if(d.history)label=d.moved?'Из формы · строка '+old.n:d.changes[2]&&(!p.orphan||p.repair)?'Пересчёт %':'Из формы';
  else if(p.locked||p.issue)label='На проверке';
+ else if(d.fill)label='Заполнено';
  else if(d.state==='moved')label='Строка '+old.n+' → '+d.at;
  dates.append(node('small',label));
  summary.append(dates,comparisonCell(d,1,p.locked),comparisonCell(d,2,p.locked),node('i',null,'toggleIcon'));
@@ -1466,24 +1642,25 @@ function drawDiff(p,d){
  div.addEventListener('toggle',()=>{
   if(!div.open||div.children.length>1)return;
   const src=node('div',null,'sourceNote');
-  if(x){
+  if(!d.history){
    const i=x.i,j=x.refs[0];
    src.append(node('b',x.raw+' · серия '+x.series));
    src.append(node('div','Регистрация «'+data.first+'», строка '+i+' · A'+i+' дата, C'+i+' название, '+data.maker+i+' производитель, G'+i+' номер.'));
    src.append(node('div','«'+data.res+'», строка '+j+' · G'+j+' результат, E'+j+' номер, B'+j+' название, C'+j+' серия.'));
    src.append(node('div','В форме «'+p.name+'» '+(old&&d.at!==old.n?'была строка '+old.n+', ':'')+'строка '+d.at+'.'));
    if(x.source&&x.source!==x.val.label)src.append(node('div','В исходной ячейке записано «'+x.source+'».'));
-   if(x.pct!==null&&d.prev)src.append(node('div',(isBound(x.val)?'Изменение указанной границы':'Изменение')+' от '+d.prev.val.label+' до '+x.val.label+' → '+pct(x)+' · G'+d.prev.refs[0]+' и G'+j+'.'));
-   else src.append(node('div',x.warnings.length?x.warnings.join('. '):'Первый результат в группе. Сравнивать пока не с чем.'));
-   if(d.uncertain)src.append(node('div','За эту дату есть несколько результатов. Уточните, к какой серии относится исходная запись.','warnText'))
-  }else src.append(node('div','В книге «'+p.name+'» это строка '+old.n+'. В регистрации нет однозначного подтверждения.'));
+   if(d.uncertain)src.append(node('div','За эту дату есть несколько результатов. Новая строка добавится отдельно.','warnText'))
+  }else src.append(node('b','Исходная форма «'+p.name+'», строка '+old.n+'. Дата и результат сохранятся.'));
+  if(x.pct!==null&&d.prev)src.append(node('div',(isBound(x.val)?'Изменение указанной границы':'Изменение')+' от '+d.prev.val.label+' до '+x.val.label+' → '+pct(x)+' · B'+d.prevAt+' и B'+d.at+'.'));
+  else if(!d.prev)src.append(node('div','Первый результат на листе. Сравнивать пока не с чем.'));
+  if(x.warnings.length)src.append(node('div',x.warnings.join('. '),'warnText'));
   div.append(src)
  });
  return div
 }
 function drawLines(){
  const p=slides[slideIndex];if(!p)return;
- const list=p.lines.filter(row=>!$('onlyNew').checked||row.state!=='same'),area=$('comparison');area.replaceChildren();
+ const list=p.lines.filter(row=>p.orphan||!$('onlyNew').checked||row.state!=='same'||row.x.warnings.length),area=$('comparison');area.replaceChildren();
  const size=6;slidePage=Math.max(0,Math.min(Math.ceil(list.length/size)-1,slidePage));const start=size*slidePage;
  if(list.length){
   const first=node('div',null,'dataGrid gridCaption');
@@ -1495,10 +1672,10 @@ function drawLines(){
 }
 function showSlide(animate=true){
  const p=slides[slideIndex];if(!p)return;
- slidePage=0;
+ slidePage=0;confirmationBar();
  $('backSlide').disabled=slideIndex===0;$('forwardSlide').disabled=slideIndex>=slides.length-1;
  $('position').textContent=(slideIndex+1)+' / '+slides.length;$('slidePick').value=String(slideIndex);
- $('statusTag').textContent=status(p);$('statusTag').className='pill '+(p.locked||p.orphan||p.issue?'bad':p.edits?'':'good');
+ $('statusTag').textContent=status(p);$('statusTag').className='pill '+(requiresReview(p)?'bad':p.edits?'':'good');
  $('product').textContent=p.g?.name||p.form?.name||p.name;
  $('maker').textContent=p.g?.producer||p.form?.producer||'Производитель не определён';
  $('headerDiff').hidden=!p.makerChange;
@@ -1514,11 +1691,24 @@ function showSlide(animate=true){
  }
  const t=p.totals;
  $('onlyNew').parentElement.hidden=p.orphan||!t.same;$('onlyLabel').textContent='Только изменения';
- $('sheetAlert').textContent=p.readOnly?'На этом листе включена защита. Можно сверить его с регистрацией, запись отключена.':p.unknown?'Скрытый или защищённый лист, либо не распознаны заголовки A–C. Оставлю без изменений.':p.orphan?'Не удалось подтвердить пару «образец и производитель». Лист сохранится. Назначение можно уточнить в разделе «Подробности сверки».':p.issue||(
- p.conflict?(p.locked?'Исходный лист сохранится без изменений. Показаны возможные правки. ':'Лист будет обновлён. ')+(t.missing?'Без подтверждения осталось строк — '+t.missing+'. При замене они исчезнут из копии. ':'')+
- (p.form&&p.g&&pair(p.form.name,p.form.producer)!==p.g.key?'Сверьте шапку исходного листа с выбранной парой. '+[p.form.name,p.form.producer].filter(Boolean).join(' · '):'Проверьте даты и результаты.'):'');
- $('unlockLine').hidden=!!p.readOnly||!p.conflict||!!p.issue||!!p.orphan;$('unlock').checked=decisions.has(p.key);
- $('unlockText').textContent='Разрешить замену строк на листе «'+p.name+'» в копии книги';
+ const notices=[];
+ if(p.readOnly)notices.push('Лист защищён. Доступен только просмотр.');
+ else if(p.unknown)notices.push('Лист не распознан или скрыт, он останется без изменений.');
+ else if(p.issue||p.unsafe)notices.push(p.issue||p.unsafe);
+ else if(p.orphan)notices.push(p.repair?(p.locked?'Нет пары в регистрации. Можно пересчитать только столбец C по значениям формы.':'Пересчитаем только разницу в столбце C по значениям формы.'):'Нет пары в регистрации. Лист сохранится без изменений.');
+ else{
+  if(p.mismatch)notices.push('Сверьте назначение листа. В шапке указано «'+[p.form.name,p.form.producer].filter(Boolean).join(' · ')+'».');
+  if(p.ambiguous)notices.push('Нельзя однозначно сопоставить результаты за одну дату. После подтверждения сохраним исходные строки и добавим несовпавшие отдельно.');
+  if(p.replacements)notices.push(p.keepBoth?'Оба результата за одну дату останутся в копии.':'За одну дату указаны разные результаты. Замен на листе — '+p.replacements+'.');
+  if(p.conflict&&p.locked)notices.push('До подтверждения лист останется без изменений.');
+  if(p.kept)notices.push('Сохраним и учтём в расчёте прежние записи ('+p.kept+').');
+ }
+ if(p.warnings?.length)notices.push(...p.warnings.slice(0,3),...(p.warnings.length>3?['Ещё '+(p.warnings.length-3)+' — откройте нужную строку.']:[]));
+ $('sheetAlert').textContent=notices.join('\n');
+ $('unlockLine').hidden=!canConfirm(p);$('unlock').checked=decisions.has(p.key);
+ $('unlockText').textContent=p.repair?'Пересчитать разницу на этом листе':p.ambiguous||p.keepBoth?'Добавить отдельно, сохранив прежние результаты':p.mismatch?'Подтвердить назначение листа':'Разрешить замену на этом листе';
+ $('keepBoth').hidden=!canConfirm(p)||!p.replacements;
+ $('keepBoth').textContent=p.keepBoth?'Вернуться к замене':'Оставить оба результата';
  drawLines();
  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('slide').animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:160,easing:'ease-out'})
 }
@@ -1533,7 +1723,14 @@ $('backSlide').onclick=()=>gotoSlide(slideIndex-1);$('forwardSlide').onclick=()=
 $('prevRows').onclick=()=>{slidePage--;drawLines();$('comparison').scrollIntoView({block:'start'})};
 $('nextRows').onclick=()=>{slidePage++;drawLines();$('comparison').scrollIntoView({block:'start'})};
 $('onlyNew').onchange=()=>{slidePage=0;drawLines()};
-$('unlock').onchange=e=>{const p=slides[slideIndex];if(!p?.key||busy)return;if(p.readOnly)return;if(e.target.checked)decisions.add(p.key);else decisions.delete(p.key);mapping()};
+$('unlock').onchange=e=>{const p=slides[slideIndex];if(!p?.key||busy)return;if(p.readOnly)return;if(!canConfirm(p))return;bulkAdded.delete(p.key);if(e.target.checked)decisions.add(p.key);else decisions.delete(p.key);mapping()};
+$('keepBoth').onclick=()=>{
+ const p=slides[slideIndex];if(busy||!canConfirm(p)||!p.replacements)return;
+ bulkAdded.delete(p.key);
+ if(p.keepBoth){separate.delete(p.key);decisions.delete(p.key)}
+ else{separate.add(p.key);decisions.add(p.key)}
+ mapping()
+};
 
 $('preview').onkeydown=e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight')gotoSlide(slideIndex+1);if(e.key==='ArrowLeft')gotoSlide(slideIndex-1)};
 let finger=null;
@@ -1544,8 +1741,8 @@ $('trail').onclick=()=>{
  for(const s of slides){
   if(s.makerChange)grid.push([s.name,s.g.name,s.g.producer,s.locked?'Без записи':'Шапка','Производитель',null,null,s.form.producer,null,null,null,s.locked?s.form.producer:s.g.producer,null,null,null,data.first,s.g.list[0]?.i,null,null,null,s.form.sheet.name]);
   for(const d of s.lines.length?s.lines:[{}]){
-  const x=d.x,v=d.old,hold=s.locked||s.orphan||s.issue;
-  grid.push([s.name,s.g?.name||s.form?.name,s.g?.producer||s.form?.producer,hold?'Без записи':status(s),labels[d.state]||status(s),v?.n,...(v?.display||['','','']),hold?v?.n:d.at,...((hold?v?.display:d.display)||['','','']),x?.raw,x?.series,x?data.first:'',x?.i,x?data.res:'',x?.refs[0],d.prev?.refs[0],s.form?.sheet.name])
+  const x=d.source,v=d.old,hold=s.locked||s.issue;
+  grid.push([s.name,s.g?.name||s.form?.name,s.g?.producer||s.form?.producer,hold?'Без записи':status(s),d.history?'Из формы':labels[d.state]||status(s),v?.n,...(v?.display||['','','']),hold?v?.n:d.at,...((hold?v?.display:d.display)||['','','']),x?.raw,x?.series,x?data.first:'',x?.i,x?data.res:'',x?.refs[0],d.prevAt?'B'+d.prevAt:'',s.form?.sheet.name])
  }
  }
  saveCSV(grid,'Изменения-2026')
@@ -1562,7 +1759,7 @@ function resetDiagnosis(){
 function formReport(name,report,problem=''){
  const section=$('diagnosis');
  section.hidden=false;$('diagTitle').textContent='Форма · '+name;
- $('diagSafe').textContent=report?diagnosticsText(report):'T5 · Ошибка открытия .xlsx';
+ $('diagSafe').textContent=report?diagnosticsText(report):'T6 · Ошибка открытия .xlsx';
  const info=[];
  if(report?.locked)info.push('Листов с включённой защитой — '+report.locked+'. Они остаются без изменений.');
  if(report?.blocked)info.push('Структура книги защищена. Добавление листов отключено.');
