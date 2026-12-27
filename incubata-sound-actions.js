@@ -23,6 +23,37 @@
     }
   }
 
+  // «Поток» also opens the local Excel review. This does not unlock Flow or developer mode.
+  wrap("stGateCheck", (run, args) => {
+    if (stGateFor !== "" || stHash("trend:" + stCode) !== 3583651611287288) {
+      return run(...args);
+    }
+    stCode = "";
+    stGateClose(openTrendReview);
+  });
+
+  function openTrendReview() {
+    const box = document.createElement("dialog");
+    const frame = document.createElement("iframe");
+    box.setAttribute("aria-label", "Тренд 2026");
+    box.style.cssText = "border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#f6f6f9;overflow:hidden";
+    frame.title = "Тренд 2026";
+    frame.setAttribute("sandbox", "allow-scripts allow-downloads");
+    frame.style.cssText = "display:block;width:100%;height:100%;border:0";
+    frame.src = "./trend-2026.html";
+    box.appendChild(frame);
+    document.body.appendChild(box);
+    function closeTrend(event) {
+      if (event.source === frame.contentWindow && event.data === "incubata-trend-close") box.close();
+    }
+    window.addEventListener("message", closeTrend);
+    box.addEventListener("close", () => {
+      window.removeEventListener("message", closeTrend);
+      box.remove();
+    }, {once:true});
+    box.showModal();
+  }
+
   const changes = [
     ["#plusBtn", "mbch-rows/add", mbch, (a,b) => b > a],
     ["#minusBtn", "mbch-rows/minus", mbch, (a,b) => b < a],

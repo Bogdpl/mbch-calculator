@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Тренд · Incubata</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box} :root{font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--bg:#f6f6f9;--ink:#21212b;--muted:#666777;--line:#e4e3eb;--violet:#615281;--wash:#efedf6;--teal:#17664f;--red:#99401e;color:var(--ink);background:var(--bg);font-synthesis:none}
+body{margin:0}svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}.wrap{max-width:1072px;margin:auto;padding:0 36px}
+header{background:#ffffffde;border-bottom:1px solid var(--line)}
+.bar,.logo,.h,.lead,.act,.step,.btn,.badge,.file,.modes,.info,.upload{display:flex;align-items:center;gap:12px}
+.bar{min-height:77px;justify-content:space-between}.logo{gap:10px;font-size:23px;font-weight:750;letter-spacing:-.8px}.logo svg{width:37px;height:37px;box-shadow:0 3px 13px #48306b14;border-radius:12px}
+.badge{font-size:13px;font-weight:500;gap:6px;color:var(--muted)}.badge svg{width:17px}
+main{padding-bottom:68px!important}.lead{justify-content:space-between;align-items:flex-end;margin:50px 0 25px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,5vw,53px);letter-spacing:-2.3px;line-height:1.11;font-weight:740}h1 span{color:var(--violet);font-size:.52em;font-weight:600;letter-spacing:-1px;margin-left:4px}h2{font-size:21px;letter-spacing:-.55px;line-height:1.25}h3{font-size:17px;letter-spacing:-.25px}
+.lead p{margin-top:9px;color:var(--muted);font-size:16px}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0;white-space:nowrap}button:disabled,select:disabled{opacity:.52;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ab95df;outline-offset:3px}
+.btn{justify-content:center;min-height:43px;gap:8px;font-size:14px;font-weight:600;padding:10px 17px;border-radius:14px;background:white;border:1px solid #dcdae5;box-shadow:0 2px 4px #27203907;transition:background .16s,box-shadow .16s}.btn svg{width:18px;height:18px}
+.btn:hover:enabled{background:#f6f4fd;box-shadow:0 3px 10px #2c1f570b}.primary{color:white;border-color:#5d4d80;background:var(--violet)}.primary:hover:enabled{background:#50416f}.plain{color:var(--violet);font-weight:600;font-size:14px}.plain:hover{text-decoration:underline}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:27px 28px;margin-bottom:18px;box-shadow:0 3px 12px #28213604}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:19px}.step{margin-bottom:20px;align-items:flex-start}.step>span,.icon{background:var(--wash);color:var(--violet);display:grid;place-items:center;flex-shrink:0}.step>span{border-radius:50%;font-weight:650;width:29px;height:29px;font-size:15px}.step p,.muted,.file small{color:var(--muted);font-size:14px;margin-top:6px}
+.upload{width:100%;border:1.4px dashed #c9c6d9;border-radius:18px;min-height:173px;justify-content:center;flex-direction:column;background:#fbfafe;gap:6px;transition:background .15s, border-color .15s;white-space:normal;padding:15px 9px;overflow-wrap:anywhere}
+.upload:hover:enabled,.upload.over{border-color:var(--violet);background:#f4f1fb}.upload:disabled{background:#f8f8fa}.upload strong{font-size:15px;color:var(--violet);max-width:100%}.upload small{color:var(--muted);font-size:13px;max-width:100%}.icon{width:45px;height:45px;border-radius:15px;margin-bottom:5px}.icon svg{width:24px;height:24px}
+.loaded .icon{color:var(--teal);background:#e6f4ef}.loaded{border-style:solid;border-color:#dbe5e1;background:#fbfdfc}.loaded strong{color:var(--ink)}
+.after{margin-top:16px;min-height:24px;font-size:14px;color:var(--muted)}.h,.act{justify-content:space-between;flex-wrap:wrap}
+.info{align-items:flex-start;font-size:14px;line-height:1.5;color:var(--muted);gap:10px;padding:4px 2px}
+.info svg{width:18px;height:18px;margin-top:1px}.notice{padding:14px 17px;border-radius:14px;background:var(--wash);font-size:14px;color:#49405f;margin:13px 0}.notice.bad,.bad{color:var(--red);background:#fff2e8}.notice.good,.good{color:var(--teal);background:#ebf6f1}.notice:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 12px}.stats div{padding:0 18px;border-left:1px solid var(--line)}.stats div:first-child{padding-left:0;border:0}.stats strong{font-size:30px;font-weight:650;letter-spacing:-.8px;line-height:1.14;display:block;font-variant-numeric:tabular-nums}.stats span{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+details{margin-top:14px;font-size:14px}summary{cursor:pointer;color:var(--violet);font-weight:550;min-height:23px}details p{color:var(--muted);margin:8px 0}
+.act{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}.act .muted{margin:0;max-width:560px}.modes{gap:2px;background:#ededf2;padding:4px;max-width:100%;border-radius:20px;flex-wrap:wrap}
+.modes button{padding:7px 14px;font-size:13px;font-weight:550;border-radius:20px;color:var(--muted)}.modes [aria-pressed=true]{background:white;box-shadow:0 2px 6px #28204118;color:var(--ink)}
+.scroller{overflow:auto;max-height:440px;margin-top:17px;border:1px solid var(--line);border-radius:15px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;text-align:left;line-height:1.45}
+th{background:#f6f5f9;font-weight:600;color:#555466;position:sticky;top:0;z-index:1}
+td,th{padding:12px;min-width:100px;border-bottom:1px solid #ecebf0;overflow-wrap:anywhere}tr:last-child td{border-bottom:0}td{vertical-align:middle;min-width:120px}td b{display:block;font-weight:600}td small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.reason{min-width:179px}
+.pill{display:inline-block;font-size:12px;border-radius:8px;padding:4px 7px;font-weight:550}select{font-size:13px;background:#fbfafe;border:1px solid #dcd9e5;border-radius:10px;padding:8px;width:210px}
+#search{background:#fff;border:1px solid #dcdae5;border-radius:12px;padding:9px 13px;font-size:14px;width:235px;max-width:100%}#review .h+.h{margin-top:18px}
+label{display:flex;gap:8px;font-size:14px;align-items:flex-start;margin-top:13px;cursor:pointer}input[type=checkbox]{accent-color:var(--violet);width:17px;height:17px;margin:2px 2px 0 0;flex-shrink:0}
+#demoFlag{color:#544375;border:1px solid #ded7ec;background:#f1eef9}#feedback{overflow-wrap:anywhere}footer{margin-top:30px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:19px 0}
+@media(max-width:780px){.wrap{padding:0 17px}.lead{margin-top:29px}.uploads{grid-template-columns:1fr;gap:0}.card{padding:21px 19px;border-radius:20px;margin-bottom:14px}.upload{min-height:132px}.bar{min-height:65px}.step{margin-bottom:15px}.stats{grid-template-columns:repeat(2,1fr);gap:18px}.stats div:nth-child(odd){padding-left:0;border:0}.lead p{font-size:15px}.logo{font-size:21px}.bar:has(#exit:not([hidden])) .badge{display:none}#search{width:100%}.modes button{padding:7px 11px}.act .btn{width:100%}.after{margin-top:12px}.badge{font-size:12px}.info{font-size:13px}.h{gap:14px}.step p{font-size:13px}}
+@media(max-width:680px){
+.scroller{border:0;border-radius:0;max-height:510px;margin-top:12px}
+table,tbody{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 8px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px}
+td,td:last-child{padding:0;min-width:0;border:0}td b{line-height:1.35}td.reason{min-width:0}td.reason div{margin-top:5px}
+#lines td:nth-child(3),#lines td:nth-child(5),#groups td:nth-child(4),#groups td:nth-child(1){grid-column:span 2}
+#lines td:nth-child(4){grid-column:span 2;border-top:1px solid var(--line);padding-top:10px}
+#lines td:nth-child(4) small{display:inline-block;font-size:13px;font-weight:600;color:var(--violet)}
+#groups td:nth-child(2){grid-column:span 2}#groups td:nth-child(3){grid-column:span 2}#groups td:nth-child(3) b:before{content:"Строк в отчёте · ";font-weight:400;color:var(--muted)}
+select{width:100%;font-size:14px}#groups td small{font-size:13px}#search{font-size:16px}
+}
+#preview{scroll-margin:20px}#changeStats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin:14px 0 22px}
+#changeStats b{font-weight:650;font-size:17px;margin-right:5px;color:var(--ink)}#slidePick{width:min(540px,70%);max-width:100%;padding:11px 14px;font-size:14px;background:white}
+.jump{gap:9px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}.jump span{min-width:55px;text-align:center}.jump button{width:37px;height:37px;line-height:30px;font-size:27px;font-weight:400;border-radius:50%;border:1px solid var(--line);background:#faf9fd;color:var(--violet)}.jump button:enabled:hover{background:var(--wash)}.jump button:disabled{opacity:.35}
+#slide{border-radius:18px;border:1px solid #dfdce9;margin-top:14px;overflow:hidden;touch-action:pan-y pinch-zoom}
+.slideHead{background:linear-gradient(115deg,#f6f5fb,#efedf7);padding:19px 22px 21px}
+#nameTag{font-size:13px;font-weight:600;color:var(--violet);overflow-wrap:anywhere}
+#statusTag{border:1px solid #ddd7eb;background:#fff;color:var(--violet)}#statusTag.bad{color:var(--red);background:#fff5ee;border-color:#f4d8c6}#statusTag.good{color:var(--teal);background:#f3fff9;border-color:#d6e9df}
+#product{font-size:22px;letter-spacing:-.4px;margin-top:10px;overflow-wrap:anywhere;line-height:1.28}
+#maker{font-size:15px;margin-top:3px;overflow-wrap:anywhere}#origin{font-size:13px;color:var(--muted);margin-top:11px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}#origin select{background:#ffffffc7;max-width:100%;width:auto;min-width:120px;padding:5px 8px}
+.slideBody{padding:0 22px 17px}#lineModes{padding:14px 0;gap:9px;font-size:13px;color:var(--muted)}#lineModes label{margin:0;font-size:13px}#comparison{font-size:14px}
+.pairGrid{display:grid;grid-template-columns:125px 1.07fr 1.5fr .95fr;align-items:center;gap:8px}.pairGrid>span{min-width:0;overflow-wrap:anywhere}
+.gridCaption{background:#f7f6f9;padding:9px 13px;color:var(--muted);font-size:12px;border-radius:9px;font-weight:550}
+.delta{padding:16px 13px 15px;border-bottom:1px solid var(--line)}.delta:last-child{border:0;padding-bottom:4px}.delta .pairGrid{font-variant-numeric:tabular-nums;line-height:1.4;padding-bottom:6px}
+.delta .pairGrid strong{font-size:12px;color:var(--violet);font-weight:600}.pairGrid .beforeCell{text-decoration:line-through;text-decoration-thickness:1px;color:#8f4b2d}.delta .was{color:var(--muted)}.delta .was strong{color:var(--muted)}.delta .afterCell{color:var(--teal);font-weight:650}.hint{font-size:12px;color:var(--muted);line-height:1.58;margin-top:3px;overflow-wrap:anywhere}.sourceNote{background:#f8f8fb;padding:9px 12px;border-radius:12px;line-height:1.5;font-size:13px;color:#565266;overflow-wrap:anywhere}.sourceNote>div:first-child{color:#373246;font-weight:550}.sourceNote>div+div{margin-top:3px}.warnText{color:var(--red)}#moreRows,#slideFoot{color:var(--muted);font-size:13px;margin-top:16px;gap:10px}
+#sheetAlert:not(:empty){border-radius:10px;background:#fff5ed;color:#873f22;padding:12px;margin:14px 0 0;line-height:1.45}
+#preview select:disabled{opacity:.75}#jumpSave,.peek{font-size:13px}.peek{display:block;margin-top:6px}#guide{max-width:75%}#sheets{scroll-margin:15px}
+@media(max-width:720px){#slidePick{width:100%}.slideTools .jump{width:100%}#slide{margin-left:-9px;margin-right:-9px}.slideBody,.slideHead{padding-left:12px;padding-right:12px}#product{font-size:19px}.gridCaption{display:none}.delta{padding:13px 0}.delta .pairGrid{font-size:13px;grid-template-columns:1.15fr 1.25fr .6fr;gap:3px 7px}.delta .pairGrid strong{grid-column:span 3}#lineModes{border-bottom:1px solid var(--line)}#guide{max-width:100%}#changeStats{font-size:13px;gap:3px 10px}.sourceNote{font-size:12px;padding:9px}.delta .pairGrid span:last-child{text-align:right}#preview .h{gap:8px}#lineModes label{align-items:center}#origin select{width:100%}#slideFoot{align-items:start;flex-direction:column}}
+
+</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 18V4a2 2 0 0 1 2-2h7l5 5v4M14 2v6h5M5 18a2 2 0 0 0 2 2h3M9 12h3M9 16h1M17 22v-8m-4 4 4-4 4 4"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+<symbol id="safe" viewBox="0 0 24 24"><path d="M12 2 4 5v7c0 6 8 10 8 10s8-4 8-10V5Z"/><path d="m8.6 12 2.3 2.4 4.7-5"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="l" x2="1" y2="1"><stop stop-color="#f2eaff"/><stop offset="1" stop-color="#a88be3"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="12" fill="#ffffff" stroke="#eeecf3"/><circle cx="20" cy="20" r="13.8" fill="url(#l)" stroke="#d7c9f1"/><circle cx="20" cy="20" r="12" stroke="#ffffff" stroke-width="1"/><g stroke="none" fill="#533878"><circle cx="16" cy="16" r="2.8"/><circle cx="24" cy="14" r="1.5"/><circle cx="24" cy="23" r="3.1"/><circle cx="16" cy="25" r="1.5"/></g></svg>incubata</div>
+<div class="badge"><svg><use href="#safe"/></svg>Локальная обработка</div><button id="exit" hidden class="plain">Закрыть ×</button>
+</div></header>
+<main class="wrap">
+<div class="lead"><div><h1>Тренд <span>2026</span></h1><p>Входной контроль · Сверка и заполнение Excel</p></div>
+<div class="h"><button id="demo" class="btn"><svg viewBox="0 0 24 24"><path d="M3 19V5m0 14h18M6 14l5-5 4 3 6-7"/></svg>Проверить на примере</button><button id="clear" class="plain" hidden>Очистить</button></div>
+</div>
+<div id="demoFlag" class="notice" hidden>Учебный пример. Все названия, серии и результаты вымышлены. В регистрации три расхождения. В форме есть прежние записи для сравнения.</div>
+<div id="feedback" class="notice" role="status" aria-live="polite"></div>
+<div class="uploads">
+<section class="card"><div class="step"><span>1</span><div><h2>Регистрация</h2><p>Первый лист и «БЭ результаты» в одной книге</p></div></div>
+<input type="file" id="regFile" accept=".xlsx" hidden>
+<button class="upload" id="reg"><span class="icon"><svg><use href="#file"/></svg></span><strong>Выбрать регистрацию</strong><small>или перетащить файл .xlsx</small></button>
+<div class="after" id="regNote">Только записи BE за 2026 год без PM, PPM и ST</div>
+</section>
+<section class="card"><div class="step"><span>2</span><div><h2>Форма трендов</h2><p>Книга «Тренды входной контроль 2026»</p></div></div>
+<input type="file" id="tplFile" accept=".xlsx" hidden>
+<button class="upload" id="tpl" disabled><span class="icon"><svg><use href="#file"/></svg></span><strong>Выбрать форму</strong><small>или перетащить файл .xlsx</small></button>
+<div class="h after"><button id="builtin" class="plain" disabled hidden>Новая учебная книга</button><span id="tplNote">Оформление из вашего файла .xlsx</span></div>
+</section>
+</div>
+<section class="card" id="preview" hidden aria-label="Предпросмотр книги">
+ <div class="h"><h2>Что изменится в Excel</h2><button class="plain" id="trail">Скачать изменения CSV</button></div>
+ <div id="changeStats"></div>
+ <div class="h slideTools"><select id="slidePick" aria-label="Лист предпросмотра"></select>
+  <div class="h jump"><button aria-label="Предыдущий лист" id="backSlide">‹</button><span id="position" aria-live="polite"></span><button aria-label="Следующий лист" id="forwardSlide">›</button></div>
+ </div>
+ <article id="slide">
+  <div class="slideHead"><div class="h"><span id="nameTag"></span><span class="pill" id="statusTag"></span></div>
+   <h3 id="product"></h3><div id="maker"></div>
+   <div id="origin"></div>
+  </div>
+  <div class="slideBody">
+   <div id="lineModes" class="h"><span id="slideNumbers"></span><label><input type="checkbox" id="onlyNew">Только отличия</label></div>
+   <div id="comparison"></div>
+   <div class="h" id="moreRows"><button class="plain" id="prevRows">← Ранее</button><span id="rowCount"></span><button class="plain" id="nextRows">Далее →</button></div>
+   <p class="muted" id="sheetAlert"></p>
+   <label id="unlockLine" hidden><input type="checkbox" id="unlock"><span id="unlockText"></span></label>
+  </div>
+ </article>
+ <div class="h" id="slideFoot"><span id="guide"></span><button class="plain" id="jumpSave">К листам и выгрузке ↓</button></div>
+</section>
+<section class="card" id="summary" hidden>
+<div class="h"><h2>Итог сверки</h2><button class="plain" id="report">Скачать сверку CSV</button></div>
+<div class="stats" id="stats"></div>
+<div id="summaryText" class="muted"></div>
+<details><summary>Что проверено и исключено</summary><p id="skips"></p><p id="fields"></p><p>Даты без времени. Если даты совпадают, сохраняется порядок регистрации. Разница считается от предыдущего результата для той же пары «образец и производитель» и округляется до целого процента. Первое значение отмечается «н/п».</p></details>
+</section>
+<section class="card" id="review" hidden>
+<div class="h"><h2>Строки регистрации</h2><input id="search" type="search" placeholder="Номер, образец или серия" aria-label="Поиск по строкам"></div>
+<div class="h"><div class="modes" id="modes"><button data-mode="issues">Проверить</button><button data-mode="good">Совпали</button><button data-mode="all">Все</button></div><span class="muted" id="total"></span></div>
+<div class="scroller"><table><thead><tr><th>Дата и строка</th><th>Номер и серия</th><th>Образец и производитель</th><th>Результат и разница</th><th>Проверка</th></tr></thead><tbody id="lines"></tbody></table></div>
+<div class="h" style="margin-top:12px"><button class="plain" hidden id="prev">← Назад</button><button class="plain" hidden id="next">Дальше →</button></div>
+<p class="muted" id="howfix"></p>
+</section>
+<section class="card" id="sheets" hidden>
+<div class="h"><h2>Листы Excel</h2><span class="muted" id="groupCount"></span></div>
+<p class="muted">У каждой пары «образец и производитель» свой лист. МДР проверьте вручную.</p>
+<div class="scroller"><table><thead><tr><th>Образец</th><th>Производитель</th><th>Строк</th><th>Лист в копии книги</th></tr></thead><tbody id="groups"></tbody></table></div>
+<p id="unmatched" class="muted"></p><div id="advice" class="notice"></div>
+<label id="agreeBox"><input id="agree" type="checkbox"><span id="agreeText"></span></label>
+<div class="act"><div class="muted" id="actionHint"></div><button id="save" class="btn primary"><svg><use href="#down"/></svg>Скачать Excel</button></div>
+<div id="output" class="notice" role="status" aria-live="polite"></div>
+</section>
+<div class="info"><svg><use href="#safe"/></svg><p>Книги обрабатываются в памяти этой вкладки. Исходные файлы остаются без изменений. Для работы подойдёт актуальный Chrome или Edge на компьютере.</p></div>
+<details><summary>Как устроена сверка</summary><p>Дата из A и название из C на первом листе. Производитель определяется по заголовку. Номер из G сопоставляется с E на листе «БЭ результаты». Сверяются название из B, серия и, при наличии, номер акта. Результат берётся из G. Программа учитывает пробелы, типы тире и похожие буквы в BE.</p><p>При знаках «&lt;» или «&gt;» процент показывает изменение записанной числовой границы. Точное изменение измеренного значения неизвестно. Для разных единиц, разных знаков и нулевого предыдущего значения программа оставит «н/п» и покажет причину.</p><p>Выбирайте только разрешённые для обработки файлы. Скачанная копия может содержать исходные листы, формулы и свойства книги. Храните её и сверку по правилам организации.</p></details>
+<footer>Incubata · Тестовая версия «Тренд»</footer>
+</main><script>
+const exampleReg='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',exampleTpl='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';
+'use strict';
+// A local XLSX reader/writer. Entries not touched by the report stay compressed as received.
+const enc=new TextEncoder(), dec=new TextDecoder(), check=(ok,msg)=>{if(!ok)throw Error(msg)};
+const crcTable=Uint32Array.from({length:256},(_,c)=>{for(let k=0;k<8;k++) c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+function crc(b){let x=-1;for(let i=0;i<b.length;i++)x=crcTable[(x^b[i])&255]^(x>>>8);return (~x)>>>0}
+const MB=1048576, mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+async function streamBytes(bytes,transform,max){
+ const reader=new Blob([bytes]).stream().pipeThrough(transform).getReader(),chunks=[];let n=0;
+ for(;;){let {done,value}=await reader.read();if(done)break;n+=value.length;
+ if(n>max){await reader.cancel();throw Error('Размер содержимого книги превышает допустимый.')}chunks.push(value)}
+ const buf=new Uint8Array(n);let p=0;for(let chunk of chunks){buf.set(chunk,p);p+=chunk.length}return buf
+}
+class Archive{
+ constructor(bytes){
+  this.parts=new Map();const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),u16=n=>view.getUint16(n,true),u32=n=>view.getUint32(n,true);
+  let p=bytes.length-22;
+  while(p>=0&&p>=bytes.length-65557&&u32(p)!==0x06054b50)p--;
+  check(p>=0&&u32(p)===0x06054b50,'Нужна незашифрованная книга Excel .xlsx.');
+  let count=u16(p+10),offset=u32(p+16),total=0;
+  check(count<6000,'Слишком много объектов в книге.');
+  for(let i=0;i<count;i++){
+   let x=offset;check(u32(x)===0x02014b50,'Повреждён каталог XLSX.');
+   const flag=u16(x+8),method=u16(x+10),sum=u32(x+16),size=u32(x+20),length=u32(x+24),n=u16(x+28),local=u32(x+42),
+   name=dec.decode(bytes.subarray(x+46,x+46+n)); offset+=46+n+u16(x+30)+u16(x+32);
+   check(!(flag&1)&&[0,8].includes(method)&&u32(local)===0x04034b50,'Неподдерживаемое сжатие или шифрование.');
+   const start=local+30+u16(local+26)+u16(local+28);
+   check(!(name.includes('..')||name.includes('\\')||this.parts.has(name))&&start+size<=p,'Некорректная структура книги.');
+   total+=length;check(total<240*MB&&length<90*MB,'Книга слишком велика для локального разбора.');
+   this.parts.set(name,{method,sum,length,bytes:bytes.subarray(start,start+size)});
+  }
+  check(this.has('xl/workbook.xml'),'Ожидается книга Excel в формате .xlsx.');
+ }
+ has(path){return this.parts.has(path)}
+ async read(path){
+  const e=this.parts.get(path);check(e,'Отсутствует часть книги '+path);
+  let bytes=e.method?await streamBytes(e.bytes,new DecompressionStream('deflate-raw'),e.length):e.bytes;
+  check(bytes.length===e.length&&crc(bytes)===e.sum,'Ошибка проверки данных XLSX.');return bytes
+ }
+ async xml(path){
+  const data=dec.decode(await this.read(path));check(!/<!DOCTYPE|<!ENTITY/i.test(data),'Неподдерживаемая структура XML.');
+  const doc=new DOMParser().parseFromString(data,'application/xml');
+  check(!all(doc,'parsererror').length,'Не удалось прочитать XML в '+path);return doc
+ }
+ put(path,doc){const bytes=enc.encode(new XMLSerializer().serializeToString(doc));this.parts.set(path,{method:0,sum:crc(bytes),length:bytes.length,bytes})}
+ blob(){
+  const local=[],dir=[];let off=0,dirLen=0;
+  function header(n,...fields){const b=new Uint8Array(n),v=new DataView(b.buffer);let i=0;for(let f of fields){if(Array.isArray(f)){v.setUint32(i,f[0],true);i+=4}else{v.setUint16(i,f,true);i+=2}}return b}
+  for(const [path,e] of this.parts){
+   const name=enc.encode(path),meta=[20,2048,e.method,0,33,[e.sum],[e.bytes.length],[e.length],name.length,0];
+   local.push(header(30,[0x04034b50],...meta),name,e.bytes);
+   dir.push(header(46,[0x02014b50],20,...meta,0,0,0,[0],[off]),name);
+   off+=30+name.length+e.bytes.length;dirLen+=46+name.length
+  }
+  let n=this.parts.size;return new Blob([...local,...dir,header(22,[0x06054b50],0,0,n,n,[dirLen],[off],0)],{type:mime})
+ }
+}
+const all=(x,k)=>Array.from(x.getElementsByTagNameNS('*',k)),one=(x,k)=>x.getElementsByTagNameNS('*',k)[0],
+ attr=(x,k)=>x?.getAttribute(k)||'',txt=(x,k)=>one(x,k)?.textContent||'',
+ REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships',
+ relID=x=>x.getAttributeNS(REL,'id')||attr(x,'r:id'),
+ relPath=p=>p.replace(/([^/]+)$/,'_rels/$1.rels'),
+ target=(base,to)=>{let stack=to.startsWith('/')?[]:base.split('/').slice(0,-1);
+ for(let bit of to.split('/'))if(bit==='..')stack.pop();else if(bit&&bit!=='.')stack.push(bit);return stack.join('/')};
+function tag(p,name,attrs={},before=null){
+ const root=p.documentElement||p,el=(p.ownerDocument||p).createElementNS(root.namespaceURI,root.prefix?root.prefix+':'+name:name);
+ for(let k in attrs)el.setAttribute(k,attrs[k]);p.insertBefore(el,before);return el
+}
+const rich=x=>all(x,'t').filter(e=>e.parentElement.localName!=='rPh').map(t=>t.textContent).join('');
+function value(c,ss){
+ if(!c)return '';let s=txt(c,'v'),t=attr(c,'t');
+ if(t==='s')return ss[+s]??'';if(t==='inlineStr')return rich(c);
+ if(t==='e')return '';return s.trim()
+}
+const bookPath='xl/workbook.xml';
+async function book(bytes,template=false){
+ const zip=new Archive(bytes),doc=await zip.xml(bookPath),rels=await zip.xml(relPath(bookPath)),types=await zip.xml('[Content_Types].xml');
+ if(template){
+  const paths=Array.from(zip.parts.keys());
+  check(!paths.some(x=>/vbaProject|externalLinks\/|embeddings\/|activeX\/|connections\.xml|xmlsignatures\/|pivotCache\/|queryTables\//i.test(x))&&!/macroEnabled/i.test(new XMLSerializer().serializeToString(types)),'Выберите обычный шаблон .xlsx без макросов, внешних подключений и сводных таблиц.');
+  for(const p of paths.filter(p=>/\.rels$/.test(p))){
+   const rel=await zip.xml(p);check(!all(rel,'Relationship').some(r=>attr(r,'TargetMode')==='External'&&!attr(r,'Type').endsWith('/hyperlink')),'В шаблоне есть связь с внешним файлом. Возьмите локальную копию без внешних связей.')
+  }
+ }
+ const map=new Map(all(rels,'Relationship').map(r=>[attr(r,'Id'),target(bookPath,attr(r,'Target'))]));
+ const sheets=all(doc,'sheet').map((el,i)=>({name:attr(el,'name'),el,i,path:map.get(relID(el))}));
+ check(sheets.length&&sheets.every(s=>s.path),'Нестандартные связи листов Excel.');
+ const ss=zip.has('xl/sharedStrings.xml')?all(await zip.xml('xl/sharedStrings.xml'),'si').map(rich):[];
+ return {zip,doc,rels,types,sheets,ss,epoch:/^(1|true)$/.test(attr(one(doc,'workbookPr'),'date1904'))?24107:25569}
+}
+function rows(doc,ss){
+ return all(one(doc,'sheetData'),'row').map(row=>{
+  const rec={row,n:+attr(row,'r'),cells:{}};
+  for(let c of row.children)if(c.localName==='c'){
+   const col=attr(c,'r').replace(/\d/g,'');rec.cells[col]=c;rec[col]=value(c,ss).trim()
+  }
+  return rec
+ })
+}
+const dateFmt=new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit'}),dayText=n=>Number.isFinite(n)?dateFmt.format(n*86400000):'—';
+function day(s,epoch){
+ s=(s||'').trim();
+ if(/^\d{1,5}(?:[.,]\d+)?$/.test(s))return Math.floor(Number(s.replace(',','.')))-epoch;
+ const m=s.match(/^(\d{1,4})[./-](\d{1,2})[./-](\d{2,4})(?=$|[\s(T])/);
+ if(!m)return NaN;
+ const [a,b,c]=m.slice(1).map(Number),year=a>999?a:c<100?2000+c:c,d=a>999?c:a;
+ const time=Date.UTC(year,b-1,d),dt=new Date(time);
+ return dt.getUTCFullYear()===year&&dt.getUTCMonth()===b-1&&dt.getUTCDate()===d?time/86400000:NaN
+}
+
+const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/ё/g,'е').replace(/[\u200B-\u200D\uFEFF«»„“”"]/g,'').replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,' ').replace(/\s*([,;:/-])\s*/g,'$1').trim();
+const compact=s=>norm(s).replace(/\s/g,'').toUpperCase();
+const id=s=>compact(s).replace(/^[BВБ][EЕЭ]/,'BE');
+const excluded=s=>compact(s).split(/[-/_.]/).some(t=>['PM','PPM','ST'].includes(t.replace(/Р/g,'P').replace(/М/g,'M').replace(/Т/g,'T')));
+const lot=s=>compact(s).replace(/\[[^\]]+\]$/,'');
+const pair=(n,m)=>JSON.stringify([norm(n),norm(m)]);
+function result(raw){
+ const s=norm(raw).replace(/^(?:менее|меньше|ниже)\s*/,'<').replace(/^(?:более|больше|выше)\s*/,'>').replace(/^<=/,'≤').replace(/^>=/,'≥');
+ const m=s.match(/^([<>≤≥=]?)\s*(\d{1,15}(?:[.,]\d{1,14})?)\s*([\p{L}µ%][\p{L}\d.µ%/ ^-]*)?$/u);
+ if(!m||/^[eе][+-]?\d/i.test(m[3]||''))return null;
+ const n=m[2].replace('.',','),unit=(m[3]||'').trim().replace(/^еэ/,'ЕЭ'),sign=m[1];
+ if(n.replace(/[,0]/g,'').length>15||n.replace(',','').replace(/^0+/,'').length>15)return null;
+ return {n,sign,unit,scale:(n.split(',')[1]||'').length,label:[sign,n,unit].filter(Boolean).join(' ')}
+}
+function diff(cur,prev){
+ const a=BigInt(cur.n.replace(',',''))*10n**BigInt(prev.scale),b=BigInt(prev.n.replace(',',''))*10n**BigInt(cur.scale);
+ if(!b)return null;const p=(a-b)*100n;return Number(p<0n?-((-p*2n+b)/(b*2n)):(p*2n+b)/(b*2n))
+}
+const isBound=x=>x&&/[<>≤≥]/.test(x.sign);
+async function analyse(bytes){
+ const wb=await book(bytes),first=wb.sheets[0],rs=wb.sheets.filter(s=>/^(?:БЭ|БЕ|BE|ВЕ)РЕЗУЛЬТАТ(?:Ы)?$/.test(compact(s.name)));
+ check(rs.length===1&&rs[0]!==first,'Нужен один лист «БЭ результаты» или «БЭ результат» и регистрация на первом листе.');
+ const reg=rows(await wb.zip.xml(first.path),wb.ss),res=rows(await wb.zip.xml(rs[0].path),wb.ss);
+ const rh=reg.slice(0,30).find(r=>/регистрац/.test(norm(r.G))&&/наименован|образец/.test(norm(r.C))),
+ sh=res.slice(0,30).find(r=>/результат/.test(norm(r.G))&&/мбл|номер|регистрац/.test(norm(r.E))&&/наименован|проб|образец/.test(norm(r.B)));
+ check(rh&&sh,'Сверьте заголовки. В регистрации ожидаются C — наименование, G — регистрационный номер. В результатах B — наименование, E — номер МБЛ, G — результат.');
+ const cols=Object.keys(rh.cells).filter(c=>/производител|изготовител/.test(norm(rh[c])));
+ check(cols.length===1,'Не удалось однозначно определить столбец «Производитель» на первом листе.');
+ const maker=cols[0],index=new Map(),items=[],skip=new Map(),counts=new Map(),buckets=new Map();
+ function ignore(key){skip.set(key,(skip.get(key)||0)+1)}
+ for(const row of res)if(row.n>sh.n&&row.E){
+  const k=id(row.E);if(!index.has(k))index.set(k,[]);index.get(k).push(row)
+ }
+ for(const r of reg){
+  if(r.n<=rh.n||!(r.A||r.C||r.G||r.D||r[maker]))continue;
+  const key=id(r.G),when=day(r.A,wb.epoch);
+  if(key&&!key.startsWith('BE')){ignore('Другой префикс');continue}
+  if(excluded(key)||excluded(r.E)||excluded(r.B)){ignore('PM, PPM или ST');continue}
+  if(Number.isFinite(when)&&new Date(when*86400000).getUTCFullYear()!==2026){ignore('Другой год');continue}
+  const name=r.C||'',producer=r[maker]||'',rec={i:r.n,name,producer,raw:r.G||'',key,when,series:r.D||'',act:r.B||'',errors:[],warnings:[],refs:[],outName:'',rawDate:r.A||''};
+  items.push(rec);
+  if(!/^BE[-/][\p{L}\d][\p{L}\d./_-]*\d$/u.test(key))rec.errors.push('Проверьте номер в G');
+  if(!Number.isFinite(when))rec.errors.push('Проверьте дату в A');
+  if(!name)rec.errors.push('Нет названия в C');
+  if(!producer)rec.errors.push('Нет производителя в '+maker);
+  if(key)counts.set(key,(counts.get(key)||0)+1);
+  if(name&&producer){
+   const k=pair(name,producer);if(!buckets.has(k))buckets.set(k,{key:k,name,producer,list:[]});buckets.get(k).list.push(rec)
+  }
+ }
+ for(const x of items){
+  if(!x.key)continue;
+  const found=index.get(x.key)||[];x.refs=found.map(y=>y.n);
+  if(counts.get(x.key)>1)x.errors.push('Номер повторяется в регистрации');
+  if(found.length!==1){x.errors.push(found.length?'Несколько строк с этим номером МБЛ':'Нет совпадения в результатах');continue}
+  const y=found[0];x.resultName=y.B||'';x.resultSeries=y.C||'';x.source=y.G||'';x.val=result(x.source);
+  if(!y.B||norm(y.B)!==norm(x.name))x.errors.push('Название в B отличается от C');
+  if(!lot(x.series)||!lot(y.C))x.errors.push('Не указана серия');
+  else if(lot(x.series)!==lot(y.C))x.errors.push('Серии не совпадают');
+  if(x.act&&y.D&&compact(x.act)!==compact(y.D))x.errors.push('Номера актов различаются');
+  if(!x.val)x.errors.push(x.source?'Нестандартный результат в G':'Пустой результат в G');
+ }
+ const groups=[];
+ for(const bucket of buckets.values()){
+  const ordered=bucket.list.sort((a,b)=>(a.when-b.when||a.i-b.i)),ok=ordered.filter(x=>!x.errors.length);if(!ok.length)continue;
+  const unknown=ordered.some(x=>!Number.isFinite(x.when));
+  let prev=null,missing=false;
+  for(const x of ordered){
+   if(x.errors.length){missing=true;continue}
+   x.pct=null;
+   if(unknown||missing)x.warnings.push('В этой группе есть неразобранная запись. Проверьте порядок.');
+   else if(prev){
+    const a=x.val,b=prev.val;
+    if(norm(a.unit)!==norm(b.unit))x.warnings.push('Единицы различаются');
+    else if((a.sign||'=')!==(b.sign||'='))x.warnings.push('Условия сравнения различаются');
+    else if(Number(b.n.replace(',','.'))===0)x.warnings.push('Предыдущее значение равно нулю');
+    else{x.pct=diff(a,b);if(!Number.isSafeInteger(x.pct)){x.pct=null;x.warnings.push('Слишком большое изменение')}}
+   }
+   prev=x;missing=false
+  }
+  groups.push({...bucket,list:ok,invalidDays:new Set(ordered.filter(x=>x.errors.length).map(x=>x.when))})
+ }
+ const good=groups.reduce((s,g)=>s+g.list.length,0);
+ return {items,groups,skip,good,unresolved:items.length-good,notes:items.filter(x=>x.warnings.length).length,first:first.name,res:rs[0].name,maker}
+}
+
+// Read the actual form. Excel uses a number format for percentages and dates in some books, and plain text in others.
+async function formatsIn(wb){
+ const styles=await wb.zip.xml('xl/styles.xml'),num=new Map(all(styles,'numFmt').map(el=>[+attr(el,'numFmtId'),attr(el,'formatCode')]));
+ return Array.from(one(styles,'cellXfs').children,xf=>{
+  const id=+attr(xf,'numFmtId'),code=num.get(id)||'',clean=code.replace(/"[^"]*"|\\.|_.|\[[^\]]+\]/g,'');
+  return {date:(id>=14&&id<=17)||id===22||(id>=27&&id<=36)||(id>=50&&id<=58)||/[dyдг]/i.test(clean),percent:id===9||id===10||clean.includes('%'),code}
+ })
+}
+function bodyOf(doc,rr,h,epoch,fmts){
+ const map=new Map(rr.map(r=>[r.n,r])),prior=[],formatAt=c=>fmts[+attr(c,'s')]||{};
+ const cols=all(doc,'col'),columnStyle=k=>attr(cols.find(c=>+attr(c,'min')<=k&&+attr(c,'max')>=k),'style');
+ const table=rr.filter(r=>r.n>h);
+ let boundary=Infinity;
+ for(const r of table){
+  const hasData=r.A||r.B||r.C||['A','B','C'].some(k=>r.cells[k]&&one(r.cells[k],'f'));if(!hasData)continue;
+  const when=day(r.A,epoch);
+  if(!Number.isFinite(when)&&(/подготов|проверил|утверд|подпис|исполнител|согласован/i.test([r.A,r.B,r.C].join(' '))||(!r.B&&!r.C&&r.A&&!/\d/.test(r.A)))){
+   boundary=Math.min(boundary,r.n);continue
+  }
+  if(r.n>=boundary)continue;
+  const c=r.cells.C,percentCell=formatAt(c).percent&&['','n'].includes(attr(c,'t'));
+  let pc=r.C||'',measurement=r.B||'';
+  if(percentCell&&pc&&Number.isFinite(+pc))pc=Number((100*Number(pc)).toFixed(8)).toString().replace('.',',')+'%';
+  if(!pc&&c&&one(c,'f'))pc='Формула без значения';
+  if(measurement&&['','n'].includes(attr(r.cells.B,'t'))){
+   const code=formatAt(r.cells.B).code.split(';')[0];
+   if(code){
+    const fmt=code.match(/^("[^"]*")?\s*[#0][#0.,]*\s*("[^"]*")?$/);
+    if(fmt)measurement=((fmt[1]||'').replaceAll('"','')+measurement.replace('.',',')+(fmt[2]||'').replaceAll('"','')).trim()
+   }
+  }
+  const v=result(measurement);
+  const time=Number.isFinite(when)&&(/:\d{2}/.test(r.A)||/^\d+[.,]\d+$/.test(r.A)&&Number(r.A.replace(',','.'))%1!==0);
+  prior.push({n:r.n,when,time,display:[Number.isFinite(when)?dayText(when)+(time?' (со временем)':''):r.A||'—',measurement||'—',pc||'—'],valueKey:v?valkey(v):'',raw:r})
+ }
+ const eligible=table.filter(r=>r.n<boundary&&(r.cells.A||r.cells.B||r.cells.C)),model=eligible[0];
+ const styleModels=Object.fromEntries(['A','B','C'].map(k=>[k,eligible.find(r=>r.cells[k]&&attr(r.cells[k],'s'))?.cells[k]]));
+ function styleAt(n,k){
+  const row=map.get(n),col=k.charCodeAt(0)-64;
+  const ref=row?.cells[k],base=styleModels[k];
+  const s=attr(ref,'s')||(!ref||!row?.[k]?attr(base,'s'):'')||attr(row?.row,'s')||columnStyle(col)||'0';
+  return {s,...fmts[+s]}
+ }
+ return {prior,boundary,styleAt,model:model?.n,map}
+}
+const valkey=v=>[v.sign||'=',Number(v.n.replace(',','.')),norm(v.unit)].join('|');
+const signs=s=>norm(s).replace(/\s/g,'').replace(/−/g,'-').replace(/^\+/,'').replace(/\.|,/g,',');
+const samePct=(a,b)=>signs(a)===signs(b)||(/%$/.test(a)&&/%$/.test(b)&&Number(signs(a).slice(0,-1).replace(',','.'))===Number(b.slice(0,-1)));
+function diffSheet(p){
+ const form=p.form,prior=p.create?[]:form?.prior||[],group=p.g,ordered=group?.list||[];
+ const empty=()=>new Map(),exact=empty(),byDay=empty(),left=new Set(prior),missing=empty();
+ const add=(m,key,row)=>{if(!m.has(key))m.set(key,[]);m.get(key).push(row)};
+ for(const o of prior)if(Number.isFinite(o.when))add(exact,o.when+'|'+o.valueKey,o);
+ const lines=ordered.map((x,j)=>{
+  const old=exact.get(x.when+'|'+valkey(x.val))?.shift();
+  if(old)left.delete(old);
+  const a={x,old,at:(form?.h||0)+1+j,prev:ordered[j-1],display:[dayText(x.when),x.val.label,pct(x)]};
+  if(!old)add(missing,x.when,a);
+  return a
+ });
+ for(const o of left)if(Number.isFinite(o.when))add(byDay,o.when,o);
+ for(const [date,slots] of missing){
+  const old=byDay.get(date)||[];
+  // A three-column report has no lot IDs. Never invent an association between conflicting same-day series.
+  if(slots.length===1&&old.length===1){slots[0].old=old[0];left.delete(old[0])}
+  else if(old.length)for(const d of slots)d.uncertain=true
+ }
+ for(const d of lines){
+  const {x,old}=d,match=old&&old.valueKey===valkey(x.val);
+  d.moved=old&&d.at!==old.n;
+  d.changes=!old?[true,true,true]:[!!old.time,!match||old.display[1]!==d.display[1],!samePct(old.display[2],d.display[2])];
+  d.state=!old?'added':d.changes.some(Boolean)?'fixed':d.moved?'moved':'same';
+  if(old&&!match&&(ordered.filter(v=>v.when===x.when).length>1||group?.invalidDays?.has(x.when)))d.uncertain=true
+ }
+ for(const o of left)lines.push({old:o,state:'missing',changes:[true,true,true]});
+ const totals={added:0,fixed:0,moved:0,same:0,missing:0};for(const d of lines)totals[d.state]++;
+ const edits=lines.length-totals.same;
+ const conflict=!!(left.size||lines.some(r=>r.uncertain)||(!p.create&&group&&form&&(!form.canClone||pair(form.name,form.producer)!==group.key)));
+ return {lines,totals,conflict,edits}
+}
+const decisions=new Set(),stylesFor=new Map();
+function compareAll(){
+ for(const p of plans){
+  Object.assign(p,diffSheet(p));
+  p.key=JSON.stringify([p.g.key,p.sel,p.name]);
+  p.locked=!p.issue&&p.conflict&&!decisions.has(p.key);
+  for(const x of p.g.list){x.outName=p.locked||p.issue?'':p.name;x.onHold=p.locked||!!p.issue}
+ }
+ const orphan=temp.builtin?[]:temp.forms.filter(f=>!plans.some(p=>!p.create&&p.form===f)).map(form=>{
+  const o={form,name:form.sheet.name,orphan:true};return {...o,...diffSheet(o)}
+ });
+ slides=[...plans,...orphan,...(temp.builtin?[]:temp.other.map(name=>({name,unknown:true,orphan:true,lines:[],edits:0,totals:{}})))];
+}
+const active=()=>plans.filter(p=>!p.locked&&!p.issue);
+const numReady=()=>active().reduce((n,p)=>n+p.g.list.length,0);
+const needsCheck=()=>!!(data.unresolved||data.notes||numReady()<data.good||slides.some(p=>p.orphan&&(p.lines.length||p.unknown)));
+
+
+function stringCell(c,s){
+ c.replaceChildren();c.setAttribute('t','inlineStr');
+ const t=tag(tag(c,'is'),'t');t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');t.textContent=s
+}
+function numeric(c,n,f){
+ c.replaceChildren();c.removeAttribute('t');if(f)tag(c,'f').textContent=f;tag(c,'v').textContent=String(n)
+}
+const headerCodes=/&(?:"[^"]*"|K[\dA-F]{6}|K\d{2}[+-]\d{3}|\d{1,3}|[A-Z+\-])/gi;
+function headerParts(s){
+ // Excel header control codes, including independent left, center and right sections.
+ let active=true;const parts=[],lines=s.split(/(\r?\n|&&|&"[^"]*"|&[LCR])/g);
+ let line=[];function end(){if(line.length){
+  const read=line.map(k=>lines[k]).join('').replace(/&&/g,'\u0000').replace(headerCodes,'').replace(/\u0000/g,'&').trim();
+  if(read)parts.push({read,write:value=>{
+   const codes=lineCopy.map(k=>lines[k]).join('').replace(/&&/g,'').match(headerCodes)||[];
+   lines[lineCopy[0]]=codes.join('')+value.replace(/&/g,'&&');for(let k of lineCopy.slice(1))lines[k]=''
+  }});
+  const lineCopy=line;line=[];
+ }}
+ for(let i=0;i<lines.length;i++){
+  const t=lines[i];if(/^&[LCR]$/.test(t)){end();active=t==='&C'}else if(t.includes('\n'))end();else if(active&&t)line.push(i)
+ }
+ end();return {parts,join:()=>lines.join('')}
+}
+function titleInfo(doc,rr,h){
+ const sets=[],buffers=[],cells=[];
+ for(const r of rr.filter(r=>r.n<h))for(const col of ['A','B','C']){
+  const c=r.cells[col];if(!r[col]||one(c,'f'))continue;
+  const lines=r[col].split(/\r?\n/);
+  lines.forEach((s,i)=>{if(s.trim())cells.push({read:s.trim(),write:v=>{lines[i]=v;stringCell(c,lines.join('\n'))}})})
+ }
+ if(cells.length)sets.push(cells);
+ for(const type of ['oddHeader','firstHeader','evenHeader']){
+  const node=one(doc,type);if(!node?.textContent)continue;
+  const h=headerParts(node.textContent);sets.push(h.parts);buffers.push(()=>{const s=h.join();check(s.length<=255,'Печатный заголовок длиннее 255 символов. Выберите другой лист как образец.');node.textContent=s})
+ }
+ const ids=[];
+ for(const parts of sets){
+  const i=parts.findIndex(p=>/анализ.*тренд|тренд.*контрол/.test(norm(p.read)));
+  const j=parts.findIndex(p=>/мдр/i.test(p.read));
+  const start=j>=2?j-2:i>=0?i+1:-1;
+  if(start<0||!parts[start+1]||start===i||/мдр/i.test(parts[start+1].read))continue;
+  if(i>=0&&i+1!==start)continue;
+  ids.push({a:parts[start],b:parts[start+1],m:j>=0?parts[j]:null})
+ }
+ const primary=ids[0],name=primary?.a.read||'',producer=primary?.b.read||'';
+ const safe=ids.length&&ids.every(z=>pair(z.a.read,z.b.read)===pair(name,producer))&&sets.every(set=>!set.some(p=>/мдр/i.test(p.read))||ids.some(z=>set.includes(z.m)));
+ return {name,producer,safe:!!safe,assign:(n,m)=>{
+  check(safe,'Не удалось определить шапку для нового листа.');
+  for(let id of ids){id.a.write(n);id.b.write(m);if(id.m)id.m.write('Мин. результат с учетом МДР: ________')}
+  buffers.forEach(f=>f())
+ }}
+}
+async function inspectTemplate(bytes,builtin=false){
+ const wb=await book(bytes,true),fmts=await formatsIn(wb),forms=[],other=[];
+ for(const sheet of wb.sheets){
+  if(/hidden/i.test(attr(sheet.el,'state'))||!sheet.path.includes('/worksheets/')){other.push(sheet.name);continue}
+  const doc=await wb.zip.xml(sheet.path),rr=rows(doc,wb.ss);
+  const hr=rr.find(r=>/дата/.test(norm(r.A))&&/результат/.test(norm(r.B))&&/разниц|изменени|предыдущ|%/.test(norm(r.C)));
+  if(!hr||one(doc,'sheetProtection')){other.push(sheet.name);continue}
+  const h=hr.n,info=titleInfo(doc,rr,h);
+  const body=bodyOf(doc,rr,h,wb.epoch,fmts);
+  const form={sheet,doc,h,name:info.name,producer:info.producer,canClone:info.safe,old:body.prior.length,...body};
+  forms.push(form)
+ }
+ check(forms.length,'Не нашёл таблицу с датой, результатом и разницей в A–C. Выберите исходную книгу с формой трендов.');
+ return {bytes,builtin,forms,other}
+}
+function nameFor(group,used,showProducer){
+ let base=group.name.replace(/[\[\]:?\/\\*']/g,' ').replace(/\s+/g,' ').trim()||'Тренд';
+ const suffix=group.producer.replace(/^(ооо|ао|пао|ип)\s+/i,'').replace(/[«»"'\[\]:?\/\\*]/g,'').trim().split(/[, ]+/).slice(0,2).join(' ').slice(0,12);
+ const cut=(s,n)=>s.slice(0,n).replace(/[\uD800-\uDBFF]$/,'').trim();
+ let name=showProducer&&suffix?cut(base,28-suffix.length)+' · '+suffix:cut(base,31),i=0;
+ while(used.has(norm(name))||/^history$/i.test(name)){
+  const end=' · '+suffix+(i?' '+i:'');name=cut(base,31-end.length)+end;i++
+ }
+ used.add(norm(name));return name
+}
+function plan(data,temp,manual=new Map()){
+ const used=new Set(temp.builtin?[]:[...temp.other,...temp.forms.map(f=>f.sheet.name)].map(norm));
+ const src=temp.forms.find(f=>f.canClone),taken=new Set();
+ const occurrences=new Map();for(const {name} of data.groups)occurrences.set(norm(name),1+(occurrences.get(norm(name))||0));
+ return data.groups.map((g,i)=>{
+  const candidates=temp.builtin?[]:temp.forms.filter(f=>f.canClone&&pair(f.name,f.producer)===g.key);
+  let sel=manual.has(i)?manual.get(i):candidates.length===1?String(candidates[0].sheet.i):candidates.length?'?':'new';
+  const best=temp.forms.find(f=>f.canClone&&norm(f.name)===norm(g.name))||src;
+  const source=temp.forms.find(f=>f.canClone&&f.sheet.i===stylesFor.get(g.key))||best;
+  const create=sel==='new',form=create?source:temp.forms.find(f=>String(f.sheet.i)===sel);
+  const issue=!form?(create?'Нет листа для копирования':'Выберите лист'):!create&&taken.has(sel)?'Этот лист уже выбран':'';
+  if(!create)taken.add(sel);
+  return {g,sel,create,form,issue,name:create?nameFor(g,used,occurrences.get(norm(g.name))>1):form?.sheet.name||'',manual:manual.has(i)}
+ })
+}
+function addSheet(wb,original,name){
+ const {doc,rels,types,sheets}=wb,el=original.el.cloneNode(true),i=sheets.length;
+ let num=Math.max(...sheets.map(s=>+attr(s.el,'sheetId')))+1;
+ while(wb.zip.has('xl/worksheets/sheet'+num+'.xml')||all(rels,'Relationship').some(r=>attr(r,'Id')==='rIdTrend'+num))num++;
+ const path='xl/worksheets/sheet'+num+'.xml',rid='rIdTrend'+num;
+ tag(rels.documentElement,'Relationship',{Id:rid,Target:path.slice(3),Type:REL+'/worksheet'});
+ tag(types.documentElement,'Override',{PartName:'/'+path,ContentType:'application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml'});
+ el.setAttribute('name',name);el.setAttribute('sheetId',num);el.setAttributeNS(REL,'r:id',rid);
+ one(doc,'sheets').appendChild(el);
+ for(const d of all(doc,'definedName')){
+  if(attr(d,'localSheetId')!==String(original.i)||!/^_xlnm\.(Print_Area|Print_Titles|_FilterDatabase)$/.test(attr(d,'name')))continue;
+  const copy=d.cloneNode(true);copy.setAttribute('localSheetId',i);
+  copy.textContent=copy.textContent.replaceAll("'"+original.name.replaceAll("'","''")+"'!","'"+name+"'!").replaceAll(original.name+'!',"'"+name+"'!");
+  d.parentElement.appendChild(copy)
+ }
+ const sheet={el,path,i,name};sheets.push(sheet);return sheet
+}
+function uniqueCloneIDs(doc){
+ const ids=new Map();
+ for(const node of all(doc,'*'))for(const a of Array.from(node.attributes)){
+  if(!/^(?:uid|uniqueId)$/.test(a.localName)||!a.value.startsWith('{'))continue;
+  if(!ids.has(a.value))ids.set(a.value,'{'+crypto.randomUUID().toUpperCase()+'}');a.value=ids.get(a.value)
+ }
+}
+async function updateRels(wb,item,sheet,doc,ref,cloned){
+ const {zip,types}=wb,source=item.form.sheet.path;
+ if(!zip.has(relPath(source)))return;
+ const rels=await zip.xml(relPath(source));
+ for(const r of all(rels,'Relationship')){
+  const type=attr(r,'Type').split('/').pop(),path=target(source,attr(r,'Target'));
+  if(type==='table'){
+   const t=await zip.xml(path),root=t.documentElement;
+   check(/^A\d+:C\d+$/.test(attr(root,'ref'))&&attr(root,'ref').startsWith('A'+item.form.h+':')&&!+attr(root,'totalsRowCount'),'Таблица Excel имеет нестандартные границы.');
+   root.setAttribute('ref',ref);for(const q of all(t,'autoFilter')){q.setAttribute('ref',ref);q.replaceChildren()}
+   for(const q of [...all(t,'calculatedColumnFormula'),...all(t,'sortState')])q.remove();
+   if(cloned){
+    const num=++wb.tableID,label='TrendTab'+num,dest='xl/tables/table'+num+'.xml';
+    root.setAttribute('id',num);root.setAttribute('name',label);root.setAttribute('displayName',label);uniqueCloneIDs(t);
+    r.setAttribute('Target','../tables/table'+num+'.xml');
+    tag(types.documentElement,'Override',{PartName:'/'+dest,ContentType:'application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml'});zip.put(dest,t)
+   }else zip.put(path,t)
+  }else if(cloned&&['drawing','vmlDrawing'].includes(type)){
+   const tail=path.slice(path.lastIndexOf('/')+1),dest=path.slice(0,-tail.length)+'trend'+sheet.i+'-'+tail;
+   zip.parts.set(dest,zip.parts.get(path));if(zip.has(relPath(path)))zip.parts.set(relPath(dest),zip.parts.get(relPath(path)));
+   r.setAttribute('Target','/'+dest);const src=all(types,'Override').find(v=>attr(v,'PartName')==='/'+path);
+   if(src)tag(types.documentElement,'Override',{PartName:'/'+dest,ContentType:attr(src,'ContentType')})
+  }else if(cloned&&type!=='hyperlink')throw Error('В образце есть объекты, которые нельзя безопасно копировать. Выберите другой лист как образец.')
+ }
+ if(cloned)zip.put(relPath(sheet.path),rels)
+}
+
+// Results stay text so '<' and units survive copy/paste. MID(1/2,2,1) obtains the local decimal separator.
+function asNumber(ref,v){
+ let q=ref;
+ if(v.sign)q='SUBSTITUTE('+q+',"'+v.sign+' ","")';
+ if(v.unit)q='SUBSTITUTE('+q+'," '+v.unit+'","")';
+ return 'VALUE(SUBSTITUTE('+q+',",",MID(1/2,2,1)))'
+}
+function formula(r,a,b){
+ const prev=asNumber('B'+(r-1),b),cur=asNumber('B'+r,a);
+ return 'IF('+prev+'=0,"н/п",ROUND(('+cur+'-'+prev+')/'+prev+'*100,0)/100)'
+}
+function orderedTag(root,k,sequence,attrs={}){
+ const before=Array.from(root.children).find(e=>sequence.includes(e.localName));
+ return tag(root,k,attrs,before)
+}
+const filterAfter='sortState dataConsolidate customSheetViews mergeCells phoneticPr conditionalFormatting dataValidations hyperlinks printOptions pageMargins pageSetup headerFooter rowBreaks colBreaks customProperties cellWatches ignoredErrors smartTags drawing legacyDrawing legacyDrawingHF picture oleObjects controls webPublishItems tableParts extLst'.split(' ');
+function populate(wb,item,doc,sheet,cloned,builtin){
+ const {g,form,create}=item,{h}=form,rr=rows(doc,wb.ss),end=h+g.list.length,ref='A'+h+':C'+end;
+ const reject=msg=>check(false,'Лист «'+form.sheet.name+'». '+msg+' Проверьте разметку копии формы.');
+ if(create)titleInfo(doc,rr,h).assign(g.name,g.producer);
+ if(cloned){
+  uniqueCloneIDs(doc);
+  all(doc,'sheetView').forEach(e=>e.removeAttribute('tabSelected'));
+  one(doc,'sheetPr')?.removeAttribute('codeName')
+ }
+ const byNo=new Map(rr.map(r=>[r.n,r])),base=byNo.get(form.model||h+1),data=one(doc,'sheetData'),root=doc.documentElement;
+ const isOccupied=(r,c)=>r[c]||r.cells[c]&&one(r.cells[c],'f');
+ for(const m of all(doc,'mergeCell')){
+  const range=attr(m,'ref').match(/^([ABC])(\d+):[A-Z]+(\d+)$/);
+  if(range&&+range[2]<=end&&+range[3]>h)reject('Объединённые ячейки попадают в область результатов.')
+ }
+ if(end>=form.boundary)reject('Таблица зайдёт на подписи.');
+ let stop=false;
+ for(const r of rr.filter(r=>r.n>h)){
+  const content=['A','B','C'].some(c=>isOccupied(r,c));
+  if(!content)continue;
+  const prevDate=day(r.A,wb.epoch);
+  if(r.n>=form.boundary)stop=true;
+  if(stop){
+   if(r.n<=end||Number.isFinite(prevDate))reject('Граница прежних результатов неоднозначна или таблица заходит на подписи.');
+   continue
+  }
+  if(!Number.isFinite(prevDate)&&r.A&& !/^[-.\s_0-9/]+$/.test(r.A))reject('В области данных есть текст без даты.');
+  if(r.n>end)for(const col of ['A','B','C']){
+   const c=r.cells[col];if(c){c.replaceChildren();c.removeAttribute('t')}
+  }
+ }
+ if(create&&!builtin&&rr.some(r=>r.n>h&&Object.keys(r.cells).some(k=>!['A','B','C'].includes(k)&&isOccupied(r,k))))reject('За тремя столбцами есть дополнительные данные.');
+ let next=0;
+ for(let j=0;j<g.list.length;j++){
+  const n=h+1+j,x=g.list[j];let r=byNo.get(n),row=r?.row;
+  if(!row){
+   while(rr[next]&&rr[next].n<n)next++;
+   row=tag(data,'row',{r:n},rr[next]?.row);
+   for(const a of ['ht','customHeight','s','customFormat'])if(attr(base?.row,a))row.setAttribute(a,attr(base.row,a));
+  }
+  if(!r||!r.A&&!r.B&&!r.C)for(const a of ['ht','customHeight'])if(!attr(row,a)&&attr(base?.row,a))row.setAttribute(a,attr(base.row,a));
+  row.removeAttribute('hidden');
+  const cells={};for(const col of ['A','B','C']){
+   let c=r?.cells[col];if(!c){
+    const before=Array.from(row.children).find(e=>e.localName!=='c'||attr(e,'r').replace(/\d/g,'').padStart(3,' ')>col.padStart(3,' '));
+    c=tag(row,'c',{r:col+n},before)
+   }
+   const style=form.styleAt(n,col);
+   if(attr(c,'s')||style.s!=='0')c.setAttribute('s',style.s);
+   cells[col]=c
+  }
+  if(form.styleAt(n,'A').date)numeric(cells.A,x.when+wb.epoch);
+  else stringCell(cells.A,dayText(x.when));
+  stringCell(cells.B,x.val.label);
+  if(x.pct===null)stringCell(cells.C,'н/п');
+  else{
+   const f=formula(n,x.val,g.list[j-1].val);
+   if(form.styleAt(n,'C').percent)numeric(cells.C,x.pct/100,f);
+   else{
+    const c=cells.C;c.replaceChildren();c.setAttribute('t','str');
+    tag(c,'f').textContent='IF('+asNumber('B'+(n-1),g.list[j-1].val)+'=0,"н/п",ROUND(('+f+')*100,0)&"%")';
+    tag(c,'v').textContent=x.pct+'%'
+   }
+  }
+ }
+ for(const s of all(doc,'sortState'))s.remove();
+ let filter=one(doc,'autoFilter');
+ if(!one(doc,'tableParts')&&(filter||builtin)){
+  if(!filter)filter=orderedTag(root,'autoFilter',filterAfter);
+  if(attr(filter,'ref')&&!attr(filter,'ref').startsWith('A'+h+':'))reject('Фильтр не совпадает с таблицей.');
+  filter.replaceChildren();filter.setAttribute('ref',ref)
+ }
+ const dim=one(doc,'dimension');if(dim){const old=attr(dim,'ref').match(/([A-Z]+)(\d+)$/);
+ if(!old||+old[2]<end)dim.setAttribute('ref','A1:'+(old&&old[1]>'C'?old[1]:'C')+end)}
+ for(const d of all(wb.doc,'definedName').filter(d=>attr(d,'localSheetId')===String(sheet.i))){
+  if(attr(d,'name')==='_xlnm._FilterDatabase')d.textContent="'"+sheet.name.replaceAll("'","''")+"'!$A$"+h+':$C$'+end;
+  if(attr(d,'name')==='_xlnm.Print_Area')d.textContent=d.textContent.replace(/:\$C\$(\d+)$/i,(m,z)=>':$C$'+Math.max(end,+z))
+ }
+ if(builtin){
+  const props=one(doc,'sheetPr')||tag(root,'sheetPr',{},root.firstElementChild);
+  if(!one(props,'pageSetUpPr'))tag(props,'pageSetUpPr',{fitToPage:1});
+  orderedTag(root,'pageSetup',filterAfter.slice(filterAfter.indexOf('headerFooter')),{paperSize:9,orientation:'landscape',fitToWidth:1,fitToHeight:0});
+  const header=orderedTag(root,'headerFooter',filterAfter.slice(filterAfter.indexOf('rowBreaks')));
+  tag(header,'oddFooter').textContent='&LВходной контроль · 2026&RСтраница &P из &N'
+ }
+ return ref
+}
+async function generate(temp,plans){
+ check(plans.length&&!plans.some(p=>p.issue),'Сначала проверьте распределение листов.');
+ if(plans.every(p=>!p.create&&p.edits===0))return new Blob([temp.bytes],{type:mime});
+ const wb=await book(temp.bytes,true),{zip,doc,rels,types}=wb;
+ const inputParts=new Map(zip.parts),originalStyles=zip.parts.get('xl/styles.xml').sum;wb.tableID=0;
+ for(const p of zip.parts.keys())if(/^xl\/tables\/[^/]+\.xml$/.test(p)){
+  const table=await zip.xml(p);wb.tableID=Math.max(wb.tableID,+attr(table.documentElement,'id'),Number(p.match(/(\d+)\.xml$/)?.[1]||0))
+ }
+ // Clone all related parts before changing any existing table's range.
+ const ordered=plans.map((p,i)=>({...p,cloned:p.create&&!(temp.builtin&&i===0)})).sort((a,b)=>Number(b.cloned)-Number(a.cloned));
+ for(let item of ordered){
+  if(!item.create&&item.edits===0)continue;
+  const {form,name,cloned}=item,orig=wb.sheets[form.sheet.i],sheet=cloned?addSheet(wb,orig,name):orig;
+  if(temp.builtin&&!cloned){sheet.el.setAttribute('name',name);sheet.name=name}
+  const out=form.doc.cloneNode(true),ref=populate(wb,item,out,sheet,cloned,temp.builtin);
+  await updateRels(wb,item,sheet,out,ref,cloned);zip.put(sheet.path,out)
+ }
+ const calc=one(doc,'calcPr')||orderedTag(doc.documentElement,'calcPr',['oleSize','customWorkbookViews','pivotCaches','smartTagPr','smartTagTypes','webPublishing','fileRecoveryPr','webPublishObjects','extLst']);
+ calc.setAttribute('fullCalcOnLoad','1');calc.setAttribute('calcMode','auto');
+ zip.parts.delete('xl/calcChain.xml');
+ all(rels,'Relationship').filter(r=>attr(r,'Type').endsWith('/calcChain')).forEach(r=>r.remove());
+ all(types,'Override').filter(r=>attr(r,'PartName')==='/xl/calcChain.xml').forEach(r=>r.remove());
+ zip.put(bookPath,doc);zip.put(relPath(bookPath),rels);zip.put('[Content_Types].xml',types);
+ const result=zip.blob();
+ const rebuilt=await book(new Uint8Array(await result.arrayBuffer()));
+ check(rebuilt.zip.parts.get('xl/styles.xml').sum===originalStyles,'Изменилось оформление книги.');
+ for(const p of plans){
+  const sheet=rebuilt.sheets.find(s=>s.name===p.name);
+  check(sheet,'Проверка названия листа не прошла.');
+  if(!p.create&&p.edits===0){
+   check(rebuilt.zip.parts.get(sheet.path).sum===inputParts.get(sheet.path).sum,'Изменился лист без правок.');continue
+  }
+  const ds=rows(await rebuilt.zip.xml(sheet.path),rebuilt.ss),index=new Map(ds.map(r=>[r.n,r]));
+  const info=titleInfo(await rebuilt.zip.xml(sheet.path),ds,p.form.h);
+  if(p.create)check(pair(info.name,info.producer)===p.g.key,'Не удалось подтвердить шапку нового листа.');
+  p.g.list.forEach((v,j)=>{
+   const row=index.get(p.form.h+1+j);
+   const pc=v.pct===null?row?.C==='н/п':row?.C&&one(row.cells.C,'f')&&(p.form.styleAt(row.n,'C').percent?+row.C===v.pct/100:row.C===pct(v));
+   check(row&&day(row.A,rebuilt.epoch)===v.when&&row.B===v.val.label&&pc,'Не прошла контрольная сверка при записи Excel.');
+   for(const k of ['A','B','C'])check(+attr(row.cells[k],'s')===+p.form.styleAt(row.n,k).s,'Нарушен стиль ячейки '+k+row.n)
+  })
+ }
+ return result
+}
+
+const $=id=>document.getElementById(id);
+const bytes64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let data=null,temp=null,plans=[],manual=new Map(),mode='issues',page=0,busy=false,isDemo=false;
+const initial={reg:$('reg').innerHTML,tpl:$('tpl').innerHTML,note:$('regNote').textContent};
+function node(tag,text,cls){
+ const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e
+}
+function td(tr,text,sub,cls){
+ const e=node('td',null,cls);e.append(node('b',text||'—'));if(sub)e.append(node('small',sub));tr.append(e);return e
+}
+function notice(id,s,cls=''){const e=$(id);e.className='notice '+cls;e.textContent=s}
+function download(blob,name){
+ const link=node('a');link.download=name;link.href=URL.createObjectURL(blob);document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+function csv(){
+ const grid=[['Лист регистрации','Строка','Дата получения','Рег. номер','Образец','Серия','Производитель','Лист результата','Строка результата','Наименование B','Серия C','Исходный результат G','В отчёте','Разница','Лист назначения','Причина или примечание']];
+ data.items.forEach(x=>grid.push([data.first,x.i,dayText(x.when),x.raw,x.name,x.series,x.producer,data.res,x.refs.join(', '),x.resultName,x.resultSeries,x.source,x.errors.length?'Нет':x.onHold?'Пропущен лист':temp?'Да':'К сверке',x.errors.length?'':pct(x),x.outName,[...x.errors,...x.warnings,...(isBound(x.val)?['Указана граница']:[])].join('. ')]));
+ saveCSV(grid,'Сверка-2026')
+}
+function saveCSV(grid,name){
+ const escape=s=>{let v=String(s??'');if(/^\s*[=+@\-]/.test(v)&&!/^-\d+%$/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ download(new Blob(['\uFEFF',grid.map(r=>r.map(escape).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),name+(isDemo?'-пример':'')+'.csv')
+}
+function uploadState(k,name,sub){
+ const el=$(k);el.classList.toggle('loaded',!!name);el.innerHTML=initial[k];if(!name)return;
+ el.querySelector('use').setAttribute('href','#ok');el.querySelector('strong').textContent=name;el.querySelector('small').textContent=sub+' · Заменить'
+}
+function clearTemplate(){
+ resetSlides();temp=null;manual.clear();plans=[];if(data)for(const x of data.items){x.outName='';x.onHold=false}
+ $('sheets').hidden=true;$('tplNote').textContent='Оформление из вашего файла .xlsx';uploadState('tpl');$('agree').checked=false;notice('output','')
+}
+function reset(){
+ data=null;isDemo=false;clearTemplate();uploadState('reg');$('regNote').textContent=initial.note;$('search').value='';$('regFile').value='';$('tplFile').value='';
+ for(let k of ['summary','review','demoFlag','clear'])$(k).hidden=true;
+ for(let k of ['lines','stats','groups','fields','skips','summaryText','howfix','unmatched','advice','agreeText','actionHint','total','groupCount'])$(k).replaceChildren();
+ $('demo').hidden=false;notice('feedback','');mode='issues';page=0;enable()
+}
+function enable(){
+ for(const id of ['reg','clear','demo','report'])$(id).disabled=busy;
+ $('tpl').disabled=busy||!data?.items.length;$('builtin').disabled=busy||!data?.good;$('builtin').hidden=!isDemo;
+ $('unlock').disabled=busy;for(const e of $('origin').querySelectorAll('select'))e.disabled=busy;
+ $('agree').disabled=busy;
+ for(const s of $('groups').querySelectorAll('select'))s.disabled=busy;
+ $('save').disabled=busy||!active().length||plans.some(p=>p.issue)||(!$('agreeBox').hidden&&!$('agree').checked)
+}
+async function run(fn,where='feedback'){
+ if(busy)return;busy=true;enable();
+ try{
+  notice(where,where==='output'?'Готовлю копию и проверяю записанные ячейки…':'Проверяю структуру и строки книги…');
+  await new Promise(resolve=>setTimeout(resolve,25));
+  await fn();if(where!=='output')notice(where,'')
+ }catch(e){
+  notice(where,e instanceof RangeError?'Не удалось разобрать структуру книги. Сохраните её в формате .xlsx.':e.message||'Не удалось прочитать файл.','bad')
+ }finally{busy=false;enable()}
+}
+function pct(x){return x.pct==null?'н/п':x.pct+'%'}
+function review(){
+ if(!data)return;
+ const q=norm($('search').value),flag=x=>x.errors.length||x.warnings.length;
+ $('modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ const list=data.items.filter(x=>(mode==='all'||(mode==='issues'?flag(x):!x.errors.length))&&(!q||norm([x.name,x.producer,x.key,x.raw,x.series,x.i,x.act,x.resultName].join(' ')).includes(q)));
+ const body=$('lines');body.replaceChildren();let start=page*60;
+ $('prev').hidden=!page;$('next').hidden=list.length<=start+60;
+ $('total').textContent=list.length?(start+1)+'–'+Math.min(start+60,list.length)+' из '+list.length:'Ничего не найдено';
+ for(const x of list.slice(start,start+60)){
+  const tr=node('tr');
+  td(tr,dayText(x.when),'Строка '+x.i);td(tr,x.raw,x.series);td(tr,x.name,x.producer);
+  td(tr,x.errors.length?x.source:x.val.label,x.errors.length?'':pct(x)+(isBound(x.val)&&x.pct!==null?' по границе':''));
+  const status=node('td',null,'reason'),issues=[...x.errors,...x.warnings];
+  status.append(node('span',x.errors.length?'Пропущено':x.warnings.length?'Без процента':'Совпало','pill '+(issues.length?'bad':'good')));
+  if(issues.length)status.append(node('div',issues.join('. ')));
+  if(x.refs.length)status.append(node('small',data.res+' · '+x.refs.join(', ')));
+  if(x.errors.length&&x.resultName)status.append(node('small',x.resultName+' · '+x.resultSeries));
+  tr.append(status);body.append(tr)
+ }
+ body.parentElement.parentElement.scrollTop=0;
+ $('howfix').textContent=data.unresolved?'Исправьте спорные записи в рабочей копии регистрации и выберите её заново. Пропущенные строки останутся в сверке CSV.':'Указаны номера строк на обоих листах. Проверить каждую пару можно в сверке CSV.'
+}
+function mapping(){
+ if(!temp)return;
+ plans=plan(data,temp,manual);compareAll();showSlides();$('sheets').hidden=false;$('agree').checked=false;notice('output','');
+ const body=$('groups');body.replaceChildren();let changed=0,old=0,newCount=0;
+ plans.forEach((p,i)=>{
+  const {g,form,sel,create}=p,tr=node('tr');
+  if(!p.issue&&!p.locked){if(create)newCount++;else if(p.edits){changed++;old+=form?.old||0}}
+  td(tr,g.name);td(tr,g.producer);td(tr,String(g.list.length));const dest=node('td');
+  if(temp.builtin)dest.append(node('b',p.name));
+  else{
+   const select=node('select');select.setAttribute('aria-label',g.name+' · '+g.producer);
+   if(sel==='?')select.add(new Option('Укажите лист','?'));
+   select.add(new Option('＋ Новый лист','new'));
+   for(const f of temp.forms)select.add(new Option(f.sheet.name,String(f.sheet.i)));
+   select.value=sel;select.onchange=()=>{decisions.clear();manual.set(i,select.value);slideIndex=i;mapping()};dest.append(select)
+  }
+  dest.append(node('small',p.issue||(create?'Новый · '+p.name:(form.producer?form.name+' · '+form.producer:'Проверьте шапку вручную')+' · прежних строк '+form.old)));
+  const peek=node('button',p.locked?'Проверить лист ↑':'Сравнить ↑','plain peek');peek.onclick=()=>gotoSlide(i,true);dest.append(peek);tr.append(dest);body.append(tr)
+ });
+ $('groupCount').textContent='Новых листов '+newCount+' · Обновляемых '+changed;
+ const other=temp.builtin?[]:[...temp.other,...temp.forms.filter(f=>!plans.some(p=>!p.create&&p.form===f)).map(f=>f.sheet.name)];
+ $('unmatched').textContent=other.length?'Останутся без изменений ('+other.length+') — '+other.slice(0,8).join(', ')+(other.length>8?'…':''):'';
+ const problems=plans.some(p=>p.issue);
+ const locked=plans.filter(p=>p.locked).length;
+ notice('advice',problems?'Проверьте назначение листов. Для нового листа нужен образец с распознаваемой шапкой.':locked?'До проверки сохранятся исходные листы ('+locked+'). Откройте их в предпросмотре, чтобы разрешить замену.':!plans.length?'Нет подтверждённых записей для выгрузки.':changed?'Изменятся строки A–C в копии выбранных листов. Проверьте прежние значения в предпросмотре.':'Существующие листы сохранятся. Для новых скопируется оформление из указанного образца.',problems||locked?'bad':'');
+ $('agreeBox').hidden=!(needsCheck()||changed);
+ $('agreeText').textContent=[needsCheck()?'Сохранить черновик с указанными пропусками и пометками.':'',changed?'Подтверждаю обновление выбранных листов в копии книги.':'',other.length?'Остальные листы оставить без изменений.':''].filter(Boolean).join(' ');
+ $('actionHint').textContent='Подтверждено для выгрузки '+numReady()+' из '+data.items.length+' строк. Программа перечитает копию и проверит данные и стили.';
+ enable()
+}
+async function registration(bytes,name,demo=false){
+ const next=await analyse(bytes);reset();data=next;isDemo=demo;$('demoFlag').hidden=!demo;$('clear').hidden=false;$('demo').hidden=true;
+ uploadState('reg',name,'Книга прочитана');$('regNote').textContent='Столбец производителя · '+data.maker;
+ $('summary').hidden=false;$('review').hidden=!data.items.length;
+ const items=[[data.items.length,'К сверке'],[data.good,'Совпало'],[data.unresolved,'Пропущено'],[data.groups.length,'Групп по производителям']];
+ for(const [n,label] of items){const el=node('div');el.append(node('strong',n),node('span',label));$('stats').append(el)}
+ $('summaryText').textContent=data.items.length?('Без расчёта из-за расхождений — '+data.notes+'. При «<» или «>» сравниваются числовые границы.'): 'Проверьте год и префиксы. Подходящих строк нет.';
+ $('skips').textContent='Исключено по фильтрам · '+(Array.from(data.skip,([s,n])=>s+' — '+n).join(' · ')||'0');
+ $('fields').textContent='«'+data.first+'» → «'+data.res+'». Номер G ↔ E, название C ↔ B, серия D ↔ C. Производитель из '+data.maker+', дата из A регистрации. Результат из G на листе «'+data.res+'».';
+ mode=data.unresolved||data.notes?'issues':'good';review()
+}
+async function template(bytes,name,builtin=false){
+ clearTemplate();
+ temp=await inspectTemplate(bytes,builtin);
+ uploadState('tpl',name,builtin?'Новая книга':'Таблиц '+temp.forms.length);
+ $('tplNote').textContent=builtin?'Выбрана':'Оформление из загруженной книги';
+ mapping()
+}
+function openFile(k,f){
+ if(!f||busy)return;
+ run(async()=>{
+  if(k==='reg')reset();else clearTemplate();
+  notice('feedback','Проверяю структуру и строки книги…');
+  check(/\.xlsx$/i.test(f.name)&&f.size<65*MB,'Выберите книгу .xlsx размером до 65 МБ.');
+  const bytes=new Uint8Array(await f.arrayBuffer());
+  if(k==='reg')await registration(bytes,f.name);else await template(bytes,f.name)
+ })
+}
+for(const k of ['reg','tpl']){
+ const el=$(k),input=$(k+'File');
+ el.onclick=()=>input.click();input.onchange=()=>{openFile(k,input.files[0]);input.value=''};
+ el.ondragover=e=>{e.preventDefault();if(!el.disabled)el.classList.add('over')};el.ondragleave=()=>el.classList.remove('over');
+ el.ondrop=e=>{e.preventDefault();el.classList.remove('over');if(!el.disabled)openFile(k,e.dataTransfer.files[0])}
+}
+for(const type of ['dragover','drop'])window.addEventListener(type,e=>e.preventDefault());
+$('demo').onclick=()=>run(async()=>{await registration(bytes64(exampleReg),'Учебная регистрация',true);await template(bytes64(exampleTpl),'Учебная форма')});
+$('builtin').onclick=()=>run(()=>template(bytes64(exampleTpl),'Встроенная форма',true));
+$('clear').onclick=reset;$('report').onclick=csv;
+$('agree').onchange=enable;$('search').oninput=()=>{page=0;review()};
+$('prev').onclick=()=>{page--;review()};$('next').onclick=()=>{page++;review()};
+$('modes').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;page=0;review()}};
+$('save').onclick=()=>run(async()=>{
+ const file=await generate(temp,active());
+ download(file,'Тренды входной контроль 2026'+(isDemo?' — пример':'')+(needsCheck()?' — черновик':' — проверено')+'.xlsx');
+ notice('output','Копия проверена. Подтверждено строк — '+numReady()+', пропущено — '+(data.items.length-numReady())+'. Проверьте МДР и печатный вид.','good')
+},'output');
+if(parent!==window){
+ $('exit').hidden=false;$('exit').onclick=()=>{reset();parent.postMessage('incubata-trend-close','*')}
+}
+window.addEventListener('pagehide',reset);
+if(typeof DecompressionStream==='undefined'||typeof CompressionStream==='undefined')notice('feedback','Обновите Chrome или Edge для работы с Excel.','bad')
+
+
+let slides=[],slideIndex=0,slidePage=0;
+const labels={added:'Новая строка',fixed:'Исправление',same:'Совпало',moved:'Перенос',missing:'Нет подтверждения'};
+function resetSlides(){
+ slides=[];slideIndex=slidePage=0;decisions.clear();stylesFor.clear();
+ $('preview').hidden=true;$('onlyNew').checked=false;
+ for(const id of ['slidePick','nameTag','product','maker','origin','comparison','changeStats','sheetAlert','unlockText','guide','slideNumbers','position','statusTag','rowCount'])$(id).replaceChildren()
+}
+const status=p=>p.unknown?'Нет таблицы':p.orphan?'Нет пары':p.issue?'Проверить':p.locked?'На проверке':p.create?'Новый лист':p.edits?'Обновление':'Совпало';
+function showSlides(){
+ $('preview').hidden=!slides.length;
+ if(!slides.length)return;
+ const head=$('changeStats');head.replaceChildren();
+ const count=fn=>slides.filter(fn).length;
+ for(const [text,value] of [['Листов',slides.length],['Новых',count(p=>p.create&&!p.issue)],['С правками',count(p=>!p.create&&p.edits&&!p.orphan&&!p.locked&&!p.issue)],['Без отличий',count(p=>!p.orphan&&!p.issue&&!p.edits)],['Проверить',count(p=>p.orphan||p.issue||p.locked)]]){
+  const piece=node('span');piece.append(text+' ',node('b',String(value)));head.append(piece)
+ }
+ const select=$('slidePick');select.replaceChildren();
+ slides.forEach((s,i)=>select.add(new Option((i+1)+'. '+(s.name||s.g?.name||'Лист')+' · '+status(s),i)));
+ slideIndex=Math.max(0,Math.min(slides.length-1,slideIndex));showSlide(false)
+}
+function gridLine(heading,cells,delta,kind=''){
+ const e=node('div',null,'pairGrid '+kind);e.append(node('strong',heading));
+ cells.forEach((v,i)=>e.append(node('span',v,delta?.[i]?(kind==='was'?'beforeCell':'afterCell'):'')));
+ return e
+}
+function drawDiff(p,d){
+ const div=node('div',null,'delta'),x=d.x,old=d.old;
+ const after=p.locked?'Предложено':d.state==='same'?'Без правок':'Станет';
+ if(old&&(!x||d.state!=='same')){
+  div.append(gridLine((p.orphan||!x?'В книге':'Было')+' · '+old.n,old.display,p.orphan||!x?null:d.changes,'was'))
+ }
+ if(x){
+  div.append(gridLine((p.issue?'Ожидает':!old?'Добавить':after)+(p.form?' · '+d.at:''),d.state==='same'&&old?old.display:d.display,d.changes));
+  const sources=node('div',null,'sourceNote'),i=x.i,j=x.refs[0];
+  sources.append(node('div',x.raw+' · серия '+x.series));
+  sources.append(node('div',data.first+' → A'+i+' дата, C'+i+' образец, '+data.maker+i+' производитель, G'+i+' номер'));
+  sources.append(node('div',data.res+' → G'+j+' результат · E'+j+' номер, B'+j+' название, C'+j+' серия'));
+  if(x.pct!==null&&d.prev){
+   const note=(isBound(x.val)?'Изменение границы':'Изменение')+' от '+d.prev.val.label+' до '+x.val.label+' → '+pct(x)+' · G'+d.prev.refs[0]+' и G'+j;
+   sources.append(node('div',note))
+  }else if(x.warnings.length)sources.append(node('div',x.warnings.join('. '),'warnText'));
+  else sources.append(node('div','Первый результат в группе · н/п'));
+  if(d.uncertain)sources.append(node('div','Несколько результатов за одну дату. В прежней форме нет номера серии.','warnText'));
+  div.append(sources)
+ }else div.append(node('div',p.orphan?'Для этого листа не найдено однозначной пары. Запись сохранится.':p.locked?'Не найдена подтверждённая строка за эту дату. Пока запись сохранена.':'Эта строка не попадёт в обновлённый лист.','warnText'));
+ return div
+}
+function drawLines(){
+ const p=slides[slideIndex];if(!p)return;
+ const list=p.lines.filter(row=>!$('onlyNew').checked||row.state!=='same'),area=$('comparison');area.replaceChildren();
+ const size=5;slidePage=Math.max(0,Math.min(Math.ceil(list.length/size)-1,slidePage));const start=size*slidePage;
+ if(list.length){
+  const first=gridLine('Строка',['A · Дата','B · Результат','C · Разница']);first.classList.add('gridCaption');area.append(first);
+  for(const d of list.slice(start,start+size))area.append(drawDiff(p,d))
+ }else area.append(node('div',p.unknown?'В книге этот лист останется без изменений.':p.orphan?'В форме нет подтверждённых записей для сравнения.':'Различий в датах, результатах и процентах нет.','muted'));
+ $('moreRows').hidden=list.length<=size;$('prevRows').disabled=!start;$('nextRows').disabled=start+size>=list.length;$('rowCount').textContent=(start+1)+'–'+Math.min(start+size,list.length)+' из '+list.length
+}
+function showSlide(animate=true){
+ const p=slides[slideIndex];if(!p)return;
+ slidePage=0;
+ $('backSlide').disabled=slideIndex===0;$('forwardSlide').disabled=slideIndex>=slides.length-1;
+ $('position').textContent=(slideIndex+1)+' / '+slides.length;$('slidePick').value=String(slideIndex);
+ $('nameTag').textContent=p.name?'Лист «'+p.name+'»':'Лист не выбран';
+ $('statusTag').textContent=status(p);$('statusTag').className='pill '+(p.locked||p.orphan||p.issue?'bad':p.edits?'':'good');
+ $('product').textContent=p.g?.name||p.form?.name||p.name;
+ $('maker').textContent=p.g?.producer||p.form?.producer||'Производитель не определён';
+ const src=$('origin');src.replaceChildren();
+ if(p.create&&p.form&&!temp.builtin){
+  src.append('Оформление из листа');
+  const select=node('select');select.setAttribute('aria-label','Образец оформления нового листа');
+  for(const f of temp.forms.filter(f=>f.canClone))select.add(new Option(f.sheet.name,f.sheet.i));
+  select.value=String(p.form.sheet.i);select.disabled=busy;
+  select.onchange=()=>{stylesFor.set(p.g.key,+select.value);mapping()};src.append(select)
+ }else src.textContent=temp.builtin?'Учебная форма':p.form?'Исходная форма · '+p.form.sheet.name:'Оригинальный лист';
+ const t=p.totals;
+ $('slideNumbers').textContent=p.orphan?'Записей в книге · '+p.lines.length:[['Новых',t.added],['Исправлений',t.fixed],['Переносов',t.moved],['Совпало',t.same],['Не найдено',t.missing]].filter(a=>a[1]).map(a=>a.join(' ')).join(' · ');
+ $('onlyNew').parentElement.hidden=p.orphan||!t.same;
+ $('sheetAlert').textContent=p.unknown?'Скрытый или защищённый лист, либо не распознаны заголовки A–C. Сверка недоступна.':p.orphan?'Сверьте название и производителя. При необходимости назначьте этот лист вручную в разделе «Листы Excel».':p.issue||(
+ p.conflict?(p.locked?'Лист останется целиком без изменений. ':'Обновление разрешено. ')+(t.missing?'Без подтверждения осталось строк — '+t.missing+'. При замене они исчезнут из копии. ':'')+
+ (p.form&&p.g&&pair(p.form.name,p.form.producer)!==p.g.key?'Сверьте шапку исходного листа с выбранной парой. '+[p.form.name,p.form.producer].filter(Boolean).join(' · '):'Проверьте строки с одной датой.'):'');
+ $('unlockLine').hidden=!p.conflict||!!p.issue||!!p.orphan;$('unlock').checked=decisions.has(p.key);
+ $('unlockText').textContent='Разрешить полную замену строк на листе «'+p.name+'» в копии книги';
+ $('guide').textContent=p.create?'Проверьте МДР на новом листе.':p.orphan?'Без изменений в копии.':'МДР и оформление сохраняются. Номера строк указаны для исходной книги и копии.';
+ drawLines();
+ if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('slide').animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:175,easing:'ease-out'})
+}
+function gotoSlide(index,scroll=false){
+ if(!slides.length)return;
+ slideIndex=Math.max(0,Math.min(slides.length-1,index));showSlide();
+ if(scroll)$('preview').scrollIntoView({block:'start'})
+}
+$('slidePick').onchange=e=>gotoSlide(+e.target.value);
+$('backSlide').onclick=()=>gotoSlide(slideIndex-1);$('forwardSlide').onclick=()=>gotoSlide(slideIndex+1);
+$('prevRows').onclick=()=>{slidePage--;drawLines();$('lineModes').scrollIntoView({block:'start'})};
+$('nextRows').onclick=()=>{slidePage++;drawLines();$('lineModes').scrollIntoView({block:'start'})};
+$('onlyNew').onchange=()=>{slidePage=0;drawLines()};
+$('unlock').onchange=e=>{const p=slides[slideIndex];if(!p?.key||busy)return;if(e.target.checked)decisions.add(p.key);else decisions.delete(p.key);mapping()};
+$('jumpSave').onclick=()=>$('sheets').scrollIntoView({block:'start'});
+$('preview').onkeydown=e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight')gotoSlide(slideIndex+1);if(e.key==='ArrowLeft')gotoSlide(slideIndex-1)};
+let finger=null;
+$('slide').addEventListener('touchstart',e=>{finger=e.touches.length===1&&!e.target.closest('button,input,select,label')?e.touches[0]:null},{passive:true});
+$('slide').addEventListener('touchend',e=>{if(!finger)return;const end=e.changedTouches[0],x=finger.clientX-end.clientX,y=finger.clientY-end.clientY;finger=null;if(Math.abs(x)>62&&Math.abs(x)>1.6*Math.abs(y))gotoSlide(slideIndex+Math.sign(x),true)},{passive:true});
+$('trail').onclick=()=>{
+ const grid=[['Лист','Образец','Производитель','Решение','Сравнение','Строка до','Дата до','Значение до','Разница до','Строка после','Дата после','Значение после','Разница после','Рег. номер','Серия','Лист регистрации','Строка регистрации','Результаты','Строка результата','Предыдущий результат','Образец оформления']];
+ for(const s of slides)for(const d of s.lines.length?s.lines:[{}]){
+  const x=d.x,v=d.old,hold=s.locked||s.orphan||s.issue;
+  grid.push([s.name,s.g?.name||s.form?.name,s.g?.producer||s.form?.producer,hold?'Без записи':status(s),labels[d.state]||status(s),v?.n,...(v?.display||['','','']),hold?v?.n:d.at,...((hold?v?.display:d.display)||['','','']),x?.raw,x?.series,x?data.first:'',x?.i,x?data.res:'',x?.refs[0],d.prev?.refs[0],s.form?.sheet.name])
+ }
+ saveCSV(grid,'Изменения-2026')
+};
+
+
+</script></body></html>
